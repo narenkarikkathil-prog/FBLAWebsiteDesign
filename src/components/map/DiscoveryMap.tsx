@@ -19,7 +19,6 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
 
   onSelectRef.current = onSelectEvent;
 
-  // Initialize Leaflet map once
   useEffect(() => {
     let cancelled = false;
 
@@ -53,7 +52,6 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
     };
   }, []);
 
-  // Update only the MarkerClusterGroup layer when filtered events change (preserves pan/zoom)
   useEffect(() => {
     let cancelled = false;
 
@@ -61,7 +59,6 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
       const L = (await import("leaflet")).default;
       const { MarkerClusterGroup } = await import("leaflet.markercluster");
 
-      // Wait briefly if map is still initializing
       let attempts = 0;
       while (!mapRef.current && attempts < 20 && !cancelled) {
         await new Promise((r) => setTimeout(r, 50));
@@ -82,9 +79,9 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
         iconCreateFunction: (c) => {
           const count = c.getChildCount();
           return L.divIcon({
-            html: `<div style="width:36px;height:36px;border-radius:9999px;background:#FFDE96;color:#2A1512;border:2.5px solid #2A1512;box-shadow:2px 2px 0 #2A1512;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">${count}</div>`,
+            html: `<div style="width:34px;height:34px;border-radius:9999px;background:#FFFFFF;color:#2A1512;border:2px solid #C93638;box-shadow:0 2px 8px rgba(42,21,18,0.18);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">${count}</div>`,
             className: "sunroom-cluster-icon",
-            iconSize: [36, 36],
+            iconSize: [34, 34],
           });
         },
       });
@@ -93,9 +90,9 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
         const markerColor = ev.county === "Pasco" ? "#C93638" : "#FA855A";
         const icon = L.divIcon({
           className: "sunroom-map-marker",
-          html: `<div style="width:28px;height:28px;border-radius:9999px;background:${markerColor};border:2.5px solid #2A1512;box-shadow:2px 2px 0 #2A1512;display:flex;align-items:center;justify-content:center;"><span style="width:9px;height:9px;border-radius:9999px;background:#FFDE96;border:1.5px solid #2A1512;"></span></div>`,
-          iconSize: [28, 28],
-          iconAnchor: [14, 28],
+          html: `<div style="width:24px;height:24px;border-radius:9999px;background:${markerColor};border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(42,21,18,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:7px;height:7px;border-radius:9999px;background:#FFDE96;"></span></div>`,
+          iconSize: [24, 24],
+          iconAnchor: [12, 24],
         });
 
         const marker = L.marker([ev.lat, ev.lng], { icon });
@@ -118,17 +115,18 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
         const metaEl = document.createElement("div");
         metaEl.textContent = `${ev.location} • ${d} • ${ev.price_label}`;
         metaEl.style.fontSize = "12px";
-        metaEl.style.marginBottom = "8px";
+        metaEl.style.color = "#5E433D";
+        metaEl.style.marginBottom = "10px";
 
         const btnEl = document.createElement("button");
         btnEl.type = "button";
-        btnEl.textContent = "Flip Pin Details";
-        btnEl.style.background = "#FFDE96";
-        btnEl.style.color = "#2A1512";
-        btnEl.style.border = "2px solid #2A1512";
+        btnEl.textContent = "View Details";
+        btnEl.style.background = "#C93638";
+        btnEl.style.color = "#FAF7F2";
+        btnEl.style.border = "none";
         btnEl.style.borderRadius = "9999px";
-        btnEl.style.padding = "4px 12px";
-        btnEl.style.fontWeight = "700";
+        btnEl.style.padding = "5px 14px";
+        btnEl.style.fontWeight = "600";
         btnEl.style.fontSize = "12px";
         btnEl.style.cursor = "pointer";
         btnEl.onclick = () => onSelectRef.current(ev);
@@ -157,24 +155,24 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
       {tileError && (
         <div
           role="status"
-          className="rounded-2xl border-2 border-[#2A1512] bg-[#FFDE96] px-4 py-2 text-xs font-bold text-[#2A1512]"
+          className="rounded-2xl border border-[#FFDE96] bg-[#FFDE96]/35 px-4 py-2 text-xs font-semibold text-[#2A1512]"
         >
-          Map tiles couldn&apos;t load (offline or restricted network) — markers remain clickable, or switch to List View anytime.
+          Map tiles couldn&apos;t load offline — markers remain interactive, or switch to List View anytime.
         </div>
       )}
       <div
         ref={containerRef}
         aria-label="Interactive map of Pasco and Hillsborough community events"
-        className="h-[480px] w-full rounded-[24px] border-2 border-[#2A1512] bg-[#FFFDF5] shadow-[6px_6px_0px_#2A1512]"
+        className="h-[480px] w-full overflow-hidden rounded-[22px] border border-[#E6DDD1] bg-[#FFFFFF] shadow-sm"
       />
-      <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#2A1512]">
+      <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#5E433D]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#2A1512] bg-[#C93638]" aria-hidden="true" />
-          Pasco County Pin
+          <span className="h-3 w-3 rounded-full bg-[#C93638]" aria-hidden="true" />
+          Pasco County
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3.5 w-3.5 rounded-full border-2 border-[#2A1512] bg-[#FA855A]" aria-hidden="true" />
-          Hillsborough County Pin
+          <span className="h-3 w-3 rounded-full bg-[#FA855A]" aria-hidden="true" />
+          Hillsborough County
         </span>
       </div>
     </div>

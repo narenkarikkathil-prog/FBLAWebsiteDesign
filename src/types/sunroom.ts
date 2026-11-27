@@ -43,7 +43,9 @@ export interface CommunityEvent {
 export interface UserProfile {
   id: string;
   name: string;
+  username?: string;
   email?: string;
+  bio?: string;
   avatar_color: string;
   age_range: string;
   interests: CategoryKey[];

@@ -7,44 +7,74 @@ import type {
   UserProfile,
 } from "@/types/sunroom";
 
-export const DEMO_USERS: UserProfile[] = [
+export interface DemoAccountCredential {
+  user: UserProfile;
+  username: string;
+  password: string;
+  personaLabel: string;
+}
+
+export const DEMO_ACCOUNTS: DemoAccountCredential[] = [
   {
-    id: "11111111-1111-4111-8111-111111111101",
-    name: "Maya Patel",
-    email: "maya.patel@pasco-demo.org",
-    avatar_color: "#FA855A",
-    age_range: "under_18",
-    interests: ["volunteering", "arts", "music", "learning"],
-    hobbies: ["Photography", "Robotics & Coding", "Reading Circles"],
-    audience_tags: ["student", "volunteer"],
-    access_needs: [],
-    onboarding_completed: true,
+    username: "maya_patel",
+    password: "sunroom2027",
+    personaLabel: "Teenager Looking to Socialize (17, Lutz)",
+    user: {
+      id: "11111111-1111-4111-8111-111111111101",
+      name: "Maya Patel",
+      username: "maya_patel",
+      email: "maya@sunroom.local",
+      bio: "High school junior in Lutz looking to meet peers, earn service hours, and catch weekend arts & music.",
+      avatar_color: "#FA855A",
+      age_range: "under_18",
+      interests: ["volunteering", "arts", "music", "learning"],
+      hobbies: ["Photography", "Robotics & Coding", "Reading Circles"],
+      audience_tags: ["student", "volunteer"],
+      access_needs: [],
+      onboarding_completed: true,
+    },
   },
   {
-    id: "11111111-1111-4111-8111-111111111102",
-    name: "Eleanor Vance",
-    email: "eleanor.vance@npr-demo.org",
-    avatar_color: "#62C4DA",
-    age_range: "seniors_60_plus",
-    interests: ["seniors", "arts", "learning", "food"],
-    hobbies: ["Watercolor", "Gardening", "Reading Circles"],
-    audience_tags: ["seniors_60_plus"],
-    access_needs: ["wheelchair", "large_print"],
-    onboarding_completed: true,
+    username: "eleanor_vance",
+    password: "sunroom2027",
+    personaLabel: "Older Adult / Senior (68, New Port Richey)",
+    user: {
+      id: "11111111-1111-4111-8111-111111111102",
+      name: "Eleanor Vance",
+      username: "eleanor_vance",
+      email: "eleanor@sunroom.local",
+      bio: "Retired teacher in New Port Richey seeking daytime social clubs, watercolor circles, and accessible venues.",
+      avatar_color: "#62C4DA",
+      age_range: "seniors_60_plus",
+      interests: ["seniors", "arts", "learning", "food"],
+      hobbies: ["Watercolor", "Gardening", "Reading Circles"],
+      audience_tags: ["seniors_60_plus"],
+      access_needs: ["wheelchair", "large_print"],
+      onboarding_completed: true,
+    },
   },
   {
-    id: "11111111-1111-4111-8111-111111111103",
-    name: "Marcus Brooks",
-    email: "marcus.brooks@tampa-demo.org",
-    avatar_color: "#C93638",
-    age_range: "26_44",
-    interests: ["kids", "sports", "food", "music"],
-    hobbies: ["Kayaking", "Cooking", "Pickleball"],
-    audience_tags: ["parent", "new_resident"],
-    access_needs: ["sensory_friendly", "wheelchair"],
-    onboarding_completed: true,
+    username: "jordan_reyes",
+    password: "sunroom2027",
+    personaLabel: "New to Tampa (26, Tampa Heights)",
+    user: {
+      id: "11111111-1111-4111-8111-111111111103",
+      name: "Jordan Reyes",
+      username: "jordan_reyes",
+      email: "jordan@sunroom.local",
+      bio: "26-year-old who just moved to Tampa Bay—looking for pickup sports, live music, fresh markets, and new friends.",
+      avatar_color: "#C93638",
+      age_range: "26_44",
+      interests: ["sports", "music", "food", "volunteering"],
+      hobbies: ["Kayaking", "Pickleball", "Cooking"],
+      audience_tags: ["new_resident", "young_adult"],
+      access_needs: ["free_transit"],
+      onboarding_completed: true,
+    },
   },
 ];
+
+export const DEMO_USERS: UserProfile[] = DEMO_ACCOUNTS.map((a) => a.user);
 
 export const DEMO_FRIENDSHIPS: Friendship[] = [
   {
@@ -56,6 +86,12 @@ export const DEMO_FRIENDSHIPS: Friendship[] = [
   {
     id: "fr-2",
     user_a: DEMO_USERS[0].id,
+    user_b: DEMO_USERS[2].id,
+    status: "accepted",
+  },
+  {
+    id: "fr-3",
+    user_a: DEMO_USERS[1].id,
     user_b: DEMO_USERS[2].id,
     status: "accepted",
   },
@@ -100,7 +136,7 @@ export const DEMO_USER_EVENTS: UserEventState[] = [
   },
   {
     user_id: DEMO_USERS[2].id,
-    event_id: "cur-glazer-sunshine-sunday",
+    event_id: "cur-wesley-chapel-pickleball",
     starred: true,
     bookmarked: true,
     signed_up: true,
@@ -121,8 +157,8 @@ export const DEMO_USER_EVENTS: UserEventState[] = [
 export const DEMO_GROUPS: CommunityGroup[] = [
   {
     id: "grp-pasco-weekend",
-    name: "Pasco & Lutz Weekend Crew",
-    description: "Neighbors sharing free markets, volunteer shifts, and live music around Land O' Lakes, Lutz, and New Port Richey.",
+    name: "Pasco & Tampa Weekend Crew",
+    description: "Neighbors sharing free markets, volunteer shifts, pickup sports, and live music across Pasco & Hillsborough.",
     created_by: DEMO_USERS[0].id,
     member_ids: [DEMO_USERS[0].id, DEMO_USERS[1].id, DEMO_USERS[2].id],
   },
@@ -148,9 +184,9 @@ export const DEMO_BOARDS: EventBoard[] = [
         created_at: new Date().toISOString(),
       },
       {
-        event_id: "cur-glazer-sunshine-sunday",
+        event_id: "cur-ybor-saturday-market",
         added_by: DEMO_USERS[2].id,
-        note: "Sensory-friendly early museum morning.",
+        note: "Great spot to meet people new to Tampa.",
         created_at: new Date().toISOString(),
       },
     ],
@@ -177,7 +213,7 @@ export const DEMO_MESSAGES: DirectMessage[] = [
     id: "msg-3",
     from_user: DEMO_USERS[2].id,
     to_user: DEMO_USERS[0].id,
-    text: "Just saw Curtis Hixon Yoga got postponed—glad the Sunroom banner caught it! Want to hit Sims Park Market instead?",
+    text: "Hey! Just moved to Tampa Heights—want to check out Sims Park Market or Ybor Saturday Market this weekend?",
     shared_event_id: "cur-sims-park-concert",
     created_at: new Date(Date.now() - 1000 * 60 * 25).toISOString(),
   },

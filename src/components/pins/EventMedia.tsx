@@ -13,22 +13,22 @@ interface EventMediaProps {
 }
 
 /**
- * Enforces the required media fallback chain:
- * 1. Event image (or credited organizer/Wikimedia CC photo)
- * 2. Custom Corporate Memphis SVG illustration for the primary category
+ * Clean editorial media container with fallback chain:
+ * 1. Event image (or credited organizer/Wikimedia photo)
+ * 2. Custom palette-harmonized Corporate Memphis SVG illustration
  */
 export function EventMedia({
   title,
   imageUrl,
   imageCredit,
   primaryCategory,
-  heightClass = "h-40",
+  heightClass = "h-44",
 }: EventMediaProps) {
   const [failed, setFailed] = useState(false);
 
   if (imageUrl && !failed) {
     return (
-      <figure className={`relative w-full ${heightClass} overflow-hidden rounded-xl border-2 border-[#2A1512] bg-[#FFFDF5]`}>
+      <figure className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-[#E6DDD1] bg-[#FAF7F2]`}>
         <img
           src={imageUrl}
           alt={title}
@@ -37,7 +37,7 @@ export function EventMedia({
           className="h-full w-full object-cover"
         />
         {imageCredit && (
-          <figcaption className="absolute bottom-1.5 right-1.5 rounded bg-[#FFFDF5]/95 px-2 py-0.5 text-[10px] font-medium text-[#2A1512] border border-[#2A1512]">
+          <figcaption className="absolute bottom-1.5 right-1.5 rounded-md bg-[#FFFFFF]/92 px-2 py-0.5 text-[10px] font-medium text-[#2A1512] border border-[#E6DDD1]">
             {imageCredit}
           </figcaption>
         )}
@@ -46,7 +46,7 @@ export function EventMedia({
   }
 
   return (
-    <div className={`w-full ${heightClass} overflow-hidden rounded-xl border-2 border-[#2A1512] bg-[#FFFDF5]`}>
+    <div className={`w-full ${heightClass} overflow-hidden rounded-xl border border-[#E6DDD1] bg-[#FAF7F2]`}>
       <CategoryIllustration category={primaryCategory} className="h-full w-full" />
     </div>
   );

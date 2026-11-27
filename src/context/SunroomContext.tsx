@@ -15,6 +15,7 @@ import type {
 import {
   acceptOrAddFriend,
   addEventToBoard,
+  authenticateDemoAccount,
   countVisibleFriendsGoing,
   createBoard,
   createGroup,
@@ -29,9 +30,11 @@ import {
   getMessages,
   getSnapshotEvents,
   getSupabaseClient,
+  isSessionLoggedOut,
   loadEvents,
   saveActiveUser,
   sendMessage,
+  setSessionLoggedOut,
   switchDemoUser,
   upsertUserEvent,
 } from "@/lib/data-client";
@@ -42,6 +45,7 @@ interface SunroomContextValue {
   dataMode: "supabase" | "offline_snapshot";
   syncedAt: string;
   activeUser: UserProfile;
+  isAuthenticated: boolean;
   demoUsers: UserProfile[];
   userEvents: UserEventState[];
   dismissedAlerts: DismissedAlert[];
@@ -56,6 +60,8 @@ interface SunroomContextValue {
   closeEventModal: () => void;
   updateProfile: (patch: Partial<UserProfile>) => void;
   selectDemoUser: (userId: string) => void;
+  loginWithCredentials: (identifier: string, password: string) => { ok: boolean; error?: string };
+  logout: () => void;
   toggleStar: (eventId: string) => void;
   toggleBookmark: (eventId: string) => void;
   setSignedUp: (eventId: string, signedUp: boolean) => void;
@@ -80,6 +86,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
 
   const [demoUsers] = useState<UserProfile[]>(() => getDemoUsers());
   const [activeUser, setActiveUser] = useState<UserProfile>(() => getDemoUsers()[0]);
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [userEvents, setUserEvents] = useState<UserEventState[]>([]);
   const [dismissedAlerts, setDismissedAlerts] = useState<DismissedAlert[]>([]);
   const [friendships, setFriendships] = useState<Friendship[]>([]);
@@ -93,7 +100,9 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   // Hydrate client local state & Supabase live feed if configured
   useEffect(() => {
     initSessionTimer();
+    const loggedOut = isSessionLoggedOut();
     const user = getActiveUser();
+    setIsAuthenticated(!loggedOut);
     setActiveUser(user);
     setUserEvents(getAllUserEvents());
     setDismissedAlerts(getDismissedAlerts(user.id));
@@ -151,8 +160,26 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
 
   const selectDemoUser = useCallback((userId: string) => {
     const switched = switchDemoUser(userId);
+    setSessionLoggedOut(false);
+    setIsAuthenticated(true);
     setActiveUser(switched);
     setDismissedAlerts(getDismissedAlerts(switched.id));
+  }, []);
+
+  const loginWithCredentials = useCallback((identifier: string, password: string) => {
+    const user = authenticateDemoAccount(identifier, password);
+    if (!user) {
+      return { ok: false, error: "Invalid username/email or password. Check the demo credentials below." };
+    }
+    setIsAuthenticated(true);
+    setActiveUser(user);
+    setDismissedAlerts(getDismissedAlerts(user.id));
+    return { ok: true };
+  }, []);
+
+  const logout = useCallback(() => {
+    setSessionLoggedOut(true);
+    setIsAuthenticated(false);
   }, []);
 
   const toggleStar = useCallback(
@@ -254,6 +281,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     dataMode,
     syncedAt,
     activeUser,
+    isAuthenticated,
     demoUsers,
     userEvents,
     dismissedAlerts,
@@ -268,6 +296,8 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     closeEventModal,
     updateProfile,
     selectDemoUser,
+    loginWithCredentials,
+    logout,
     toggleStar,
     toggleBookmark,
     setSignedUp,

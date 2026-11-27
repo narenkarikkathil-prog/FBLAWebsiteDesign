@@ -2,7 +2,16 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { MapPin, Search, SlidersHorizontal, Sun } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  BookmarkCheck,
+  BookOpen,
+  MapPin,
+  Search,
+  SlidersHorizontal,
+  Users,
+} from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { computeEventScore } from "@/lib/scoring";
 import { CATEGORIES } from "@/lib/constants";
@@ -13,7 +22,9 @@ export default function HomePage() {
   const {
     events,
     activeUser,
+    isAuthenticated,
     userEvents,
+    boards,
     getFriendsGoingCount,
     setOnboardingOpen,
   } = useSunroom();
@@ -23,6 +34,14 @@ export default function HomePage() {
   const [freeOnly, setFreeOnly] = useState(false);
   const [accessibleOnly, setAccessibleOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  const savedCount = useMemo(
+    () =>
+      userEvents.filter(
+        (ue) => ue.user_id === activeUser.id && (ue.signed_up || ue.starred || ue.bookmarked),
+      ).length,
+    [userEvents, activeUser.id],
+  );
 
   const starredCategories = useMemo(() => {
     const set = new Set<CategoryKey>();
@@ -39,6 +58,7 @@ export default function HomePage() {
     return set;
   }, [events, userEvents, activeUser.id]);
 
+  // Sort uniform cards strictly by personalized relevance score
   const scoredEvents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
@@ -68,149 +88,214 @@ export default function HomePage() {
     starredCategories,
   ]);
 
+  const hubTabs = [
+    {
+      href: "/my-stuff",
+      title: "My Stuff",
+      subtitle: `${savedCount} saved or signed-up pins`,
+      icon: BookmarkCheck,
+      accent: "bg-[#FFDE96]/45",
+    },
+    {
+      href: "/map",
+      title: "Neighborhood Map",
+      subtitle: `${events.length} geocoded Pasco & Hillsborough spots`,
+      icon: MapPin,
+      accent: "bg-[#62C4DA]/25",
+    },
+    {
+      href: "/social",
+      title: "Community Circles",
+      subtitle: `${boards.length} shared boards & neighbor DMs`,
+      icon: Users,
+      accent: "bg-[#FA855A]/25",
+    },
+    {
+      href: "/sources",
+      title: "Cited Sources",
+      subtitle: "Verified local calendars & org citations",
+      icon: BookOpen,
+      accent: "bg-[#F3EDE4]",
+    },
+    {
+      href: "/about",
+      title: "Planning & Metrics",
+      subtitle: "WCAG audit, personas & live telemetry",
+      icon: BarChart3,
+      accent: "bg-[#FFDE96]/35",
+    },
+  ];
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      {/* Local Warm Hero */}
-      <section className="mb-8 rounded-[26px] border-2 border-[#2A1512] bg-[#FFFDF5] p-6 shadow-[6px_6px_0px_#2A1512] sm:p-8">
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+      {/* Calm Editorial Hero */}
+      <section className="editorial-panel px-6 py-8 sm:px-10 sm:py-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-[#2A1512] bg-[#FFDE96] px-3 py-1 text-xs font-bold text-[#2A1512]">
-              <Sun className="h-3.5 w-3.5 text-[#C93638]" aria-hidden="true" />
-              <span>Good afternoon, {activeUser.name} · Personalized for your neighborhood</span>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C93638]">
+              {isAuthenticated ? `Welcome back, ${activeUser.name}` : "Guest Preview"} · Pasco &amp; Hillsborough, FL
             </p>
-            <h1 className="mt-3 font-serif text-3xl font-bold leading-tight text-[#C93638] sm:text-4xl">
-              What&apos;s happening around Pasco &amp; Hillsborough
+            <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#2A1512] sm:text-4xl">
+              Your neighborhood calendar, arranged with warmth.
             </h1>
-            <p className="mt-2 text-base font-medium text-[#2A1512]">
-              From Elfers senior lunches and Lutz church picnics to NAMI support circles and Tampa sensory-friendly museum mornings—pinned in one sunny spot.
+            <p className="mt-3 text-base leading-relaxed text-[#5E433D]">
+              Libraries, seniors (60+) socials, church outreach, support circles, and sensory-friendly mornings—sorted by what fits you best.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => setOnboardingOpen(true)}
-              className="rounded-full border-2 border-[#2A1512] bg-[#FA855A] px-4 py-2 text-sm font-bold text-[#2A1512] shadow-[3px_3px_0px_#2A1512] hover:bg-[#ff946d]"
+              className="rounded-full bg-[#C93638] px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#b02c2e]"
             >
-              Personalize My Pins
+              Tune Interests
             </button>
             <Link
-              href="/map"
-              className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#2A1512] bg-[#62C4DA] px-4 py-2 text-sm font-bold text-[#2A1512] shadow-[3px_3px_0px_#2A1512] hover:bg-[#77cfe3]"
+              href="/account"
+              className="rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-5 py-2.5 text-sm font-semibold text-[#2A1512] transition-colors hover:border-[#C93638]"
             >
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              <span>Open Map View</span>
+              {isAuthenticated ? "Account Settings" : "Sign In"}
             </Link>
           </div>
         </div>
 
-        {/* Search & Quick Filters */}
-        <div className="mt-6 flex flex-col gap-4 border-t-2 border-[#2A1512]/10 pt-5">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center">
-            <div className="relative flex-1">
-              <label htmlFor="feed-search" className="visually-hidden">
-                Search local events, churches, libraries, and support groups
-              </label>
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2A1512]"
-                aria-hidden="true"
-              />
-              <input
-                id="feed-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Lutz, New Port Richey, Tampa, church, bingo, volunteer..."
-                className="w-full rounded-full border-2 border-[#2A1512] bg-[#F6FFEA] py-2.5 pl-10 pr-4 text-sm font-medium text-[#2A1512] placeholder:text-[#4D2C26]"
-              />
-            </div>
+        {/* Organized Hub Tabs Strip */}
+        <nav aria-label="Workspace sections" className="mt-8 grid gap-3 border-t border-[#EFE8DC] pt-6 sm:grid-cols-2 lg:grid-cols-5">
+          {hubTabs.map(({ href, title, subtitle, icon: Icon, accent }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex items-start justify-between gap-3 rounded-2xl border border-[#ECE4D8] bg-[#FAF7F2]/70 p-3.5 transition-all hover:border-[#C93638]/50 hover:bg-[#FFFFFF]"
+            >
+              <div className="flex items-start gap-3">
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${accent} text-[#2A1512]`}>
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-serif text-sm font-semibold text-[#2A1512] group-hover:text-[#C93638]">
+                    {title}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#5E433D]">{subtitle}</p>
+                </div>
+              </div>
+              <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-[#5E433D] opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:text-[#C93638] group-hover:opacity-100" aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+      </section>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <SlidersHorizontal className="h-4 w-4 text-[#2A1512]" aria-hidden="true" />
-              <select
-                aria-label="Filter by county"
-                value={countyFilter}
-                onChange={(e) => setCountyFilter(e.target.value as "all" | "Pasco" | "Hillsborough")}
-                className="rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-3 py-2 text-xs font-bold text-[#2A1512]"
-              >
-                <option value="all">Both Counties</option>
-                <option value="Pasco">Pasco County</option>
-                <option value="Hillsborough">Hillsborough County</option>
-              </select>
-
-              <button
-                type="button"
-                aria-pressed={freeOnly}
-                onClick={() => setFreeOnly((p) => !p)}
-                className={`rounded-full border-2 border-[#2A1512] px-3.5 py-2 text-xs font-bold ${
-                  freeOnly ? "bg-[#C93638] text-[#F6FFEA]" : "bg-[#FFFDF5] text-[#2A1512]"
-                }`}
-              >
-                Free Only
-              </button>
-
-              <button
-                type="button"
-                aria-pressed={accessibleOnly}
-                onClick={() => setAccessibleOnly((p) => !p)}
-                className={`rounded-full border-2 border-[#2A1512] px-3.5 py-2 text-xs font-bold ${
-                  accessibleOnly ? "bg-[#62C4DA] text-[#2A1512]" : "bg-[#FFFDF5] text-[#2A1512]"
-                }`}
-              >
-                Accessibility Info
-              </button>
-            </div>
+      {/* Clean Filter & Search Controls */}
+      <section aria-label="Filter community pins" className="space-y-4">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center">
+          <div className="relative flex-1">
+            <label htmlFor="feed-search" className="visually-hidden">
+              Search local events, churches, libraries, and support groups
+            </label>
+            <Search
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E433D]"
+              aria-hidden="true"
+            />
+            <input
+              id="feed-search"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search Lutz, New Port Richey, Tampa, church, seniors, volunteer..."
+              className="w-full rounded-full border border-[#D6C9B8] bg-[#FFFFFF] py-2.5 pl-11 pr-4 text-sm text-[#2A1512] placeholder:text-[#5E433D]/75"
+            />
           </div>
 
-          {/* Category Chips */}
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter pins by category">
+          <div className="flex flex-wrap items-center gap-2">
+            <SlidersHorizontal className="h-4 w-4 text-[#5E433D]" aria-hidden="true" />
+            <select
+              aria-label="Filter by county"
+              value={countyFilter}
+              onChange={(e) => setCountyFilter(e.target.value as "all" | "Pasco" | "Hillsborough")}
+              className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#2A1512]"
+            >
+              <option value="all">Both Counties</option>
+              <option value="Pasco">Pasco County</option>
+              <option value="Hillsborough">Hillsborough County</option>
+            </select>
+
             <button
               type="button"
-              aria-pressed={selectedCategory === "all"}
-              onClick={() => setSelectedCategory("all")}
-              className={`rounded-full border-2 border-[#2A1512] px-3.5 py-1.5 text-xs font-bold ${
-                selectedCategory === "all"
-                  ? "bg-[#C93638] text-[#F6FFEA] shadow-[2px_2px_0px_#2A1512]"
-                  : "bg-[#FFFDF5] text-[#2A1512] hover:bg-[#FFDE96]"
+              aria-pressed={freeOnly}
+              onClick={() => setFreeOnly((p) => !p)}
+              className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                freeOnly
+                  ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
+                  : "border-[#D6C9B8] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
               }`}
             >
-              All ({events.length})
+              Free Only
             </button>
-            {CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat.key;
-              return (
-                <button
-                  key={cat.key}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedCategory(cat.key)}
-                  className={`rounded-full border-2 border-[#2A1512] px-3.5 py-1.5 text-xs font-bold ${
-                    active
-                      ? "bg-[#FFDE96] text-[#2A1512] shadow-[2px_2px_0px_#2A1512]"
-                      : "bg-[#FFFDF5] text-[#2A1512] hover:bg-[#FFDE96]/60"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
+
+            <button
+              type="button"
+              aria-pressed={accessibleOnly}
+              onClick={() => setAccessibleOnly((p) => !p)}
+              className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                accessibleOnly
+                  ? "border-[#2A1512] bg-[#FFDE96]/70 text-[#2A1512]"
+                  : "border-[#D6C9B8] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
+              }`}
+            >
+              Accessibility Info
+            </button>
           </div>
+        </div>
+
+        {/* Category Pills */}
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter pins by category">
+          <button
+            type="button"
+            aria-pressed={selectedCategory === "all"}
+            onClick={() => setSelectedCategory("all")}
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              selectedCategory === "all"
+                ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
+                : "border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
+            }`}
+          >
+            All ({events.length})
+          </button>
+          {CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat.key;
+            return (
+              <button
+                key={cat.key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedCategory(cat.key)}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? "border-[#2A1512] bg-[#FFDE96] text-[#2A1512]"
+                    : "border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {/* Masonry Board */}
+      {/* Uniform Score-Ordered Grid */}
       <section aria-label="Personalized community event board">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#4D2C26]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#5E433D]">
           <span>
-            Showing <strong className="text-[#2A1512]">{scoredEvents.length}</strong> curated community pins (sized L / M / S by your personal score)
+            Showing <strong className="text-[#2A1512]">{scoredEvents.length}</strong> listings sorted by relevance for{" "}
+            <strong className="text-[#2A1512]">{isAuthenticated ? activeUser.name : "Guest Preview"}</strong>
           </span>
-          <span>Click any pin to flip it open for full address, accessibility &amp; sign-up</span>
+          <span>Click any card to flip for full details &amp; registration</span>
         </div>
 
         {scoredEvents.length === 0 ? (
-          <div className="rounded-3xl border-2 border-[#2A1512] bg-[#FFFDF5] p-10 text-center">
-            <h2 className="font-serif text-xl font-bold text-[#C93638]">No pins match those filters yet</h2>
-            <p className="mt-2 text-sm text-[#2A1512]">
+          <div className="editorial-panel p-12 text-center">
+            <h2 className="font-serif text-xl font-semibold text-[#C93638]">No listings match those filters</h2>
+            <p className="mt-2 text-sm text-[#5E433D]">
               Try clearing your search or switching back to Both Counties.
             </p>
             <button
@@ -222,15 +307,15 @@ export default function HomePage() {
                 setAccessibleOnly(false);
                 setSearchQuery("");
               }}
-              className="mt-4 rounded-full border-2 border-[#2A1512] bg-[#FFDE96] px-5 py-2 text-sm font-bold text-[#2A1512]"
+              className="mt-4 rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2]"
             >
               Reset All Filters
             </button>
           </div>
         ) : (
-          <div className="masonry-grid">
+          <div className="uniform-grid">
             {scoredEvents.map((scored, idx) => (
-              <EventPinCard key={scored.event.id} scored={scored} index={idx} />
+              <EventPinCard key={scored.event.id} scored={scored} rank={idx} />
             ))}
           </div>
         )}

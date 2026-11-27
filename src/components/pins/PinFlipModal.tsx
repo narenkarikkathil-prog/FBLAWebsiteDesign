@@ -44,7 +44,6 @@ export function PinFlipModal() {
   const [selectedFriendId, setSelectedFriendId] = useState("");
   const [actionToast, setActionToast] = useState<string | null>(null);
 
-  // Sync native <dialog> modal open/close ONLY when activeModalEvent changes (prevents board/friend updates from resetting toast/flip)
   const activeEventId = activeModalEvent?.id ?? null;
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -74,7 +73,6 @@ export function PinFlipModal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeEventId, reducedMotion]);
 
-  // Light dismiss (click outside dialog rect) + Esc sync
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -115,31 +113,26 @@ export function PinFlipModal() {
   const startDate = ev ? new Date(ev.start_time) : null;
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="pin-modal-title"
-      className="w-full"
-    >
+    <dialog ref={dialogRef} aria-labelledby="pin-modal-title" className="w-full">
       {ev && (
         <div className="perspective-1200 relative mx-auto w-full max-w-2xl p-2">
           <motion.div
-            initial={reducedMotion ? { opacity: 0 } : { scale: 0.88, rotateY: 0, opacity: 0.6 }}
+            initial={reducedMotion ? { opacity: 0 } : { scale: 0.92, rotateY: 0, opacity: 0.7 }}
             animate={
               reducedMotion
                 ? { opacity: 1 }
                 : { scale: 1, rotateY: flipped ? 180 : 0, opacity: 1 }
             }
-            transition={{ duration: reducedMotion ? 0.18 : 0.62, type: "spring", stiffness: 170, damping: 20 }}
+            transition={{ duration: reducedMotion ? 0.18 : 0.6, type: "spring", stiffness: 170, damping: 22 }}
             className="preserve-3d relative w-full"
           >
-            {/* Front Card (shown briefly during flip start when motion enabled) */}
             {!reducedMotion && (
               <div
                 aria-hidden={flipped}
-                className="backface-hidden absolute inset-0 rounded-[24px] border-2 border-[#2A1512] bg-[#FFDE96] p-6 shadow-[6px_6px_0px_#2A1512]"
+                className="backface-hidden absolute inset-0 rounded-[24px] border border-[#E6DDD1] bg-[#FFFFFF] p-6 shadow-2xl"
               >
-                <h2 className="font-serif text-2xl font-bold text-[#2A1512]">{ev.title}</h2>
-                <p className="mt-1 text-sm font-semibold text-[#2A1512]">{ev.org}</p>
+                <h2 className="font-serif text-2xl font-semibold text-[#2A1512]">{ev.title}</h2>
+                <p className="mt-1 text-sm text-[#5E433D]">{ev.org}</p>
                 <div className="mt-4">
                   <EventMedia
                     title={ev.title}
@@ -152,31 +145,29 @@ export function PinFlipModal() {
               </div>
             )}
 
-            {/* Back Card (Full Details after Y-axis flip, or crossfade under reduced motion) */}
             <div
               style={reducedMotion ? undefined : { transform: "rotateY(180deg)" }}
-              className="backface-hidden max-h-[85dvh] overflow-y-auto rounded-[24px] border-2 border-[#2A1512] bg-[#FFFDF5] p-5 text-[#2A1512] shadow-[6px_6px_0px_#2A1512] sm:p-7"
+              className="backface-hidden max-h-[85dvh] overflow-y-auto rounded-[24px] border border-[#E6DDD1] bg-[#FFFFFF] p-6 text-[#2A1512] shadow-2xl sm:p-8"
             >
-              {/* Modal Header */}
-              <div className="flex items-start justify-between gap-4 border-b-2 border-[#2A1512]/15 pb-4">
+              <div className="flex items-start justify-between gap-4 border-b border-[#EFE8DC] pb-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     {ev.category.map((c) => (
                       <span
                         key={c}
-                        className="rounded-full border border-[#2A1512] bg-[#FFDE96] px-2.5 py-0.5 text-xs font-bold text-[#2A1512]"
+                        className="rounded-full bg-[#F3EDE4] px-2.5 py-0.5 text-xs font-semibold text-[#2A1512]"
                       >
                         {getCategoryLabel(c)}
                       </span>
                     ))}
-                    <span className="rounded-full border border-[#2A1512] bg-[#62C4DA] px-2.5 py-0.5 text-xs font-bold text-[#2A1512]">
+                    <span className="rounded-full bg-[#62C4DA]/30 px-2.5 py-0.5 text-xs font-semibold text-[#2A1512]">
                       {ev.county} County
                     </span>
                   </div>
-                  <h1 id="pin-modal-title" className="mt-2 font-serif text-2xl font-bold leading-tight text-[#C93638] sm:text-3xl">
+                  <h1 id="pin-modal-title" className="mt-2 font-serif text-2xl font-semibold leading-tight text-[#2A1512] sm:text-3xl">
                     {ev.title}
                   </h1>
-                  <p className="mt-1 text-sm font-semibold text-[#2A1512]">
+                  <p className="mt-1 text-sm font-medium text-[#5E433D]">
                     Hosted by {ev.org}
                   </p>
                 </div>
@@ -186,58 +177,55 @@ export function PinFlipModal() {
                   onClick={closeEventModal}
                   autoFocus
                   aria-label="Close event details"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#2A1512] bg-[#FFDE96] text-[#2A1512] hover:bg-[#FA855A]"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
-              {/* Status Alert if not active */}
               {ev.status !== "active" && (
-                <div className="mt-4 rounded-xl border-2 border-[#2A1512] bg-[#FFDE96] p-3 text-sm font-semibold text-[#2A1512]">
+                <div className="mt-4 rounded-xl border border-[#FFDE96] bg-[#FFDE96]/35 p-3 text-sm font-medium text-[#2A1512]">
                   <strong className="text-[#C93638]">Schedule Update ({ev.status.replace("_", " ")}):</strong>{" "}
                   {ev.status_note ?? "Check organizer page for updated timing."}
                 </div>
               )}
 
-              {/* Full Details */}
-              <div className="mt-4 space-y-4">
+              <div className="mt-5 space-y-5">
                 <p className="text-base leading-relaxed text-[#2A1512]">{ev.description}</p>
 
-                <div className="grid gap-3 rounded-2xl border-2 border-[#2A1512] bg-[#F6FFEA] p-4 sm:grid-cols-2">
+                <div className="grid gap-4 rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4 sm:grid-cols-2">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#4D2C26]">When &amp; Cost</p>
-                    <p className="mt-1 text-sm font-bold text-[#2A1512]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#5E433D]">When &amp; Cost</p>
+                    <p className="mt-1 text-sm font-semibold text-[#2A1512]">
                       {startDate?.toLocaleDateString("en-US", {
                         weekday: "long",
                         month: "long",
                         day: "numeric",
                       })}
                     </p>
-                    <p className="text-sm font-medium text-[#2A1512]">
+                    <p className="text-sm text-[#2A1512]">
                       {startDate?.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} ·{" "}
-                      <span className="font-bold text-[#C93638]">{ev.price_label}</span>
+                      <span className="font-semibold text-[#C93638]">{ev.price_label}</span>
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#4D2C26]">Where</p>
-                    <p className="mt-1 flex items-start gap-1.5 text-sm font-bold text-[#2A1512]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#5E433D]">Where</p>
+                    <p className="mt-1 flex items-start gap-1.5 text-sm font-semibold text-[#2A1512]">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C93638]" aria-hidden="true" />
                       <span>{ev.location}</span>
                     </p>
-                    <p className="text-xs font-medium text-[#4D2C26]">{ev.address}</p>
+                    <p className="text-xs text-[#5E433D]">{ev.address}</p>
                   </div>
                 </div>
 
-                {/* Accessibility features */}
                 {ev.access_needs.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold text-[#2A1512]">Accessibility:</span>
+                    <span className="text-xs font-semibold text-[#5E433D]">Accessibility:</span>
                     {ev.access_needs.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-[#2A1512] bg-[#FFFDF5] px-2.5 py-0.5 text-xs font-semibold text-[#2A1512]"
+                        className="rounded-full border border-[#E6DDD1] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-medium text-[#2A1512]"
                       >
                         {tag.replace(/_/g, " ")}
                       </span>
@@ -245,14 +233,15 @@ export function PinFlipModal() {
                   </div>
                 )}
 
-                {/* Star, Bookmark & Sign Up Actions */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => toggleStar(ev.id)}
                     aria-pressed={isStarred}
-                    className={`inline-flex items-center gap-1.5 rounded-full border-2 border-[#2A1512] px-4 py-2 text-sm font-bold ${
-                      isStarred ? "bg-[#C93638] text-[#F6FFEA]" : "bg-[#FFDE96] text-[#2A1512]"
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                      isStarred
+                        ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
+                        : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512] hover:border-[#C93638]"
                     }`}
                   >
                     <Star className="h-4 w-4" fill={isStarred ? "currentColor" : "none"} aria-hidden="true" />
@@ -263,8 +252,10 @@ export function PinFlipModal() {
                     type="button"
                     onClick={() => toggleBookmark(ev.id)}
                     aria-pressed={isBookmarked}
-                    className={`inline-flex items-center gap-1.5 rounded-full border-2 border-[#2A1512] px-4 py-2 text-sm font-bold ${
-                      isBookmarked ? "bg-[#FA855A] text-[#2A1512]" : "bg-[#FFFDF5] text-[#2A1512]"
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                      isBookmarked
+                        ? "border-[#FA855A] bg-[#FA855A] text-[#2A1512]"
+                        : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512] hover:border-[#FA855A]"
                     }`}
                   >
                     <Bookmark className="h-4 w-4" fill={isBookmarked ? "currentColor" : "none"} aria-hidden="true" />
@@ -279,24 +270,23 @@ export function PinFlipModal() {
                       trackMetric("signup_click");
                       setClickedSignup(true);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#2A1512] bg-[#C93638] px-5 py-2 text-sm font-bold text-[#F6FFEA] shadow-[3px_3px_0px_#2A1512] hover:bg-[#a92a2c]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
                   >
                     <span>Sign up on organizer page</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
 
-                {/* Self-Confirm External Sign Up Prompt */}
                 {(clickedSignup || isSignedUp) && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#2A1512] bg-[#FFDE96] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FFDE96] bg-[#FFDE96]/35 p-3.5">
                     {isSignedUp ? (
-                      <p className="flex items-center gap-2 text-sm font-bold text-[#2A1512]">
-                        <CheckCircle2 className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
-                        Marked as Signed Up in My Stuff!
+                      <p className="flex items-center gap-2 text-sm font-semibold text-[#2A1512]">
+                        <CheckCircle2 className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
+                        Marked as Going in My Stuff
                       </p>
                     ) : (
-                      <p className="text-sm font-bold text-[#2A1512]">
-                        Did you sign up on {ev.org}&apos;s site?
+                      <p className="text-sm font-semibold text-[#2A1512]">
+                        Did you finish signing up on {ev.org}&apos;s site?
                       </p>
                     )}
                     <div className="flex items-center gap-2">
@@ -305,14 +295,14 @@ export function PinFlipModal() {
                           <button
                             type="button"
                             onClick={() => setSignedUp(ev.id, true)}
-                            className="rounded-full border-2 border-[#2A1512] bg-[#C93638] px-3.5 py-1 text-xs font-bold text-[#F6FFEA]"
+                            className="rounded-full bg-[#C93638] px-3.5 py-1 text-xs font-semibold text-[#FAF7F2]"
                           >
                             Yes, I signed up
                           </button>
                           <button
                             type="button"
                             onClick={() => setClickedSignup(false)}
-                            className="rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-3 py-1 text-xs font-bold text-[#2A1512]"
+                            className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2A1512]"
                           >
                             Not yet
                           </button>
@@ -321,7 +311,7 @@ export function PinFlipModal() {
                         <button
                           type="button"
                           onClick={() => setSignedUp(ev.id, false)}
-                          className="rounded-full border border-[#2A1512] bg-[#FFFDF5] px-3 py-1 text-xs font-semibold text-[#2A1512]"
+                          className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1 text-xs font-medium text-[#2A1512]"
                         >
                           Undo
                         </button>
@@ -330,18 +320,17 @@ export function PinFlipModal() {
                   </div>
                 )}
 
-                {/* Visibility & Social Share Controls */}
-                <div className="space-y-3 rounded-2xl border-2 border-[#2A1512] bg-[#F6FFEA] p-4">
+                <div className="space-y-3 rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label htmlFor="pin-visibility-select" className="flex items-center gap-1.5 text-xs font-bold text-[#2A1512]">
-                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Who can see your save/RSVP?</span>
+                    <label htmlFor="pin-visibility-select" className="flex items-center gap-1.5 text-xs font-semibold text-[#2A1512]">
+                      <Lock className="h-3.5 w-3.5 text-[#5E433D]" aria-hidden="true" />
+                      <span>Visibility</span>
                     </label>
                     <select
                       id="pin-visibility-select"
                       value={visibility}
                       onChange={(e) => setVisibility(ev.id, e.target.value as EventVisibility, groups[0]?.id)}
-                      className="rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-3 py-1 text-xs font-bold text-[#2A1512]"
+                      className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2A1512]"
                     >
                       <option value="private">Private (only me)</option>
                       <option value="friends">Friends</option>
@@ -356,7 +345,7 @@ export function PinFlipModal() {
                           aria-label="Choose a group board"
                           value={selectedBoardId}
                           onChange={(e) => setSelectedBoardId(e.target.value)}
-                          className="min-w-0 flex-1 rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-3 py-1.5 text-xs font-semibold text-[#2A1512]"
+                          className="min-w-0 flex-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#2A1512]"
                         >
                           {boards.map((b) => (
                             <option key={b.id} value={b.id}>
@@ -369,10 +358,10 @@ export function PinFlipModal() {
                           onClick={() => {
                             if (selectedBoardId) {
                               pinToBoard(selectedBoardId, ev.id);
-                              setActionToast("Pinned to shared group board!");
+                              setActionToast("Pinned to shared group board.");
                             }
                           }}
-                          className="inline-flex items-center gap-1 rounded-full border-2 border-[#2A1512] bg-[#62C4DA] px-3 py-1.5 text-xs font-bold text-[#2A1512]"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#62C4DA]/45 px-3 py-1.5 text-xs font-semibold text-[#2A1512] hover:bg-[#62C4DA]/65"
                         >
                           <Users className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Add to Board</span>
@@ -386,7 +375,7 @@ export function PinFlipModal() {
                           aria-label="Choose friend to message"
                           value={selectedFriendId}
                           onChange={(e) => setSelectedFriendId(e.target.value)}
-                          className="min-w-0 flex-1 rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-3 py-1.5 text-xs font-semibold text-[#2A1512]"
+                          className="min-w-0 flex-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#2A1512]"
                         >
                           {demoUsers
                             .filter((u) => u.id !== activeUser.id)
@@ -404,9 +393,9 @@ export function PinFlipModal() {
                               `Check out "${ev.title}" in ${ev.county} County!`,
                               ev.id,
                             );
-                            setActionToast("Sent event card in Direct Messages!");
+                            setActionToast("Sent event card in Direct Messages.");
                           }}
-                          className="inline-flex items-center gap-1 rounded-full border-2 border-[#2A1512] bg-[#FA855A] px-3 py-1.5 text-xs font-bold text-[#2A1512]"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#FA855A]/75 px-3 py-1.5 text-xs font-semibold text-[#2A1512] hover:bg-[#FA855A]"
                         >
                           <Send className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Share DM</span>
@@ -416,20 +405,19 @@ export function PinFlipModal() {
                   </div>
 
                   {actionToast && (
-                    <p role="status" className="text-xs font-bold text-[#C93638]">
+                    <p role="status" className="text-xs font-semibold text-[#C93638]">
                       {actionToast}
                     </p>
                   )}
                 </div>
 
-                {/* Source Citation Link */}
-                <p className="text-xs text-[#4D2C26]">
+                <p className="text-xs text-[#5E433D]">
                   Verified Source:{" "}
                   <a
                     href={ev.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold underline hover:text-[#C93638]"
+                    className="font-medium underline hover:text-[#C93638]"
                   >
                     {ev.source_url}
                   </a>

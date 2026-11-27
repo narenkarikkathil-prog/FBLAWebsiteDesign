@@ -14,6 +14,7 @@ import type {
 } from "@/types/sunroom";
 import snapshotData from "@/data/events.snapshot.json";
 import {
+  DEMO_ACCOUNTS,
   DEMO_BOARDS,
   DEMO_FRIENDSHIPS,
   DEMO_GROUPS,
@@ -23,7 +24,8 @@ import {
 } from "@/data/demo-seed";
 
 const LS_KEYS = {
-  activeUser: "sunroom_active_user_v1",
+  activeUser: "sunroom_active_user_v2",
+  loggedOut: "sunroom_logged_out_v1",
   userEvents: "sunroom_user_events_v1",
   dismissedAlerts: "sunroom_dismissed_alerts_v1",
   boards: "sunroom_boards_v1",
@@ -105,6 +107,28 @@ export async function loadEvents(): Promise<{
 
 export function getDemoUsers(): UserProfile[] {
   return DEMO_USERS;
+}
+
+export function isSessionLoggedOut(): boolean {
+  return safeRead<boolean>(LS_KEYS.loggedOut, false);
+}
+
+export function setSessionLoggedOut(loggedOut: boolean) {
+  safeWrite(LS_KEYS.loggedOut, loggedOut);
+}
+
+export function authenticateDemoAccount(identifier: string, password: string): UserProfile | null {
+  const clean = identifier.trim().toLowerCase();
+  const match = DEMO_ACCOUNTS.find(
+    (acc) =>
+      (acc.username.toLowerCase() === clean ||
+        (acc.user.email ?? "").toLowerCase() === clean) &&
+      acc.password === password,
+  );
+  if (!match) return null;
+  safeWrite(LS_KEYS.loggedOut, false);
+  safeWrite(LS_KEYS.activeUser, match.user);
+  return match.user;
 }
 
 export function getActiveUser(): UserProfile {

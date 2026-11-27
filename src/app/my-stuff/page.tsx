@@ -57,19 +57,18 @@ export default function MyStuffPage() {
   }, [events, userStateByEvent, tab]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-8 rounded-[26px] border-2 border-[#2A1512] bg-[#FFFDF5] p-6 shadow-[6px_6px_0px_#2A1512] sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#C93638]">
-          {activeUser.name}&apos;s Saved Sunroom
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div className="editorial-panel mb-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
+          {activeUser.name}&apos;s Saved Collection
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-bold text-[#2A1512] sm:text-4xl">
+        <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
           My Stuff
         </h1>
-        <p className="mt-2 max-w-2xl text-sm font-medium text-[#4D2C26]">
-          Keep track of events you&apos;ve signed up for, starred, or bookmarked. Everything defaults to <strong>Private</strong> unless you choose to share it with Friends or a Group.
+        <p className="mt-2 max-w-2xl text-sm text-[#5E433D]">
+          Events you&apos;ve signed up for, starred, or bookmarked. Saves default to <strong className="text-[#2A1512]">Private</strong> unless you share them with Friends or a Group.
         </p>
 
-        {/* 3 Accessible Tabs */}
         <div
           role="tablist"
           aria-label="My saved event collections"
@@ -98,17 +97,17 @@ export default function MyStuffPage() {
                 aria-selected={active}
                 aria-controls="my-stuff-tabpanel"
                 onClick={() => setTab(key)}
-                className={`inline-flex items-center gap-2 rounded-full border-2 border-[#2A1512] px-4 py-2 text-sm font-bold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-[#C93638] text-[#F6FFEA] shadow-[3px_3px_0px_#2A1512]"
-                    : "bg-[#FFDE96] text-[#2A1512] hover:bg-[#FA855A]"
+                    ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
+                    : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 <span>{label}</span>
                 <span
-                  className={`rounded-full border border-[#2A1512] px-2 py-0.5 text-xs ${
-                    active ? "bg-[#F6FFEA] text-[#2A1512]" : "bg-[#FFFDF5] text-[#2A1512]"
+                  className={`rounded-full px-2 py-0.5 text-xs ${
+                    active ? "bg-[#FAF7F2] text-[#2A1512]" : "bg-[#FFFFFF] text-[#2A1512]"
                   }`}
                 >
                   {count}
@@ -119,191 +118,188 @@ export default function MyStuffPage() {
         </div>
       </div>
 
-      {/* Items List */}
       <div id="my-stuff-tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-      {visibleList.length === 0 ? (
-        <div className="rounded-[24px] border-2 border-[#2A1512] bg-[#FFFDF5] p-10 text-center shadow-[4px_4px_0px_#2A1512]">
-          <h2 className="font-serif text-2xl font-bold text-[#C93638]">
-            Nothing in {tab === "signed_up" ? "Signed Up" : tab === "starred" ? "Starred" : "Bookmarked"} yet
-          </h2>
-          <p className="mt-2 text-sm text-[#2A1512]">
-            Explore the Pasco &amp; Hillsborough feed or map to star, bookmark, or confirm your sign-ups.
-          </p>
-          <div className="mt-5 flex justify-center gap-3">
-            <Link
-              href="/"
-              className="rounded-full border-2 border-[#2A1512] bg-[#FFDE96] px-5 py-2 text-sm font-bold text-[#2A1512] shadow-[3px_3px_0px_#2A1512]"
-            >
-              Browse Feed
-            </Link>
-            <Link
-              href="/map"
-              className="rounded-full border-2 border-[#2A1512] bg-[#62C4DA] px-5 py-2 text-sm font-bold text-[#2A1512] shadow-[3px_3px_0px_#2A1512]"
-            >
-              Browse Map
-            </Link>
-          </div>
-        </div>
-      ) : (
-        <div className="grid gap-5 md:grid-cols-2">
-          {visibleList.map((ev, idx) => {
-            const st = userStateByEvent.get(ev.id)!;
-            const d = new Date(ev.start_time);
-            const cardBg = idx % 2 === 0 ? "bg-[#FFDE96]" : "bg-[#62C4DA]";
-
-            return (
-              <article
-                key={ev.id}
-                className={`pin-surface flex flex-col justify-between p-5 text-[#2A1512] ${cardBg}`}
+        {visibleList.length === 0 ? (
+          <div className="editorial-panel p-12 text-center">
+            <h2 className="font-serif text-2xl font-semibold text-[#C93638]">
+              Nothing in {tab === "signed_up" ? "Signed Up" : tab === "starred" ? "Starred" : "Bookmarked"} yet
+            </h2>
+            <p className="mt-2 text-sm text-[#5E433D]">
+              Explore the Pasco &amp; Hillsborough feed or map to star, bookmark, or confirm your sign-ups.
+            </p>
+            <div className="mt-5 flex justify-center gap-3">
+              <Link
+                href="/"
+                className="rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2]"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span className="inline-block rounded-full border border-[#2A1512] bg-[#FFFDF5] px-2.5 py-0.5 text-xs font-bold text-[#2A1512]">
-                        {ev.county} County · {ev.org}
-                      </span>
-                      {ev.status !== "active" && (
-                        <span className="ml-2 inline-block rounded-full border border-[#2A1512] bg-[#C93638] px-2.5 py-0.5 text-xs font-bold text-[#F6FFEA]">
-                          {ev.status.replace("_", " ")}
+                Browse Discover Feed
+              </Link>
+              <Link
+                href="/map"
+                className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-5 py-2 text-sm font-semibold text-[#2A1512]"
+              >
+                Open Map
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2">
+            {visibleList.map((ev) => {
+              const st = userStateByEvent.get(ev.id)!;
+              const d = new Date(ev.start_time);
+
+              return (
+                <article
+                  key={ev.id}
+                  className="editorial-card flex flex-col justify-between p-5 text-[#2A1512]"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <span className="inline-block rounded-full bg-[#F3EDE4] px-2.5 py-0.5 text-xs font-semibold text-[#2A1512]">
+                          {ev.county} County · {ev.org}
                         </span>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => openEventModal(ev)}
-                        className="mt-2 block text-left"
-                      >
-                        <h2 className="font-serif text-xl font-bold text-[#2A1512] hover:underline">
-                          {ev.title}
-                        </h2>
-                      </button>
-                    </div>
-
-                    <div className="flex gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => toggleStar(ev.id)}
-                        aria-pressed={st.starred}
-                        aria-label={st.starred ? `Unstar ${ev.title}` : `Star ${ev.title}`}
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#2A1512] ${
-                          st.starred ? "bg-[#C93638] text-[#FFDE96]" : "bg-[#FFFDF5] text-[#2A1512]"
-                        }`}
-                      >
-                        <Star className="h-4 w-4" fill={st.starred ? "currentColor" : "none"} aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleBookmark(ev.id)}
-                        aria-pressed={st.bookmarked}
-                        aria-label={st.bookmarked ? `Remove bookmark for ${ev.title}` : `Bookmark ${ev.title}`}
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#2A1512] ${
-                          st.bookmarked ? "bg-[#FA855A] text-[#2A1512]" : "bg-[#FFFDF5] text-[#2A1512]"
-                        }`}
-                      >
-                        <Bookmark className="h-4 w-4" fill={st.bookmarked ? "currentColor" : "none"} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="mt-3">
-                    <EventMedia
-                      title={ev.title}
-                      imageUrl={ev.image_url}
-                      imageCredit={ev.image_credit}
-                      primaryCategory={ev.category[0]}
-                      heightClass="h-36"
-                    />
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <span className="sticker-pill bg-[#FFFDF5] px-3 py-0.5 text-xs font-bold text-[#2A1512]">
-                      {d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
-                    </span>
-                    <span className="sticker-pill bg-[#FFFDF5] px-3 py-0.5 text-xs font-bold text-[#2A1512]">
-                      {d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
-                    </span>
-                    <span className="sticker-pill bg-[#FA855A] px-3 py-0.5 text-xs font-bold text-[#2A1512]">
-                      {ev.price_label}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Visibility + External Signup Self-Confirm */}
-                <div className="mt-4 space-y-2.5 rounded-2xl border-2 border-[#2A1512] bg-[#FFFDF5] p-3.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label
-                      htmlFor={`vis-${ev.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2A1512]"
-                    >
-                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Visibility:</span>
-                    </label>
-                    <select
-                      id={`vis-${ev.id}`}
-                      value={st.visibility}
-                      onChange={(e) =>
-                        setVisibility(ev.id, e.target.value as EventVisibility, groups[0]?.id)
-                      }
-                      className="rounded-full border-2 border-[#2A1512] bg-[#F6FFEA] px-3 py-1 text-xs font-bold text-[#2A1512]"
-                    >
-                      <option value="private">Private (default)</option>
-                      <option value="friends">Friends</option>
-                      <option value="group">Group ({groups[0]?.name ?? "Crew"})</option>
-                    </select>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2A1512]/15 pt-2.5">
-                    <a
-                      href={ev.signup_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => {
-                        trackMetric("signup_click");
-                        setConfirmPromptId(ev.id);
-                      }}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#C93638] underline"
-                    >
-                      <span>Organizer Sign-Up Page</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-
-                    {st.signed_up ? (
-                      <button
-                        type="button"
-                        onClick={() => setSignedUp(ev.id, false)}
-                        className="rounded-full border-2 border-[#2A1512] bg-[#C93638] px-3 py-1 text-xs font-bold text-[#F6FFEA]"
-                      >
-                        Signed Up (Undo)
-                      </button>
-                    ) : confirmPromptId === ev.id ? (
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#2A1512]">Did you sign up?</span>
+                        {ev.status !== "active" && (
+                          <span className="ml-2 inline-block rounded-full bg-[#C93638] px-2.5 py-0.5 text-xs font-semibold text-[#FAF7F2]">
+                            {ev.status.replace("_", " ")}
+                          </span>
+                        )}
                         <button
                           type="button"
-                          onClick={() => {
-                            setSignedUp(ev.id, true);
-                            setConfirmPromptId(null);
-                          }}
-                          className="rounded-full border border-[#2A1512] bg-[#C93638] px-2.5 py-0.5 text-xs font-bold text-[#F6FFEA]"
+                          onClick={() => openEventModal(ev)}
+                          className="mt-2 block text-left"
                         >
-                          Yes
+                          <h2 className="font-serif text-xl font-semibold text-[#2A1512] hover:text-[#C93638]">
+                            {ev.title}
+                          </h2>
                         </button>
                       </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setSignedUp(ev.id, true)}
-                        className="rounded-full border-2 border-[#2A1512] bg-[#FFDE96] px-3 py-1 text-xs font-bold text-[#2A1512]"
-                      >
-                        Mark Signed Up
-                      </button>
-                    )}
+
+                      <div className="flex gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleStar(ev.id)}
+                          aria-pressed={st.starred}
+                          aria-label={st.starred ? `Unstar ${ev.title}` : `Star ${ev.title}`}
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border ${
+                            st.starred ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]" : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512]"
+                          }`}
+                        >
+                          <Star className="h-4 w-4" fill={st.starred ? "currentColor" : "none"} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleBookmark(ev.id)}
+                          aria-pressed={st.bookmarked}
+                          aria-label={st.bookmarked ? `Remove bookmark for ${ev.title}` : `Bookmark ${ev.title}`}
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border ${
+                            st.bookmarked ? "border-[#FA855A] bg-[#FA855A] text-[#2A1512]" : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512]"
+                          }`}
+                        >
+                          <Bookmark className="h-4 w-4" fill={st.bookmarked ? "currentColor" : "none"} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-3">
+                      <EventMedia
+                        title={ev.title}
+                        imageUrl={ev.image_url}
+                        imageCredit={ev.image_credit}
+                        primaryCategory={ev.category[0]}
+                        heightClass="h-40"
+                      />
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <span className="meta-pill bg-[#FAF7F2] px-3 py-0.5 text-xs font-semibold text-[#2A1512]">
+                        {d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
+                      </span>
+                      <span className="meta-pill bg-[#FAF7F2] px-3 py-0.5 text-xs font-semibold text-[#2A1512]">
+                        {d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
+                      </span>
+                      <span className="rounded-full bg-[#FFDE96]/60 px-3 py-0.5 text-xs font-bold text-[#2A1512]">
+                        {ev.price_label}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+
+                  <div className="mt-4 space-y-2.5 rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label
+                        htmlFor={`vis-${ev.id}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2A1512]"
+                      >
+                        <Lock className="h-3.5 w-3.5 text-[#5E433D]" aria-hidden="true" />
+                        <span>Visibility</span>
+                      </label>
+                      <select
+                        id={`vis-${ev.id}`}
+                        value={st.visibility}
+                        onChange={(e) =>
+                          setVisibility(ev.id, e.target.value as EventVisibility, groups[0]?.id)
+                        }
+                        className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2A1512]"
+                      >
+                        <option value="private">Private (default)</option>
+                        <option value="friends">Friends</option>
+                        <option value="group">Group ({groups[0]?.name ?? "Crew"})</option>
+                      </select>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E6DDD1] pt-2.5">
+                      <a
+                        href={ev.signup_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          trackMetric("signup_click");
+                          setConfirmPromptId(ev.id);
+                        }}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#C93638] underline"
+                      >
+                        <span>Organizer Sign-Up Page</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+
+                      {st.signed_up ? (
+                        <button
+                          type="button"
+                          onClick={() => setSignedUp(ev.id, false)}
+                          className="rounded-full bg-[#C93638] px-3 py-1 text-xs font-semibold text-[#FAF7F2]"
+                        >
+                          Signed Up (Undo)
+                        </button>
+                      ) : confirmPromptId === ev.id ? (
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-semibold text-[#2A1512]">Did you sign up?</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSignedUp(ev.id, true);
+                              setConfirmPromptId(null);
+                            }}
+                            className="rounded-full bg-[#C93638] px-2.5 py-0.5 text-xs font-semibold text-[#FAF7F2]"
+                          >
+                            Yes
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setSignedUp(ev.id, true)}
+                          className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
+                        >
+                          Mark Signed Up
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

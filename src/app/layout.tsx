@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
-      <body className="flex min-h-dvh flex-col bg-[#F6FFEA] text-[#2A1512] antialiased">
+      <body className="flex min-h-dvh flex-col bg-[#FAF7F2] text-[#2A1512] antialiased">
         <SunroomProvider>
           <StatusAlertBanner />
           <SiteHeader />

@@ -43,7 +43,6 @@ export default function SocialPage() {
   const eventMap = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
   const userMap = useMemo(() => new Map(demoUsers.map((u) => [u.id, u])), [demoUsers]);
 
-  // Strictly privacy-filtered friend activity (never leaks private saves)
   const visibleFriendActivity = useMemo(() => {
     return filterVisibleUserEventsForViewer(activeUser.id, userEvents, friendships, groups).filter(
       (ue) => ue.user_id !== activeUser.id && (ue.signed_up || ue.starred || ue.bookmarked),
@@ -79,25 +78,24 @@ export default function SocialPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <div className="mb-8 rounded-[26px] border-2 border-[#2A1512] bg-[#FFFDF5] p-6 shadow-[6px_6px_0px_#2A1512] sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#C93638]">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <div className="editorial-panel mb-8 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
           Friends, Shared Boards &amp; Realtime DMs
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-bold text-[#2A1512] sm:text-4xl">
+        <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
           Community Circles
         </h1>
-        <p className="mt-2 max-w-2xl text-sm font-medium text-[#4D2C26]">
-          Coordinate weekend volunteering, church picnics, and senior socials together. Only saves marked <strong>Friends</strong> or <strong>Group</strong> ever appear here—private saves stay hidden.
+        <p className="mt-2 max-w-2xl text-sm text-[#5E433D]">
+          Coordinate weekend volunteering, church picnics, and senior socials together. Only saves marked <strong className="text-[#2A1512]">Friends</strong> or <strong className="text-[#2A1512]">Group</strong> appear here—private saves remain hidden.
         </p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
-        {/* Left Column: Friends + Shared Group Boards (7 cols) */}
         <div className="space-y-8 lg:col-span-7">
-          {/* Friends & Visible Activity */}
-          <section className="rounded-[24px] border-2 border-[#2A1512] bg-[#FFDE96] p-6 shadow-[5px_5px_0px_#2A1512]">
-            <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-[#2A1512]">
+          {/* Neighbors & Friends */}
+          <section className="editorial-panel p-6 sm:p-7">
+            <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
               <Users className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
               <span>Neighbors &amp; Friends</span>
             </h2>
@@ -108,26 +106,29 @@ export default function SocialPage() {
                 return (
                   <div
                     key={neighbor.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#2A1512] bg-[#FFFDF5] p-3.5"
+                    className="flex items-center justify-between gap-2 rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-3.5"
                   >
                     <div className="flex items-center gap-2.5">
                       <span
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#2A1512] text-sm font-bold text-[#2A1512]"
-                        style={{ backgroundColor: neighbor.avatar_color }}
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                        style={{
+                          backgroundColor: neighbor.avatar_color,
+                          color: neighbor.avatar_color === "#C93638" ? "#FAF7F2" : "#2A1512",
+                        }}
                         aria-hidden="true"
                       >
                         {neighbor.name[0]}
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#2A1512]">{neighbor.name}</p>
-                        <p className="text-xs text-[#4D2C26]">
+                        <p className="text-sm font-semibold text-[#2A1512]">{neighbor.name}</p>
+                        <p className="text-xs text-[#5E433D]">
                           {neighbor.interests.slice(0, 2).join(", ")}
                         </p>
                       </div>
                     </div>
 
                     {connected ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#2A1512] bg-[#62C4DA] px-2.5 py-0.5 text-xs font-bold text-[#2A1512]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#62C4DA]/30 px-2.5 py-0.5 text-xs font-semibold text-[#2A1512]">
                         <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Friend</span>
                       </span>
@@ -135,7 +136,7 @@ export default function SocialPage() {
                       <button
                         type="button"
                         onClick={() => addFriend(neighbor.id)}
-                        className="rounded-full border-2 border-[#2A1512] bg-[#FA855A] px-3 py-1 text-xs font-bold text-[#2A1512]"
+                        className="rounded-full bg-[#FA855A]/75 px-3 py-1 text-xs font-semibold text-[#2A1512]"
                       >
                         Add Friend
                       </button>
@@ -145,15 +146,15 @@ export default function SocialPage() {
               })}
             </div>
 
-            <h3 className="mt-6 font-serif text-lg font-bold text-[#2A1512]">
+            <h3 className="mt-6 font-serif text-lg font-semibold text-[#2A1512]">
               What Friends Shared With You
             </h3>
             {visibleFriendActivity.length === 0 ? (
-              <p className="mt-2 rounded-xl border border-[#2A1512] bg-[#FFFDF5] p-3 text-xs font-medium text-[#4D2C26]">
-                No friend-visible pins yet. Try switching visibility to Friends on any event!
+              <p className="mt-2 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] p-3 text-xs text-[#5E433D]">
+                No friend-visible pins yet. Switch visibility to Friends on any event to share.
               </p>
             ) : (
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {visibleFriendActivity.map((ue) => {
                   const ev = eventMap.get(ue.event_id);
                   const who = userMap.get(ue.user_id);
@@ -163,13 +164,13 @@ export default function SocialPage() {
                       key={`${ue.user_id}-${ue.event_id}`}
                       type="button"
                       onClick={() => openEventModal(ev)}
-                      className="rounded-2xl border-2 border-[#2A1512] bg-[#FFFDF5] p-3 text-left hover:bg-[#F6FFEA]"
+                      className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-3.5 text-left transition-colors hover:border-[#C93638]"
                     >
-                      <p className="text-xs font-bold text-[#C93638]">
+                      <p className="text-xs font-semibold text-[#C93638]">
                         {who.name} · {ue.signed_up ? "Signed Up" : ue.starred ? "Starred" : "Bookmarked"}
                       </p>
-                      <p className="mt-0.5 font-serif text-sm font-bold text-[#2A1512]">{ev.title}</p>
-                      <p className="text-xs text-[#4D2C26]">{ev.location}</p>
+                      <p className="mt-0.5 font-serif text-sm font-semibold text-[#2A1512]">{ev.title}</p>
+                      <p className="text-xs text-[#5E433D]">{ev.location}</p>
                     </button>
                   );
                 })}
@@ -177,10 +178,10 @@ export default function SocialPage() {
             )}
           </section>
 
-          {/* Groups & Shared Boards */}
-          <section className="rounded-[24px] border-2 border-[#2A1512] bg-[#62C4DA] p-6 shadow-[5px_5px_0px_#2A1512]">
+          {/* Shared Group Boards */}
+          <section className="editorial-panel p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-serif text-2xl font-bold text-[#2A1512]">
+              <h2 className="font-serif text-2xl font-semibold text-[#2A1512]">
                 Shared Group Boards
               </h2>
               <form
@@ -202,11 +203,11 @@ export default function SocialPage() {
                   value={newGroupName}
                   onChange={(e) => setNewGroupName(e.target.value)}
                   placeholder="New group name..."
-                  className="rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-3 py-1 text-xs font-medium text-[#2A1512]"
+                  className="rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs text-[#2A1512]"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 rounded-full border-2 border-[#2A1512] bg-[#FFDE96] px-3 py-1 text-xs font-bold text-[#2A1512]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Group</span>
@@ -214,19 +215,17 @@ export default function SocialPage() {
               </form>
             </div>
 
-            {/* Groups Summary */}
             <div className="mt-3 flex flex-wrap gap-2">
               {groups.map((g) => (
                 <span
                   key={g.id}
-                  className="rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-3 py-1 text-xs font-bold text-[#2A1512]"
+                  className="rounded-full bg-[#FFDE96]/55 px-3 py-1 text-xs font-semibold text-[#2A1512]"
                 >
                   {g.name} ({g.member_ids.length} members)
                 </span>
               ))}
             </div>
 
-            {/* Create Board */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -245,7 +244,7 @@ export default function SocialPage() {
                 id="board-group-select"
                 value={selectedGroupId || groups[0]?.id || ""}
                 onChange={(e) => setSelectedGroupId(e.target.value)}
-                className="rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-3 py-1.5 text-xs font-bold text-[#2A1512]"
+                className="rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1.5 text-xs font-semibold text-[#2A1512]"
               >
                 {groups.map((g) => (
                   <option key={g.id} value={g.id}>
@@ -261,28 +260,27 @@ export default function SocialPage() {
                 type="text"
                 value={newBoardName}
                 onChange={(e) => setNewBoardName(e.target.value)}
-                placeholder="Create a new shared board (e.g., Sunday Volunteering)..."
-                className="min-w-[200px] flex-1 rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-4 py-1.5 text-xs font-medium text-[#2A1512]"
+                placeholder="Create a new shared board..."
+                className="min-w-[180px] flex-1 rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-1.5 text-xs text-[#2A1512]"
               />
               <button
                 type="submit"
-                className="rounded-full border-2 border-[#2A1512] bg-[#C93638] px-4 py-1.5 text-xs font-bold text-[#F6FFEA]"
+                className="rounded-full bg-[#C93638] px-4 py-1.5 text-xs font-semibold text-[#FAF7F2]"
               >
                 Create Board
               </button>
             </form>
 
-            {/* Boards List */}
             <div className="mt-5 space-y-4">
               {boards.map((board) => (
                 <div
                   key={board.id}
-                  className="rounded-2xl border-2 border-[#2A1512] bg-[#FFFDF5] p-4"
+                  className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-[#C93638]">{board.name}</h3>
-                      <p className="text-xs text-[#4D2C26]">{board.description}</p>
+                      <h3 className="font-serif text-lg font-semibold text-[#2A1512]">{board.name}</h3>
+                      <p className="text-xs text-[#5E433D]">{board.description}</p>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <select
@@ -291,7 +289,7 @@ export default function SocialPage() {
                         onChange={(e) =>
                           setBoardPinEventId((prev) => ({ ...prev, [board.id]: e.target.value }))
                         }
-                        className="max-w-[180px] rounded-full border border-[#2A1512] bg-[#F6FFEA] px-2.5 py-1 text-xs font-semibold text-[#2A1512]"
+                        className="max-w-[180px] rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#2A1512]"
                       >
                         {events.slice(0, 15).map((ev) => (
                           <option key={ev.id} value={ev.id}>
@@ -305,7 +303,7 @@ export default function SocialPage() {
                           const targetId = boardPinEventId[board.id] ?? events[0]?.id;
                           if (targetId) pinToBoard(board.id, targetId);
                         }}
-                        className="rounded-full border-2 border-[#2A1512] bg-[#FA855A] px-3 py-1 text-xs font-bold text-[#2A1512]"
+                        className="rounded-full bg-[#C93638] px-3 py-1 text-xs font-semibold text-[#FAF7F2]"
                       >
                         Pin
                       </button>
@@ -321,14 +319,14 @@ export default function SocialPage() {
                           key={item.event_id}
                           type="button"
                           onClick={() => openEventModal(ev)}
-                          className="rounded-xl border-2 border-[#2A1512] bg-[#FFDE96] p-3 text-left hover:bg-[#FA855A]/60"
+                          className="rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] p-3 text-left transition-colors hover:border-[#C93638]"
                         >
-                          <p className="font-serif text-sm font-bold text-[#2A1512]">{ev.title}</p>
-                          <p className="mt-0.5 text-xs font-semibold text-[#4D2C26]">
+                          <p className="font-serif text-sm font-semibold text-[#2A1512]">{ev.title}</p>
+                          <p className="mt-0.5 text-xs text-[#5E433D]">
                             {ev.location} · {ev.price_label}
                           </p>
                           {item.note && (
-                            <p className="mt-1 text-xs italic text-[#2A1512]">&ldquo;{item.note}&rdquo;</p>
+                            <p className="mt-1 text-xs italic text-[#5E433D]">&ldquo;{item.note}&rdquo;</p>
                           )}
                         </button>
                       );
@@ -340,17 +338,16 @@ export default function SocialPage() {
           </section>
         </div>
 
-        {/* Right Column: Direct Messages with Inline Shared Event Cards (5 cols) */}
-        <section className="flex flex-col rounded-[24px] border-2 border-[#2A1512] bg-[#FFFDF5] p-6 shadow-[5px_5px_0px_#2A1512] lg:col-span-5">
-          <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-[#C93638]">
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+        {/* Direct Messages */}
+        <section className="editorial-panel flex flex-col p-6 sm:p-7 lg:col-span-5">
+          <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
+            <MessageCircle className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
             <span>Direct Messages</span>
           </h2>
-          <p className="mt-1 text-xs font-medium text-[#4D2C26]">
-            Powered by Supabase Realtime (with local demo fallback). Attach any community pin directly inside a message!
+          <p className="mt-1 text-xs text-[#5E433D]">
+            Supabase Realtime messaging with inline shared event cards.
           </p>
 
-          {/* Thread Switcher */}
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Choose neighbor conversation">
             {otherNeighbors.map((peer) => {
               const active = activeChatPeerId === peer.id;
@@ -360,8 +357,10 @@ export default function SocialPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedFriendId(peer.id)}
-                  className={`rounded-full border-2 border-[#2A1512] px-3.5 py-1 text-xs font-bold ${
-                    active ? "bg-[#C93638] text-[#F6FFEA]" : "bg-[#FFDE96] text-[#2A1512]"
+                  className={`rounded-full border px-3.5 py-1 text-xs font-semibold ${
+                    active
+                      ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
+                      : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512]"
                   }`}
                 >
                   {peer.name}
@@ -370,10 +369,9 @@ export default function SocialPage() {
             })}
           </div>
 
-          {/* Message Feed */}
-          <div className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-2xl border-2 border-[#2A1512] bg-[#F6FFEA] p-4 max-h-[420px]">
+          <div className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4 max-h-[420px]">
             {threadMessages.length === 0 ? (
-              <p className="text-xs font-medium text-[#4D2C26]">
+              <p className="text-xs text-[#5E433D]">
                 Say hello and share a local event pin!
               </p>
             ) : (
@@ -386,25 +384,27 @@ export default function SocialPage() {
                     className={`flex flex-col ${isMine ? "items-end" : "items-start"}`}
                   >
                     <div
-                      className={`max-w-[88%] rounded-2xl border-2 border-[#2A1512] p-3 text-sm ${
-                        isMine ? "bg-[#FFDE96]" : "bg-[#FFFDF5]"
+                      className={`max-w-[88%] rounded-2xl border p-3 text-sm ${
+                        isMine
+                          ? "border-[#FFDE96] bg-[#FFDE96]/45"
+                          : "border-[#E6DDD1] bg-[#FFFFFF]"
                       }`}
                     >
-                      <p className="font-medium text-[#2A1512]">{msg.text}</p>
+                      <p className="text-[#2A1512]">{msg.text}</p>
                       {sharedEv && (
                         <button
                           type="button"
                           onClick={() => openEventModal(sharedEv)}
-                          className="mt-2.5 block w-full rounded-xl border-2 border-[#2A1512] bg-[#62C4DA] p-2.5 text-left hover:bg-[#77cfe3]"
+                          className="mt-2.5 block w-full rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] p-2.5 text-left hover:border-[#C93638]"
                         >
-                          <p className="inline-flex items-center gap-1 text-[11px] font-bold uppercase text-[#2A1512]">
+                          <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase text-[#C93638]">
                             <Calendar className="h-3 w-3" aria-hidden="true" />
                             <span>Shared Sunroom Pin</span>
                           </p>
-                          <p className="mt-0.5 font-serif text-sm font-bold text-[#2A1512]">
+                          <p className="mt-0.5 font-serif text-sm font-semibold text-[#2A1512]">
                             {sharedEv.title}
                           </p>
-                          <p className="text-xs text-[#2A1512]">
+                          <p className="text-xs text-[#5E433D]">
                             {sharedEv.location} · {sharedEv.price_label}
                           </p>
                         </button>
@@ -416,7 +416,6 @@ export default function SocialPage() {
             )}
           </div>
 
-          {/* Send DM Form */}
           <form onSubmit={handleSendDM} className="mt-4 space-y-2.5">
             <div>
               <label htmlFor="dm-attach-event" className="visually-hidden">
@@ -426,7 +425,7 @@ export default function SocialPage() {
                 id="dm-attach-event"
                 value={sharedEventId}
                 onChange={(e) => setSharedEventId(e.target.value)}
-                className="w-full rounded-full border-2 border-[#2A1512] bg-[#F6FFEA] px-3 py-1.5 text-xs font-semibold text-[#2A1512]"
+                className="w-full rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1.5 text-xs font-medium text-[#2A1512]"
               >
                 <option value="">Optional: Attach a local event card...</option>
                 {events.slice(0, 20).map((ev) => (
@@ -447,11 +446,11 @@ export default function SocialPage() {
                 value={dmText}
                 onChange={(e) => setDmText(e.target.value)}
                 placeholder="Write a message..."
-                className="min-w-0 flex-1 rounded-full border-2 border-[#2A1512] bg-[#FFFDF5] px-4 py-2 text-sm text-[#2A1512]"
+                className="min-w-0 flex-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-4 py-2 text-sm text-[#2A1512]"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#2A1512] bg-[#C93638] px-4 py-2 text-sm font-bold text-[#F6FFEA] shadow-[2px_2px_0px_#2A1512]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#C93638] px-4 py-2 text-sm font-semibold text-[#FAF7F2]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>Send</span>

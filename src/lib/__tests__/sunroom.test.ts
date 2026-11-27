@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { computeEventScore } from "@/lib/scoring";
 import { parseICalString, REGIONAL_ICAL_SOURCES } from "@/lib/ingestion/ical-feed";
 import { deduplicateEvents } from "@/lib/ingestion/sync";
-import { filterVisibleUserEventsForViewer } from "@/lib/data-client";
+import { authenticateDemoAccount, filterVisibleUserEventsForViewer } from "@/lib/data-client";
+import { DEMO_ACCOUNTS } from "@/data/demo-seed";
 import type { CommunityEvent, CommunityGroup, Friendship, UserEventState, UserProfile } from "@/types/sunroom";
 import snapshot from "@/data/events.snapshot.json";
 
@@ -21,12 +22,13 @@ function contrastRatio(fg: string, bg: string): number {
 }
 
 describe("Sunroom Design System WCAG Contrast", () => {
-  it("enforces WCAG AA/AAA contrast with #2A1512 dark brown ink across all light/coral fills", () => {
-    expect(contrastRatio("#2A1512", "#F6FFEA")).toBeGreaterThan(16);
+  it("enforces WCAG AA/AAA contrast with #2A1512 dark brown ink across all editorial surfaces", () => {
+    expect(contrastRatio("#2A1512", "#FAF7F2")).toBeGreaterThan(16);
+    expect(contrastRatio("#2A1512", "#FFFFFF")).toBeGreaterThan(17);
     expect(contrastRatio("#2A1512", "#FFDE96")).toBeGreaterThan(13);
     expect(contrastRatio("#2A1512", "#62C4DA")).toBeGreaterThan(8.5);
     expect(contrastRatio("#2A1512", "#FA855A")).toBeGreaterThan(7.0);
-    expect(contrastRatio("#F6FFEA", "#C93638")).toBeGreaterThan(4.5);
+    expect(contrastRatio("#FAF7F2", "#C93638")).toBeGreaterThan(4.5);
   });
 });
 
@@ -145,5 +147,13 @@ describe("Ingestion Pipeline & Offline Snapshot", () => {
       expect(typeof ev.lat).toBe("number");
       expect(typeof ev.lng).toBe("number");
     }
+  });
+
+  it("authenticates all 3 persona accounts and rejects invalid passwords", () => {
+    expect(DEMO_ACCOUNTS).toHaveLength(3);
+    expect(authenticateDemoAccount("maya_patel", "sunroom2027")?.name).toBe("Maya Patel");
+    expect(authenticateDemoAccount("eleanor@sunroom.local", "sunroom2027")?.name).toBe("Eleanor Vance");
+    expect(authenticateDemoAccount("jordan_reyes", "sunroom2027")?.name).toBe("Jordan Reyes");
+    expect(authenticateDemoAccount("jordan_reyes", "wrongpass")).toBeNull();
   });
 });
