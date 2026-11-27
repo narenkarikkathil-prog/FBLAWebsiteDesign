@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Community Resource Hub - FBLA Website Design 2026-2027. Connecting residents with local programs, services, and support.">
+  <title>Community Resource Hub | FBLA 2026-2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Accessible Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo">
+        <a href="index.html" class="logo-link">
+          <span class="logo-icon" aria-hidden="true">🌐</span>
+          <span class="logo-text">CommunityConnect</span>
+        </a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <ul class="nav-list">
+          <li><a href="#resources" class="nav-link active">Find Resources</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#events" class="nav-link">Events</a></li>
+          <li><a href="#about" class="nav-link">About Project</a></li>
+          <li><a href="#contact" class="btn btn-primary">Get Help Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container hero-content">
+      <span class="badge">FBLA Website Design 2026–2027</span>
+      <h1 class="hero-title">Connecting Our Community With Essential Resources</h1>
+      <p class="hero-subtitle">
+        A centralized, accessible platform designed to help residents quickly discover local healthcare, food assistance, education, senior care, and civic services.
+      </p>
+
+      <!-- Search & Quick Filter Bar -->
+      <div class="search-box">
+        <label for="resourceSearch" class="visually-hidden">Search community resources</label>
+        <div class="search-input-wrapper">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input 
+            type="search" 
+            id="resourceSearch" 
+            placeholder="Search by service, organization name, or keyword (e.g., food pantry, tutoring)..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Category Filter Section -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <h2 class="section-title">Explore by Category</h2>
+        <p class="section-subtitle">Select a category to filter local organizations and programs.</p>
+
+        <div class="category-filters" role="tablist" aria-label="Resource Categories">
+          <button class="filter-btn active" data-category="all" role="tab" aria-selected="true">All Services</button>
+          <button class="filter-btn" data-category="food" role="tab" aria-selected="false">🍲 Food & Housing</button>
+          <button class="filter-btn" data-category="health" role="tab" aria-selected="false">🏥 Health & Wellness</button>
+          <button class="filter-btn" data-category="youth" role="tab" aria-selected="false">🎓 Youth & Education</button>
+          <button class="filter-btn" data-category="senior" role="tab" aria-selected="false">👵 Senior Services</button>
+          <button class="filter-btn" data-category="emergency" role="tab" aria-selected="false">🚨 Emergency Support</button>
+        </div>
+
+        <!-- Resources Grid -->
+        <div class="resources-grid" id="resourcesGrid">
+          <!-- Resource Card 1 -->
+          <article class="resource-card" data-category="food">
+            <div class="card-tag">Food & Housing</div>
+            <h3 class="card-title">Oakridge Community Food Pantry</h3>
+            <p class="card-desc">Providing emergency groceries, fresh produce, and nutrition assistance to families twice weekly.</p>
+            <ul class="card-details">
+              <li><strong>📍 Address:</strong> 450 Elm St, Suite B</li>
+              <li><strong>⏰ Hours:</strong> Tue & Thu 10:00 AM – 3:00 PM</li>
+              <li><strong>📞 Phone:</strong> (555) 234-5678</li>
+            </ul>
+            <div class="card-footer">
+              <a href="#" class="btn btn-outline">View Details & Schedule</a>
+            </div>
+          </article>
+
+          <!-- Resource Card 2 -->
+          <article class="resource-card" data-category="health">
+            <div class="card-tag">Health & Wellness</div>
+            <h3 class="card-title">Hope Valley Health Clinic</h3>
+            <p class="card-desc">Low-cost and sliding-scale primary care, dental checkups, and mental health counseling services.</p>
+            <ul class="card-details">
+              <li><strong>📍 Address:</strong> 820 River Rd, Health Center</li>
+              <li><strong>⏰ Hours:</strong> Mon–Fri 8:00 AM – 5:00 PM</li>
+              <li><strong>📞 Phone:</strong> (555) 345-6789</li>
+            </ul>
+            <div class="card-footer">
+              <a href="#" class="btn btn-outline">View Details & Schedule</a>
+            </div>
+          </article>
+
+          <!-- Resource Card 3 -->
+          <article class="resource-card" data-category="youth">
+            <div class="card-tag">Youth & Education</div>
+            <h3 class="card-title">NextGen STEM & Tutoring Center</h3>
+            <p class="card-desc">Free after-school homework help, coding workshops, and college prep mentoring for K-12 students.</p>
+            <ul class="card-details">
+              <li><strong>📍 Address:</strong> Public Library Community Wing</li>
+              <li><strong>⏰ Hours:</strong> Mon–Thu 3:30 PM – 6:30 PM</li>
+              <li><strong>📞 Phone:</strong> (555) 456-7890</li>
+            </ul>
+            <div class="card-footer">
+              <a href="#" class="btn btn-outline">View Details & Schedule</a>
+            </div>
+          </article>
+
+          <!-- Resource Card 4 -->
+          <article class="resource-card" data-category="senior">
+            <div class="card-tag">Senior Services</div>
+            <h3 class="card-title">Golden Years Senior Center</h3>
+            <p class="card-desc">Daily social activities, wellness programs, tech assistance, and transportation for older adults.</p>
+            <ul class="card-details">
+              <li><strong>📍 Address:</strong> 120 Maple Ave</li>
+              <li><strong>⏰ Hours:</strong> Mon–Fri 9:00 AM – 4:00 PM</li>
+              <li><strong>📞 Phone:</strong> (555) 567-8901</li>
+            </ul>
+            <div class="card-footer">
+              <a href="#" class="btn btn-outline">View Details & Schedule</a>
+            </div>
+          </article>
+
+          <!-- Resource Card 5 -->
+          <article class="resource-card" data-category="emergency">
+            <div class="card-tag emergency-tag">Emergency Support</div>
+            <h3 class="card-title">24/7 Community Crisis Line</h3>
+            <p class="card-desc">Immediate, confidential crisis support, shelter placement, and guidance during urgent situations.</p>
+            <ul class="card-details">
+              <li><strong>📍 Address:</strong> Confidential / Virtual</li>
+              <li><strong>⏰ Hours:</strong> 24/7 / 365 Days</li>
+              <li><strong>📞 Phone:</strong> Dial 2-1-1 or (555) 911-HELP</li>
+            </ul>
+            <div class="card-footer">
+              <a href="#" class="btn btn-outline">Emergency Contacts</a>
+            </div>
+          </article>
+
+          <!-- Resource Card 6 -->
+          <article class="resource-card" data-category="food">
+            <div class="card-tag">Food & Housing</div>
+            <h3 class="card-title">Transitional Housing Alliance</h3>
+            <p class="card-desc">Temporary housing solutions, utility payment assistance, and housing navigation counsel.</p>
+            <ul class="card-details">
+              <li><strong>📍 Address:</strong> 310 Civic Center Way</li>
+              <li><strong>⏰ Hours:</strong> Mon–Fri 9:00 AM – 4:00 PM</li>
+              <li><strong>📞 Phone:</strong> (555) 678-9012</li>
+            </ul>
+            <div class="card-footer">
+              <a href="#" class="btn btn-outline">View Details & Schedule</a>
+            </div>
+          </article>
+        </div>
+
+        <div id="noResults" class="no-results hidden">
+          <p>🔍 No matching resources found. Try adjusting your search keyword or selected category.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Info & Team Section -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <h2 class="section-title">About This FBLA Project</h2>
+        <p class="section-subtitle">Developed for the 2026–2027 FBLA Website Design Competition</p>
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>🎯 The Mission</h3>
+            <p>To centralize community services into an intuitive, accessible hub adhering to WCAG 2.1 AA accessibility guidelines, fast performance, and mobile responsiveness.</p>
+          </div>
+          <div class="about-card">
+            <h3>👥 The Team</h3>
+            <p>A collaborative effort by 3 FBLA chapter members using Git version control and Antigravity for synchronized, multi-developer workflow.</p>
+          </div>
+          <div class="about-card">
+            <h3>✨ Key Standards</h3>
+            <p>Zero third-party proprietary dependencies, semantic HTML5, pure CSS3 styling, vanilla JavaScript, and cross-browser verified.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <p class="footer-logo">CommunityConnect</p>
+        <p class="footer-desc">Empowering our community through accessible information.</p>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026–2027 FBLA Website Design Team. Built with pride for FBLA National Awards Program.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
