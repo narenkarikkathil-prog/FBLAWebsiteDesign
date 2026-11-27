@@ -21,6 +21,7 @@ import type { EventVisibility } from "@/types/sunroom";
 
 export function PinFlipModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotion();
   const {
     activeModalEvent,
@@ -50,6 +51,7 @@ export function PinFlipModal() {
     if (!dialog) return;
 
     if (activeEventId) {
+      triggerRef.current = document.activeElement as HTMLElement | null;
       setClickedSignup(false);
       setActionToast(null);
       setSelectedBoardId((prev) => prev || (boards[0]?.id ?? ""));
@@ -69,6 +71,7 @@ export function PinFlipModal() {
     } else if (dialog.open) {
       dialog.close();
       setFlipped(false);
+      triggerRef.current?.focus();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeEventId, reducedMotion]);
@@ -421,6 +424,7 @@ export function PinFlipModal() {
                   >
                     {ev.source_url}
                   </a>
+                  {ev.image_credit ? ` · Photo: ${ev.image_credit}` : ""}
                 </p>
               </div>
             </div>

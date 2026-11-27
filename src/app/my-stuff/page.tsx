@@ -75,8 +75,13 @@ export default function MyStuffPage() {
           onKeyDown={(e) => {
             const order: StuffTab[] = ["signed_up", "starred", "bookmarked"];
             const idx = order.indexOf(tab);
-            if (e.key === "ArrowRight") setTab(order[(idx + 1) % order.length]);
-            if (e.key === "ArrowLeft") setTab(order[(idx - 1 + order.length) % order.length]);
+            let nextTab: StuffTab | null = null;
+            if (e.key === "ArrowRight") nextTab = order[(idx + 1) % order.length];
+            if (e.key === "ArrowLeft") nextTab = order[(idx - 1 + order.length) % order.length];
+            if (nextTab) {
+              setTab(nextTab);
+              document.getElementById(`tab-${nextTab}`)?.focus();
+            }
           }}
           className="mt-6 flex flex-wrap gap-2.5"
         >

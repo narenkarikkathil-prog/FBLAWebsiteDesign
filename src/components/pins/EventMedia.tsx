@@ -32,20 +32,15 @@ export function EventMedia({
 
   if (imageUrl && !failed) {
     return (
-      <figure className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-[#E6DDD1] bg-[#FAF7F2]`}>
+      <div className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-[#E6DDD1] bg-[#FAF7F2]`}>
         <img
           src={imageUrl}
-          alt={title}
+          alt={imageCredit ? `${title} — ${imageCredit}` : title}
           loading="lazy"
           onError={() => setFailed(true)}
           className="h-full w-full object-cover"
         />
-        {imageCredit && (
-          <figcaption className="absolute bottom-1.5 right-1.5 max-w-[88%] truncate rounded-md border border-[#E6DDD1] bg-[#FFFFFF]/92 px-2 py-0.5 text-[10px] font-medium text-[#2A1512]">
-            {imageCredit}
-          </figcaption>
-        )}
-      </figure>
+      </div>
     );
   }
 

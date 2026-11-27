@@ -187,23 +187,21 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   const toggleStar = useCallback(
     (eventId: string) => {
       trackMetric("save_toggle");
-      setUserEvents((prev) => {
-        const cur = prev.find((it) => it.user_id === activeUser.id && it.event_id === eventId);
-        return upsertUserEvent(activeUser.id, eventId, { starred: !(cur?.starred ?? false) });
-      });
+      const cur = userEvents.find((it) => it.user_id === activeUser.id && it.event_id === eventId);
+      const next = upsertUserEvent(activeUser.id, eventId, { starred: !(cur?.starred ?? false) });
+      setUserEvents(next);
     },
-    [activeUser.id],
+    [activeUser.id, userEvents],
   );
 
   const toggleBookmark = useCallback(
     (eventId: string) => {
       trackMetric("save_toggle");
-      setUserEvents((prev) => {
-        const cur = prev.find((it) => it.user_id === activeUser.id && it.event_id === eventId);
-        return upsertUserEvent(activeUser.id, eventId, { bookmarked: !(cur?.bookmarked ?? false) });
-      });
+      const cur = userEvents.find((it) => it.user_id === activeUser.id && it.event_id === eventId);
+      const next = upsertUserEvent(activeUser.id, eventId, { bookmarked: !(cur?.bookmarked ?? false) });
+      setUserEvents(next);
     },
-    [activeUser.id],
+    [activeUser.id, userEvents],
   );
 
   const setSignedUp = useCallback(
