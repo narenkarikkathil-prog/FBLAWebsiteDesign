@@ -11,10 +11,110 @@ function upcomingIso(daysFromNow: number, hour24: number, minute = 0): string {
   return d.toISOString();
 }
 
+const PHOTO_CATALOG = {
+  tampa_museum: { url: "/images/events/tampa_museum.jpg", credit: "Wikimedia Commons (File:Tampa Museum of Art.jpg, FAL)" },
+  tampa_theatre: { url: "/images/events/tampa_theatre.jpg", credit: "Wikimedia Commons (File:The Tampa Theatre.JPG, CC BY-SA 3.0)" },
+  florida_aquarium: { url: "/images/events/florida_aquarium.jpg", credit: "Wikimedia Commons (File:Florida-aquarium-tampa.jpg, CC BY-SA 2.0)" },
+  amalie_arena: { url: "/images/events/amalie_arena.jpg", credit: "Wikimedia Commons (File:Amalie Arena.jpg, CC BY-SA 4.0)" },
+  yuengling_center: { url: "/images/events/yuengling_center.jpg", credit: "Wikimedia Commons (File:Sundomecloseup.JPG, Public Domain)" },
+  ybor_city: { url: "/images/events/ybor_city.jpg", credit: "Wikimedia Commons (File:Historic Ybor City.jpg, CC BY 2.0)" },
+  sims_park: { url: "/images/events/sims_park.jpg", credit: "Wikimedia Commons (File:Sims Park amphitheatre.jpg, CC BY-SA 3.0)" },
+  sims_river: { url: "/images/events/sims_river.jpg", credit: "Wikimedia Commons (File:Sims Park with Cotee in background.jpg, CC BY-SA 3.0)" },
+  curtis_hixon: { url: "/images/events/curtis_hixon.jpg", credit: "Wikimedia Commons (File:TV Screen Tree at Curtis Hixon Waterfront Park.jpg, CC BY-SA 4.0)" },
+  straz_center: { url: "/images/events/straz_center.jpg", credit: "Wikimedia Commons (File:Tbpac.JPG, CC BY 3.0)" },
+  dade_city: { url: "/images/events/dade_city.jpg", credit: "Wikimedia Commons (File:Pasco Cty Courthouse Dade City.jpg, CC BY 2.5)" },
+  plant_city: { url: "/images/events/plant_city.jpg", credit: "Wikimedia Commons (File:Plant City Union Depot.jpg, CC BY 2.5)" },
+  npr_city: { url: "/images/events/npr_city.jpg", credit: "Wikimedia Commons (File:New Port Richey FL city hall01.jpg, CC BY-SA 3.0)" },
+  farmers_market: { url: "/images/events/farmers_market.jpg", credit: "Wikimedia Commons (File:Farmers' Market.jpg, CC BY-SA 4.0)" },
+  pickleball: { url: "/images/events/pickleball.jpg", credit: "Wikimedia Commons (File:Pickleball balls and paddles.jpg, CC BY-SA 4.0)" },
+  bingo: { url: "/images/events/bingo.jpg", credit: "Wikimedia Commons (File:Bingo cards.jpg, CC BY 2.0)" },
+  watercolor: { url: "/images/events/watercolor.jpg", credit: "Wikimedia Commons (File:Watercolor.JPG, Public Domain)" },
+  yoga: { url: "/images/events/yoga.jpg", credit: "Wikimedia Commons (File:Yoga class.jpg, CC BY-SA 4.0)" },
+  kayaking: { url: "/images/events/kayaking.jpg", credit: "Wikimedia Commons (File:Kayaking.jpg, CC BY-SA 2.0)" },
+  volleyball: { url: "/images/events/volleyball.jpg", credit: "Wikimedia Commons (File:Volleyball game.jpg, Public Domain)" },
+  chess: { url: "/images/events/chess.jpg", credit: "Wikimedia Commons (File:ChessSet.jpg, CC BY-SA 3.0)" },
+  ukulele: { url: "/images/events/ukulele.jpg", credit: "Wikimedia Commons (File:Ukulele1.jpg, CC BY-SA 3.0)" },
+  garden: { url: "/images/events/garden.jpg", credit: "Wikimedia Commons (File:Temescal Community Garden.jpg, CC0)" },
+  concert_band: { url: "/images/events/concert_band.jpg", credit: "Wikimedia Commons (File:Concert Band.jpg, CC BY 2.0)" },
+  acoustic_guitar: { url: "/images/events/acoustic_guitar.jpg", credit: "Wikimedia Commons (File:Playing acoustic guitar.jpg, CC BY-SA 1.0)" },
+  book_club: { url: "/images/events/book_club.jpg", credit: "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)" },
+  food_pantry: { url: "/images/events/food_pantry.jpg", credit: "Wikimedia Commons (File:North Kingstown Food Pantry, Davisville RI.jpg, CC BY-SA 4.0)" },
+  robotics: { url: "/images/events/robotics.jpg", credit: "Wikimedia Commons (File:Hoops the Basketball Robot.JPG, Public Domain)" },
+  printer_3d: { url: "/images/events/printer_3d.jpg", credit: "Wikimedia Commons (File:3d Printer.jpg, CC BY 2.0)" },
+  basketball: { url: "/images/events/basketball.jpg", credit: "Wikimedia Commons (File:Students playing basketball.jpg, CC BY-SA 4.0)" },
+  quilt: { url: "/images/events/quilt.jpg", credit: "Wikimedia Commons (File:Quilt.jpg, CC BY-SA 3.0)" },
+  church_picnic: { url: "/images/events/church_picnic.jpg", credit: "Wikimedia Commons (File:St.Francis Church Picnic - panoramio.jpg, CC BY 3.0)" },
+} as const;
+
+type PhotoKey = keyof typeof PHOTO_CATALOG;
+
+const EVENT_PHOTO_MAP: Record<string, PhotoKey> = {
+  "cur-elfers-senior-social": "bingo",
+  "cur-cares-hudson-chair-yoga": "yoga",
+  "cur-wilton-simpson-watercolor": "watercolor",
+  "cur-lol-senior-tech-help": "book_club",
+  "cur-zephyrhills-line-dance": "acoustic_guitar",
+  "cur-brandon-senior-bridge": "garden",
+  "cur-tampa-barksdale-social": "yoga",
+  "cur-lutz-senior-stories": "church_picnic",
+  "cur-aaapp-shine-workshop": "book_club",
+  "cur-grace-celebrate-recovery": "acoustic_guitar",
+  "cur-grace-lol-movie-night": "church_picnic",
+  "cur-idlewild-volleyball": "volleyball",
+  "cur-idlewild-night-to-shine": "church_picnic",
+  "cur-st-timothy-bingo": "bingo",
+  "cur-st-timothy-picnic": "church_picnic",
+  "cur-fumc-npr-breakfast": "npr_city",
+  "cur-nami-pasco-connection": "book_club",
+  "cur-nami-pasco-family": "book_club",
+  "cur-nami-hillsborough-neuro": "book_club",
+  "cur-ftb-tampa-warehouse": "food_pantry",
+  "cur-ftb-pasco-pantry": "food_pantry",
+  "cur-metromin-west-pasco": "food_pantry",
+  "cur-metromin-east-pasco": "dade_city",
+  "cur-metromin-tampa-kitchen": "food_pantry",
+  "cur-lighthouse-tactile-art": "watercolor",
+  "cur-glazer-sunshine-sunday": "curtis_hixon",
+  "cur-fl-aquarium-discovery": "florida_aquarium",
+  "cur-straz-sensory-theater": "straz_center",
+  "ical-pasco-lol-robotics": "robotics",
+  "ical-pasco-new-river-seeds": "garden",
+  "ical-pasco-hugh-embry-bookclub": "book_club",
+  "ical-pasco-regency-asl": "book_club",
+  "ical-hcplc-new-tampa-chess": "chess",
+  "ical-hcplc-germany-makerspace": "printer_3d",
+  "ical-hcplc-brandon-esol": "book_club",
+  "ical-hcplc-temple-terrace-music": "ukulele",
+  "cur-richey-suncoast-spelling-bee": "npr_city",
+  "cur-sims-park-concert": "sims_park",
+  "cur-npr-adaptive-kayak": "sims_river",
+  "cur-starkey-nature-walk": "garden",
+  "cur-wesley-chapel-pickleball": "pickleball",
+  "cur-tampa-museum-studio": "tampa_museum",
+  "cur-curtis-hixon-sunset-yoga": "curtis_hixon",
+  "cur-julian-lane-cleanup": "kayaking",
+  "cur-plant-city-strawberry-market": "plant_city",
+  "cur-ybor-saturday-market": "ybor_city",
+  "cur-cordelia-hunt-basketball": "basketball",
+  "cur-usf-botanical-garden": "garden",
+  "tm-usf-bulls-hoops": "yuengling_center",
+  "tm-tampa-theatre-jazz": "tampa_theatre",
+  "tm-amalie-community-skate": "amalie_arena",
+  "cur-tarpon-pasco-band": "concert_band",
+  "cur-dade-city-cancelled-fair": "dade_city",
+  "cur-brandon-coding-girls": "printer_3d",
+  "cur-town-n-country-seniors": "yoga",
+  "cur-ruskin-drive-in-community": "farmers_market",
+  "cur-galen-wilson-quilters": "quilt",
+  "cur-wesley-chapel-grove-market": "farmers_market",
+  "cur-tampa-waterworks-drum": "acoustic_guitar",
+  "cur-trinity-caregiver-cafe": "book_club",
+};
+
 export function buildCuratedPascoHillsboroughEvents(): CommunityEvent[] {
   const nowIso = new Date().toISOString();
 
-  return [
+  const rawEvents: CommunityEvent[] = [
     // =========================================================================
     // 1. SENIORS (60+) & SOCIALIZING (Pasco & Hillsborough Aging Services, CARES)
     // =========================================================================
@@ -1486,4 +1586,14 @@ export function buildCuratedPascoHillsboroughEvents(): CommunityEvent[] {
       status_updated_at: nowIso,
     },
   ];
+
+  return rawEvents.map((ev) => {
+    const photoKey = EVENT_PHOTO_MAP[ev.id] ?? "farmers_market";
+    const photo = PHOTO_CATALOG[photoKey];
+    return {
+      ...ev,
+      image_url: ev.image_url ?? photo.url,
+      image_credit: ev.image_credit ?? photo.credit,
+    };
+  });
 }

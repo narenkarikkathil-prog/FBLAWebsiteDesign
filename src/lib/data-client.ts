@@ -226,6 +226,23 @@ export function dismissAlert(userId: string, eventId: string, statusVersion: str
   return next.filter((d) => d.user_id === userId);
 }
 
+export function undismissAlert(userId: string, eventId: string, statusVersion: string): DismissedAlert[] {
+  const all = safeRead<DismissedAlert[]>(LS_KEYS.dismissedAlerts, []);
+  const next = all.filter(
+    (d) => !(d.user_id === userId && d.event_id === eventId && d.status_version === statusVersion),
+  );
+  safeWrite(LS_KEYS.dismissedAlerts, next);
+
+  const sb = getSupabaseClient();
+  if (sb) {
+    void sb
+      .from("dismissed_alerts")
+      .delete()
+      .match({ user_id: userId, event_id: eventId, status_version: statusVersion });
+  }
+  return next.filter((d) => d.user_id === userId);
+}
+
 export function getFriendships(): Friendship[] {
   return safeRead<Friendship[]>(LS_KEYS.friendships, DEMO_FRIENDSHIPS);
 }

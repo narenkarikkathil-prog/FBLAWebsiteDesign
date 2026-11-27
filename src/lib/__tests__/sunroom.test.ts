@@ -138,12 +138,14 @@ describe("Ingestion Pipeline & Offline Snapshot", () => {
     expect(deduped).toHaveLength(1);
   });
 
-  it("ships 40-60 pre-geocoded Pasco & Hillsborough snapshot events for offline resilience", () => {
+  it("ships 40-60 pre-geocoded Pasco & Hillsborough snapshot events with credited photos", () => {
     const events = (snapshot as { events: CommunityEvent[] }).events;
     expect(events.length).toBeGreaterThanOrEqual(40);
     for (const ev of events) {
       expect(["Pasco", "Hillsborough"]).toContain(ev.county);
       expect(ev.source_url).toMatch(/^https?:\/\//);
+      expect(ev.image_url).toBeTruthy();
+      expect(ev.image_credit).toBeTruthy();
       expect(typeof ev.lat).toBe("number");
       expect(typeof ev.lng).toBe("number");
     }

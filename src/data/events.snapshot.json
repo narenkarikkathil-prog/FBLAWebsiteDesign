@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-27T19:27:16.659Z",
+  "syncedAt": "2026-11-27T20:06:41.475Z",
   "events": [
     {
       "id": "cur-elfers-senior-social",
@@ -31,7 +31,9 @@
       "signup_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/bingo.jpg",
+      "image_credit": "Wikimedia Commons (File:Bingo cards.jpg, CC BY 2.0)"
     },
     {
       "id": "cur-metromin-tampa-kitchen",
@@ -63,7 +65,9 @@
       "signup_url": "https://www.metromin.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/food_pantry.jpg",
+      "image_credit": "Wikimedia Commons (File:North Kingstown Food Pantry, Davisville RI.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "ical-pasco-lol-robotics",
@@ -93,7 +97,9 @@
       "signup_url": "https://www.pascolibraries.org/",
       "source_type": "ical",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/robotics.jpg",
+      "image_credit": "Wikimedia Commons (File:Hoops the Basketball Robot.JPG, Public Domain)"
     },
     {
       "id": "ical-pasco-regency-asl",
@@ -125,7 +131,9 @@
       "signup_url": "https://www.pascolibraries.org/",
       "source_type": "ical",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-cares-hudson-chair-yoga",
@@ -156,7 +164,9 @@
       "signup_url": "https://caresfl.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/yoga.jpg",
+      "image_credit": "Wikimedia Commons (File:Yoga class.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-brandon-senior-bridge",
@@ -187,7 +197,9 @@
       "signup_url": "https://www.hcfl.gov/residents/seniors/recreation-and-meals/senior-center-events",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/garden.jpg",
+      "image_credit": "Wikimedia Commons (File:Temescal Community Garden.jpg, CC0)"
     },
     {
       "id": "cur-brandon-coding-girls",
@@ -217,7 +229,9 @@
       "signup_url": "https://hcplc.org/events",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/printer_3d.jpg",
+      "image_credit": "Wikimedia Commons (File:3d Printer.jpg, CC BY 2.0)"
     },
     {
       "id": "cur-curtis-hixon-sunset-yoga",
@@ -250,7 +264,9 @@
       "source_type": "hand_curated",
       "status": "postponed",
       "status_note": "Postponed to next Tuesday at 6:00 PM due to evening coastal showers.",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/curtis_hixon.jpg",
+      "image_credit": "Wikimedia Commons (File:TV Screen Tree at Curtis Hixon Waterfront Park.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-nami-pasco-connection",
@@ -282,7 +298,9 @@
       "signup_url": "https://www.namipasco.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-starkey-nature-walk",
@@ -315,7 +333,9 @@
       "signup_url": "https://www.pascocountyfl.gov/services/parks_recreation_and_natural_resources/index.php",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/garden.jpg",
+      "image_credit": "Wikimedia Commons (File:Temescal Community Garden.jpg, CC0)"
     },
     {
       "id": "cur-ftb-tampa-warehouse",
@@ -347,7 +367,9 @@
       "signup_url": "https://ftb.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/food_pantry.jpg",
+      "image_credit": "Wikimedia Commons (File:North Kingstown Food Pantry, Davisville RI.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-wilton-simpson-watercolor",
@@ -378,7 +400,9 @@
       "signup_url": "https://www.pascocountyfl.gov/services/senior_services/index.php",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/watercolor.jpg",
+      "image_credit": "Wikimedia Commons (File:Watercolor.JPG, Public Domain)"
     },
     {
       "id": "cur-dade-city-cancelled-fair",
@@ -410,7 +434,9 @@
       "source_type": "hand_curated",
       "status": "cancelled",
       "status_note": "Cancelled this weekend for pavilion resurfacing; returning next month.",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/dade_city.jpg",
+      "image_credit": "Wikimedia Commons (File:Pasco Cty Courthouse Dade City.jpg, CC BY 2.5)"
     },
     {
       "id": "ical-pasco-new-river-seeds",
@@ -442,7 +468,9 @@
       "signup_url": "https://www.pascolibraries.org/",
       "source_type": "ical",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/garden.jpg",
+      "image_credit": "Wikimedia Commons (File:Temescal Community Garden.jpg, CC0)"
     },
     {
       "id": "cur-grace-celebrate-recovery",
@@ -475,7 +503,9 @@
       "signup_url": "https://www.gfcflorida.com/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/acoustic_guitar.jpg",
+      "image_credit": "Wikimedia Commons (File:Playing acoustic guitar.jpg, CC BY-SA 1.0)"
     },
     {
       "id": "cur-metromin-west-pasco",
@@ -507,7 +537,9 @@
       "signup_url": "https://www.metromin.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/food_pantry.jpg",
+      "image_credit": "Wikimedia Commons (File:North Kingstown Food Pantry, Davisville RI.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-lol-senior-tech-help",
@@ -542,7 +574,9 @@
       "signup_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-town-n-country-seniors",
@@ -574,7 +608,9 @@
       "signup_url": "https://www.hcfl.gov/residents/seniors/recreation-and-meals/senior-center-events",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/yoga.jpg",
+      "image_credit": "Wikimedia Commons (File:Yoga class.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "ical-hcplc-new-tampa-chess",
@@ -607,7 +643,9 @@
       "signup_url": "https://hcplc.org/events",
       "source_type": "ical",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/chess.jpg",
+      "image_credit": "Wikimedia Commons (File:ChessSet.jpg, CC BY-SA 3.0)"
     },
     {
       "id": "cur-nami-hillsborough-neuro",
@@ -640,7 +678,9 @@
       "signup_url": "https://namihillsborough.org/calendar/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-idlewild-volleyball",
@@ -670,7 +710,9 @@
       "signup_url": "https://www.idlewild.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/volleyball.jpg",
+      "image_credit": "Wikimedia Commons (File:Volleyball game.jpg, Public Domain)"
     },
     {
       "id": "tm-usf-bulls-hoops",
@@ -703,7 +745,9 @@
       "signup_url": "https://www.ticketmaster.com/",
       "source_type": "ticketmaster",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/yuengling_center.jpg",
+      "image_credit": "Wikimedia Commons (File:Sundomecloseup.JPG, Public Domain)"
     },
     {
       "id": "cur-ftb-pasco-pantry",
@@ -736,7 +780,9 @@
       "signup_url": "https://ftb.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/food_pantry.jpg",
+      "image_credit": "Wikimedia Commons (File:North Kingstown Food Pantry, Davisville RI.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "ical-hcplc-brandon-esol",
@@ -768,7 +814,9 @@
       "signup_url": "https://hcplc.org/events",
       "source_type": "ical",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-zephyrhills-line-dance",
@@ -798,7 +846,9 @@
       "signup_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/acoustic_guitar.jpg",
+      "image_credit": "Wikimedia Commons (File:Playing acoustic guitar.jpg, CC BY-SA 1.0)"
     },
     {
       "id": "ical-pasco-hugh-embry-bookclub",
@@ -830,7 +880,9 @@
       "signup_url": "https://www.pascolibraries.org/",
       "source_type": "ical",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-cordelia-hunt-basketball",
@@ -861,7 +913,9 @@
       "signup_url": "https://www.tampa.gov/parks-and-recreation",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/basketball.jpg",
+      "image_credit": "Wikimedia Commons (File:Students playing basketball.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-st-timothy-bingo",
@@ -893,7 +947,9 @@
       "signup_url": "https://www.sainttims.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/bingo.jpg",
+      "image_credit": "Wikimedia Commons (File:Bingo cards.jpg, CC BY 2.0)"
     },
     {
       "id": "cur-glazer-sunshine-sunday",
@@ -925,7 +981,9 @@
       "signup_url": "https://glazermuseum.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/curtis_hixon.jpg",
+      "image_credit": "Wikimedia Commons (File:TV Screen Tree at Curtis Hixon Waterfront Park.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-fumc-npr-breakfast",
@@ -958,7 +1016,9 @@
       "signup_url": "https://www.cityofnewportrichey.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/npr_city.jpg",
+      "image_credit": "Wikimedia Commons (File:New Port Richey FL city hall01.jpg, CC BY-SA 3.0)"
     },
     {
       "id": "cur-wesley-chapel-pickleball",
@@ -989,7 +1049,9 @@
       "signup_url": "https://www.pascocountyfl.gov/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/pickleball.jpg",
+      "image_credit": "Wikimedia Commons (File:Pickleball balls and paddles.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-julian-lane-cleanup",
@@ -1022,7 +1084,9 @@
       "signup_url": "https://www.tampa.gov/parks-and-recreation",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/kayaking.jpg",
+      "image_credit": "Wikimedia Commons (File:Kayaking.jpg, CC BY-SA 2.0)"
     },
     {
       "id": "cur-tampa-barksdale-social",
@@ -1053,7 +1117,9 @@
       "signup_url": "https://www.tampa.gov/parks-and-recreation",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/yoga.jpg",
+      "image_credit": "Wikimedia Commons (File:Yoga class.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-plant-city-strawberry-market",
@@ -1085,7 +1151,9 @@
       "signup_url": "https://www.plantcitygov.com/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/plant_city.jpg",
+      "image_credit": "Wikimedia Commons (File:Plant City Union Depot.jpg, CC BY 2.5)"
     },
     {
       "id": "ical-hcplc-germany-makerspace",
@@ -1117,7 +1185,9 @@
       "signup_url": "https://hcplc.org/events",
       "source_type": "ical",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/printer_3d.jpg",
+      "image_credit": "Wikimedia Commons (File:3d Printer.jpg, CC BY 2.0)"
     },
     {
       "id": "cur-sims-park-concert",
@@ -1151,7 +1221,9 @@
       "signup_url": "https://www.cityofnewportrichey.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/sims_park.jpg",
+      "image_credit": "Wikimedia Commons (File:Sims Park amphitheatre.jpg, CC BY-SA 3.0)"
     },
     {
       "id": "cur-grace-lol-movie-night",
@@ -1183,7 +1255,9 @@
       "signup_url": "https://www.gfcflorida.com/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/church_picnic.jpg",
+      "image_credit": "Wikimedia Commons (File:St.Francis Church Picnic - panoramio.jpg, CC BY 3.0)"
     },
     {
       "id": "cur-metromin-east-pasco",
@@ -1214,7 +1288,9 @@
       "signup_url": "https://www.metromin.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/dade_city.jpg",
+      "image_credit": "Wikimedia Commons (File:Pasco Cty Courthouse Dade City.jpg, CC BY 2.5)"
     },
     {
       "id": "cur-ybor-saturday-market",
@@ -1247,7 +1323,9 @@
       "signup_url": "https://ybormarket.com/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/ybor_city.jpg",
+      "image_credit": "Wikimedia Commons (File:Historic Ybor City.jpg, CC BY 2.0)"
     },
     {
       "id": "cur-lutz-senior-stories",
@@ -1278,7 +1356,9 @@
       "signup_url": "https://www.hcfl.gov/departments/aging-services",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/church_picnic.jpg",
+      "image_credit": "Wikimedia Commons (File:St.Francis Church Picnic - panoramio.jpg, CC BY 3.0)"
     },
     {
       "id": "cur-tampa-museum-studio",
@@ -1310,7 +1390,9 @@
       "signup_url": "https://tampamuseum.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/tampa_museum.jpg",
+      "image_credit": "Wikimedia Commons (File:Tampa Museum of Art.jpg, FAL)"
     },
     {
       "id": "cur-nami-pasco-family",
@@ -1341,7 +1423,9 @@
       "signup_url": "https://www.namipasco.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-idlewild-night-to-shine",
@@ -1375,7 +1459,9 @@
       "signup_url": "https://www.idlewild.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/church_picnic.jpg",
+      "image_credit": "Wikimedia Commons (File:St.Francis Church Picnic - panoramio.jpg, CC BY 3.0)"
     },
     {
       "id": "cur-usf-botanical-garden",
@@ -1408,7 +1494,9 @@
       "signup_url": "https://www.usf.edu/arts-sciences/centers/botanical-gardens/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/garden.jpg",
+      "image_credit": "Wikimedia Commons (File:Temescal Community Garden.jpg, CC0)"
     },
     {
       "id": "ical-hcplc-temple-terrace-music",
@@ -1440,7 +1528,9 @@
       "signup_url": "https://hcplc.org/events",
       "source_type": "ical",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/ukulele.jpg",
+      "image_credit": "Wikimedia Commons (File:Ukulele1.jpg, CC BY-SA 3.0)"
     },
     {
       "id": "cur-aaapp-shine-workshop",
@@ -1473,7 +1563,9 @@
       "signup_url": "https://agingcarefl.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "tm-tampa-theatre-jazz",
@@ -1506,7 +1598,9 @@
       "signup_url": "https://tampatheatre.org/",
       "source_type": "ticketmaster",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/tampa_theatre.jpg",
+      "image_credit": "Wikimedia Commons (File:The Tampa Theatre.JPG, CC BY-SA 3.0)"
     },
     {
       "id": "cur-lighthouse-tactile-art",
@@ -1539,7 +1633,9 @@
       "signup_url": "https://lighthouseblv.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/watercolor.jpg",
+      "image_credit": "Wikimedia Commons (File:Watercolor.JPG, Public Domain)"
     },
     {
       "id": "cur-richey-suncoast-spelling-bee",
@@ -1571,7 +1667,9 @@
       "signup_url": "https://richeysuncoasttheatre.com/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/npr_city.jpg",
+      "image_credit": "Wikimedia Commons (File:New Port Richey FL city hall01.jpg, CC BY-SA 3.0)"
     },
     {
       "id": "cur-galen-wilson-quilters",
@@ -1604,7 +1702,9 @@
       "signup_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/quilt.jpg",
+      "image_credit": "Wikimedia Commons (File:Quilt.jpg, CC BY-SA 3.0)"
     },
     {
       "id": "cur-st-timothy-picnic",
@@ -1638,7 +1738,9 @@
       "source_type": "hand_curated",
       "status": "time_changed",
       "status_note": "Start time shifted 30 mins earlier to 11:30 AM to beat afternoon heat.",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/church_picnic.jpg",
+      "image_credit": "Wikimedia Commons (File:St.Francis Church Picnic - panoramio.jpg, CC BY 3.0)"
     },
     {
       "id": "cur-npr-adaptive-kayak",
@@ -1671,7 +1773,9 @@
       "signup_url": "https://www.cityofnewportrichey.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/sims_river.jpg",
+      "image_credit": "Wikimedia Commons (File:Sims Park with Cotee in background.jpg, CC BY-SA 3.0)"
     },
     {
       "id": "cur-fl-aquarium-discovery",
@@ -1703,7 +1807,9 @@
       "signup_url": "https://www.flaquarium.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/florida_aquarium.jpg",
+      "image_credit": "Wikimedia Commons (File:Florida-aquarium-tampa.jpg, CC BY-SA 2.0)"
     },
     {
       "id": "cur-wesley-chapel-grove-market",
@@ -1736,7 +1842,9 @@
       "signup_url": "https://www.pascocountyfl.gov/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/farmers_market.jpg",
+      "image_credit": "Wikimedia Commons (File:Farmers' Market.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "tm-amalie-community-skate",
@@ -1769,7 +1877,9 @@
       "signup_url": "https://www.ticketmaster.com/",
       "source_type": "ticketmaster",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/amalie_arena.jpg",
+      "image_credit": "Wikimedia Commons (File:Amalie Arena.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-straz-sensory-theater",
@@ -1803,7 +1913,9 @@
       "signup_url": "https://www.strazcenter.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/straz_center.jpg",
+      "image_credit": "Wikimedia Commons (File:Tbpac.JPG, CC BY 3.0)"
     },
     {
       "id": "cur-tarpon-pasco-band",
@@ -1835,7 +1947,9 @@
       "signup_url": "https://www.pasco.k12.fl.us/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/concert_band.jpg",
+      "image_credit": "Wikimedia Commons (File:Concert Band.jpg, CC BY 2.0)"
     },
     {
       "id": "cur-trinity-caregiver-cafe",
@@ -1869,7 +1983,9 @@
       "signup_url": "https://seniorconnectioncenter.org/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/book_club.jpg",
+      "image_credit": "Wikimedia Commons (File:Book club meeting.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-ruskin-drive-in-community",
@@ -1901,7 +2017,9 @@
       "signup_url": "https://www.hcfl.gov/",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/farmers_market.jpg",
+      "image_credit": "Wikimedia Commons (File:Farmers' Market.jpg, CC BY-SA 4.0)"
     },
     {
       "id": "cur-tampa-waterworks-drum",
@@ -1934,7 +2052,9 @@
       "signup_url": "https://www.tampa.gov/parks-and-recreation",
       "source_type": "hand_curated",
       "status": "active",
-      "status_updated_at": "2026-11-27T19:27:16.066Z"
+      "status_updated_at": "2026-11-27T20:06:41.093Z",
+      "image_url": "/images/events/acoustic_guitar.jpg",
+      "image_credit": "Wikimedia Commons (File:Playing acoustic guitar.jpg, CC BY-SA 1.0)"
     }
   ]
 }

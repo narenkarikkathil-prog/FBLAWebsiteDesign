@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { CategoryKey } from "@/types/sunroom";
 import { CategoryIllustration } from "@/components/illustrations/CategoryIllustrations";
 
@@ -26,6 +26,10 @@ export function EventMedia({
 }: EventMediaProps) {
   const [failed, setFailed] = useState(false);
 
+  useEffect(() => {
+    setFailed(false);
+  }, [imageUrl]);
+
   if (imageUrl && !failed) {
     return (
       <figure className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-[#E6DDD1] bg-[#FAF7F2]`}>
@@ -37,7 +41,7 @@ export function EventMedia({
           className="h-full w-full object-cover"
         />
         {imageCredit && (
-          <figcaption className="absolute bottom-1.5 right-1.5 rounded-md bg-[#FFFFFF]/92 px-2 py-0.5 text-[10px] font-medium text-[#2A1512] border border-[#E6DDD1]">
+          <figcaption className="absolute bottom-1.5 right-1.5 max-w-[88%] truncate rounded-md border border-[#E6DDD1] bg-[#FFFFFF]/92 px-2 py-0.5 text-[10px] font-medium text-[#2A1512]">
             {imageCredit}
           </figcaption>
         )}

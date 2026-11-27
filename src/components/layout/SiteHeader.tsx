@@ -1,9 +1,23 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Compass, BookmarkCheck, MapPin, Users, BookOpen, BarChart3, UserCircle2, LogIn } from "lucide-react";
+import {
+  Menu,
+  X,
+  Compass,
+  BookmarkCheck,
+  MapPin,
+  Users,
+  BookOpen,
+  BarChart3,
+  UserCircle2,
+  LogIn,
+  Bell,
+  RotateCcw,
+  Check,
+} from "lucide-react";
 import { SunroomLogo } from "@/components/brand/SunroomLogo";
 import { useSunroom } from "@/context/SunroomContext";
 import { trackMetric } from "@/lib/analytics";
@@ -20,11 +34,63 @@ const NAV_ITEMS = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { activeUser, isAuthenticated } = useSunroom();
+  const [notifOpen, setNotifOpen] = useState(false);
+  const notifContainerRef = useRef<HTMLDivElement>(null);
+  const notifBellRef = useRef<HTMLButtonElement>(null);
+
+  const {
+    events,
+    activeUser,
+    isAuthenticated,
+    dismissedAlerts,
+    dismissStatusAlert,
+    restoreStatusAlert,
+    openEventModal,
+  } = useSunroom();
 
   useEffect(() => {
     trackMetric("page_view");
   }, [pathname]);
+
+  // Close notifications popover on Escape or click outside
+  useEffect(() => {
+    if (!notifOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setNotifOpen(false);
+        notifBellRef.current?.focus();
+      }
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (notifContainerRef.current && !notifContainerRef.current.contains(e.target as Node)) {
+        setNotifOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [notifOpen]);
+
+  const scheduleEvents = events.filter((ev) => ev.status !== "active");
+  const dismissedKeys = new Set(
+    dismissedAlerts.map((d) => `${d.event_id}|${d.status_version}`),
+  );
+  const unreadAlerts = scheduleEvents.filter(
+    (ev) => !dismissedKeys.has(`${ev.id}|${ev.status_updated_at}`),
+  );
+  const dismissedNotifications = scheduleEvents.filter((ev) =>
+    dismissedKeys.has(`${ev.id}|${ev.status_updated_at}`),
+  );
+
+  const formatStatus = (status: string) =>
+    status === "cancelled"
+      ? "Cancelled"
+      : status === "postponed"
+        ? "Postponed"
+        : "Time Changed";
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6DDD1] bg-[#FAF7F2]">
@@ -45,7 +111,7 @@ export function SiteHeader() {
           </span>
         </div>
 
-        {/* Desktop Nav — refined minimal links */}
+        {/* Desktop Nav */}
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const active = pathname === href;
@@ -56,7 +122,7 @@ export function SiteHeader() {
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-[#FFFFFF] text-[#C93638] font-semibold ring-1 ring-[#E6DDD1] shadow-xs"
+                    ? "bg-[#FFFFFF] font-semibold text-[#C93638] ring-1 ring-[#E6DDD1] shadow-xs"
                     : "text-[#2A1512] hover:bg-[#F3EDE4]"
                 }`}
               >
@@ -67,12 +133,154 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Single Clean Account Button (no 3-name dropdown clutter) */}
-        <div className="hidden shrink-0 items-center lg:flex">
+        {/* Right Controls: Notifications Bell + Account Button */}
+        <div className="flex shrink-0 items-center gap-2">
+          {/* Notifications Bell (visible on all viewports) */}
+          <div className="relative" ref={notifContainerRef}>
+            <button
+              ref={notifBellRef}
+              type="button"
+              onClick={() => setNotifOpen((prev) => !prev)}
+              aria-expanded={notifOpen}
+              aria-label={`Schedule notifications (${unreadAlerts.length} active, ${dismissedNotifications.length} dismissed)`}
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638]"
+            >
+              <Bell className="h-4 w-4" aria-hidden="true" />
+              {unreadAlerts.length > 0 ? (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C93638] px-1 text-[10px] font-bold text-[#FAF7F2]">
+                  {unreadAlerts.length}
+                </span>
+              ) : dismissedNotifications.length > 0 ? (
+                <span
+                  className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#FA855A]"
+                  aria-hidden="true"
+                />
+              ) : null}
+            </button>
+
+            {notifOpen && (
+              <div
+                role="dialog"
+                aria-label="Schedule notifications and dismissed alerts"
+                className="fixed left-4 right-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-2xl border border-[#E6DDD1] bg-[#FFFFFF] p-4 text-[#2A1512] shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-96"
+              >
+                <div className="flex items-center justify-between border-b border-[#EFE8DC] pb-2.5">
+                  <h2 className="font-serif text-base font-semibold text-[#2A1512]">
+                    Schedule Notifications
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotifOpen(false);
+                      notifBellRef.current?.focus();
+                    }}
+                    aria-label="Close notifications"
+                    className="rounded-full p-1 text-[#5E433D] hover:bg-[#FAF7F2]"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {/* Unread / Active Schedule Alerts */}
+                <div className="mt-3 space-y-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5E433D]">
+                    Active Updates ({unreadAlerts.length})
+                  </p>
+                  {unreadAlerts.length === 0 ? (
+                    <p className="rounded-xl bg-[#FAF7F2] p-2.5 text-xs text-[#5E433D]">
+                      All current schedule notices have been reviewed.
+                    </p>
+                  ) : (
+                    unreadAlerts.map((ev) => (
+                      <div
+                        key={ev.id}
+                        className="rounded-xl border border-[#FFDE96] bg-[#FFDE96]/30 p-3"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="rounded-full bg-[#C93638] px-2 py-0.5 text-[10px] font-semibold text-[#FAF7F2]">
+                            {formatStatus(ev.status)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => dismissStatusAlert(ev)}
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5E433D] hover:text-[#2A1512]"
+                          >
+                            <Check className="h-3 w-3" aria-hidden="true" />
+                            <span>Dismiss</span>
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNotifOpen(false);
+                            openEventModal(ev);
+                          }}
+                          className="mt-1.5 block text-left font-serif text-sm font-semibold text-[#2A1512] hover:text-[#C93638]"
+                        >
+                          {ev.title}
+                        </button>
+                        {ev.status_note && (
+                          <p className="mt-0.5 text-xs text-[#5E433D]">{ev.status_note}</p>
+                        )}
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {/* Dismissed Notifications History */}
+                <div className="mt-4 space-y-2 border-t border-[#EFE8DC] pt-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5E433D]">
+                    Dismissed Updates ({dismissedNotifications.length})
+                  </p>
+                  {dismissedNotifications.length === 0 ? (
+                    <p className="rounded-xl bg-[#FAF7F2] p-2.5 text-xs text-[#5E433D]">
+                      No dismissed timing or postponement alerts yet. When you dismiss a banner alert, you can always revisit or restore it here.
+                    </p>
+                  ) : (
+                    dismissedNotifications.map((ev) => (
+                      <div
+                        key={ev.id}
+                        className="rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] p-3"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full bg-[#F3EDE4] px-2 py-0.5 text-[10px] font-semibold text-[#2A1512]">
+                            {formatStatus(ev.status)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => restoreStatusAlert(ev)}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#2A1512] hover:border-[#C93638]"
+                          >
+                            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                            <span>Restore</span>
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNotifOpen(false);
+                            openEventModal(ev);
+                          }}
+                          className="mt-1.5 block text-left font-serif text-sm font-semibold text-[#2A1512] hover:text-[#C93638]"
+                        >
+                          {ev.title}
+                        </button>
+                        {ev.status_note && (
+                          <p className="mt-0.5 text-xs text-[#5E433D]">{ev.status_note}</p>
+                        )}
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Account Button (desktop) */}
           <Link
             href="/account"
             aria-current={pathname === "/account" ? "page" : undefined}
-            className="inline-flex items-center gap-2 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-3.5 py-1.5 text-sm font-medium text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638]"
+            className="hidden items-center gap-2 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-3.5 py-1.5 text-sm font-medium text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638] lg:inline-flex"
           >
             {isAuthenticated ? (
               <>
@@ -95,19 +303,19 @@ export function SiteHeader() {
               </>
             )}
           </Link>
-        </div>
 
-        {/* Mobile / Tablet Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex items-center justify-center rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] p-2 text-[#2A1512] lg:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          {/* Mobile / Tablet Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex items-center justify-center rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] p-2 text-[#2A1512] lg:hidden"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile / Tablet Drawer */}

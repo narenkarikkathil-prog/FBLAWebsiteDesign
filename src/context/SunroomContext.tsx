@@ -36,6 +36,7 @@ import {
   sendMessage,
   setSessionLoggedOut,
   switchDemoUser,
+  undismissAlert,
   upsertUserEvent,
 } from "@/lib/data-client";
 import { initSessionTimer, trackMetric } from "@/lib/analytics";
@@ -67,6 +68,7 @@ interface SunroomContextValue {
   setSignedUp: (eventId: string, signedUp: boolean) => void;
   setVisibility: (eventId: string, visibility: EventVisibility, groupId?: string | null) => void;
   dismissStatusAlert: (event: CommunityEvent) => void;
+  restoreStatusAlert: (event: CommunityEvent) => void;
   getUserEventState: (eventId: string) => UserEventState | undefined;
   getFriendsGoingCount: (eventId: string) => number;
   addFriend: (targetUserId: string) => void;
@@ -231,6 +233,13 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     [activeUser.id],
   );
 
+  const restoreStatusAlert = useCallback(
+    (event: CommunityEvent) => {
+      setDismissedAlerts(undismissAlert(activeUser.id, event.id, event.status_updated_at));
+    },
+    [activeUser.id],
+  );
+
   const getUserEventState = useCallback(
     (eventId: string) =>
       userEvents.find((it) => it.user_id === activeUser.id && it.event_id === eventId),
@@ -303,6 +312,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setSignedUp,
     setVisibility,
     dismissStatusAlert,
+    restoreStatusAlert,
     getUserEventState,
     getFriendsGoingCount,
     addFriend,
