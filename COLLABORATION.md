@@ -94,4 +94,14 @@ If Member 1 and Member 2 both edit the same line of code at the same time:
 
 1. **Meaningful Commit Messages:** Write clear commit messages like `Add accessibility skip link` or `Fix mobile navigation menu toggle`. Judges love seeing a clean, professional commit history!
 2. **Accessibility Check:** Run an audit (Lighthouse / Chrome DevTools) before merging any PR.
-3. **GitHub Pages Free Hosting:** Once your repo is pushed to GitHub, turn on **GitHub Pages** (Settings -> Pages -> Branch: `main` -> Save) to get a free live URL (e.g., `https://username.github.io/FBLAWebsiteDesign`) to submit to FBLA judges!
+3. **GitHub Pages Free Hosting:** Once your repo is pushed to GitHub, turn on **GitHub Pages** (Settings -> Pages -> Branch: `main` -> Save) to get a free live URL (e.g., `https://narenkarikkathil-prog.github.io/FBLAWebsiteDesign`) to submit to FBLA judges!
+
+---
+
+## 8. Clone Command for Teammates
+
+Send this command to Member 2 and Member 3 after inviting them as collaborators:
+```bash
+git clone https://github.com/narenkarikkathil-prog/FBLAWebsiteDesign.git
+```
+Then have them open that folder in **Antigravity**.

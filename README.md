@@ -6,7 +6,7 @@ Welcome to the **FBLA Website Design 2026–2027** project repository! This plat
 
 ## 👥 Team Members
 
-* **Member 1 (Team Lead):** Naren Karikkathil ([@narenk](https://github.com/))
+* **Member 1 (Team Lead):** Naren Karikkathil ([@narenkarikkathil-prog](https://github.com/narenkarikkathil-prog))
 * **Member 2:** [Member Name] ([@username](https://github.com/))
 * **Member 3:** [Member Name] ([@username](https://github.com/))
 
