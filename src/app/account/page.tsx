@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, KeyRound, LogIn, LogOut, Sliders, UserCheck } from "lucide-react";
+import { Check, KeyRound, LogIn, LogOut, Sliders, UserCheck, UserPlus } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { DEMO_ACCOUNTS } from "@/data/demo-seed";
 import {
@@ -18,13 +18,20 @@ export default function AccountPage() {
     activeUser,
     isAuthenticated,
     loginWithCredentials,
+    registerUser,
     logout,
     updateProfile,
     setOnboardingOpen,
   } = useSunroom();
 
+  const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  const [signupName, setSignupName] = useState("");
+  const [signupEmail, setSignupEmail] = useState("");
+  const [signupPassword, setSignupPassword] = useState("");
+  const [signupAgeRange, setSignupAgeRange] = useState("prefer_not_to_say");
+  const [signupInterests, setSignupInterests] = useState<CategoryKey[]>(["food", "music"]);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
 
@@ -46,6 +53,31 @@ export default function AccountPage() {
     setLoginError(null);
     setIdentifier("");
     setPassword("");
+  }
+
+  function handleSignupSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const res = registerUser({
+      name: signupName,
+      email: signupEmail,
+      password: signupPassword,
+      age_range: signupAgeRange,
+      interests: signupInterests,
+    });
+    if (!res.ok) {
+      setLoginError(res.error ?? "Sign-up failed.");
+      return;
+    }
+    setLoginError(null);
+    setSignupName("");
+    setSignupEmail("");
+    setSignupPassword("");
+  }
+
+  function toggleSignupInterest(cat: CategoryKey) {
+    setSignupInterests((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat],
+    );
   }
 
   function handleQuickFill(username: string, pass: string) {
@@ -86,65 +118,209 @@ export default function AccountPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
-      {/* Logged Out: Clean Sign-In Screen + 3 Demo Accounts */}
+      {/* Logged Out: Clean Sign-In / Sign-Up Screen + 3 Demo Accounts */}
       {!isAuthenticated ? (
         <div className="grid gap-8 lg:grid-cols-12">
           <section className="editorial-panel p-6 sm:p-8 lg:col-span-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
-              Welcome Back
-            </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512]">
-              Sign in to Sunroom
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
+                {authMode === "signin" ? "Welcome Back" : "Join Sunroom"}
+              </p>
+              <div className="inline-flex rounded-full border border-[#E6DDD1] bg-[#FAF7F2] p-0.5 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode("signin");
+                    setLoginError(null);
+                  }}
+                  className={`rounded-full px-3 py-1 transition-colors ${
+                    authMode === "signin"
+                      ? "bg-[#C93638] text-[#FAF7F2]"
+                      : "text-[#2A1512] hover:bg-[#F3EDE4]"
+                  }`}
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode("signup");
+                    setLoginError(null);
+                  }}
+                  className={`rounded-full px-3 py-1 transition-colors ${
+                    authMode === "signup"
+                      ? "bg-[#C93638] text-[#FAF7F2]"
+                      : "text-[#2A1512] hover:bg-[#F3EDE4]"
+                  }`}
+                >
+                  Sign Up
+                </button>
+              </div>
+            </div>
+
+            <h1 className="mt-2 font-serif text-3xl font-semibold text-[#2A1512]">
+              {authMode === "signin" ? "Sign in to Sunroom" : "Create your Sunroom account"}
             </h1>
             <p className="mt-2 text-sm text-[#5E433D]">
-              Sign in to personalize your Pasco &amp; Hillsborough feed, save private RSVPs, and message group boards.
+              {authMode === "signin"
+                ? "Sign in to personalize your Pasco & Hillsborough feed, save private RSVPs, and message group boards."
+                : "Join neighbors across Pasco & Hillsborough, connect with friends by email, and organize shared event boards."}
             </p>
 
-            <form onSubmit={handleLoginSubmit} className="mt-6 space-y-4">
-              <div>
-                <label htmlFor="login-username" className="block text-xs font-semibold text-[#2A1512]">
-                  Username or Email
-                </label>
-                <input
-                  id="login-username"
-                  type="text"
-                  required
-                  value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="e.g. maya_patel or maya@sunroom.local"
-                  className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A1512]"
-                />
-              </div>
+            {authMode === "signin" ? (
+              <form onSubmit={handleLoginSubmit} className="mt-6 space-y-4">
+                <div>
+                  <label htmlFor="login-username" className="block text-xs font-semibold text-[#2A1512]">
+                    Username or Email
+                  </label>
+                  <input
+                    id="login-username"
+                    type="text"
+                    required
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
+                    placeholder="e.g. maya_patel or maya@sunroom.local"
+                    className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A1512]"
+                  />
+                </div>
 
-              <div>
-                <label htmlFor="login-password" className="block text-xs font-semibold text-[#2A1512]">
-                  Password
-                </label>
-                <input
-                  id="login-password"
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
-                  className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A1512]"
-                />
-              </div>
+                <div>
+                  <label htmlFor="login-password" className="block text-xs font-semibold text-[#2A1512]">
+                    Password
+                  </label>
+                  <input
+                    id="login-password"
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter password"
+                    className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A1512]"
+                  />
+                </div>
 
-              {loginError && (
-                <p role="alert" className="rounded-xl bg-[#C93638]/10 px-3 py-2 text-xs font-semibold text-[#C93638]">
-                  {loginError}
-                </p>
-              )}
+                {loginError && (
+                  <p role="alert" className="rounded-xl bg-[#C93638]/10 px-3 py-2 text-xs font-semibold text-[#C93638]">
+                    {loginError}
+                  </p>
+                )}
 
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C93638] px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
-              >
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                <span>Sign In</span>
-              </button>
-            </form>
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C93638] px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
+                >
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  <span>Sign In</span>
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleSignupSubmit} className="mt-6 space-y-4">
+                <div>
+                  <label htmlFor="signup-name" className="block text-xs font-semibold text-[#2A1512]">
+                    Full Name
+                  </label>
+                  <input
+                    id="signup-name"
+                    type="text"
+                    required
+                    value={signupName}
+                    onChange={(e) => setSignupName(e.target.value)}
+                    placeholder="e.g. Alex Rivera"
+                    className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A1512]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="signup-email" className="block text-xs font-semibold text-[#2A1512]">
+                    Email Address
+                  </label>
+                  <input
+                    id="signup-email"
+                    type="email"
+                    required
+                    value={signupEmail}
+                    onChange={(e) => setSignupEmail(e.target.value)}
+                    placeholder="alex@example.com"
+                    className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A1512]"
+                  />
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="signup-password" className="block text-xs font-semibold text-[#2A1512]">
+                      Password (6+ chars)
+                    </label>
+                    <input
+                      id="signup-password"
+                      type="password"
+                      required
+                      minLength={6}
+                      value={signupPassword}
+                      onChange={(e) => setSignupPassword(e.target.value)}
+                      placeholder="Create a password"
+                      className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A1512]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="signup-age" className="block text-xs font-semibold text-[#2A1512]">
+                      Age Range (optional)
+                    </label>
+                    <select
+                      id="signup-age"
+                      value={signupAgeRange}
+                      onChange={(e) => setSignupAgeRange(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#2A1512]"
+                    >
+                      {AGE_RANGES.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="block text-xs font-semibold text-[#2A1512]">
+                    Pick a few interests (optional)
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {CATEGORIES.map((cat) => {
+                      const active = signupInterests.includes(cat.key);
+                      return (
+                        <button
+                          key={cat.key}
+                          type="button"
+                          onClick={() => toggleSignupInterest(cat.key)}
+                          aria-pressed={active}
+                          className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                            active
+                              ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
+                              : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512]"
+                          }`}
+                        >
+                          {cat.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {loginError && (
+                  <p role="alert" className="rounded-xl bg-[#C93638]/10 px-3 py-2 text-xs font-semibold text-[#C93638]">
+                    {loginError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C93638] px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
+                >
+                  <UserPlus className="h-4 w-4" aria-hidden="true" />
+                  <span>Create Account</span>
+                </button>
+              </form>
+            )}
           </section>
 
           <section className="editorial-panel p-6 sm:p-8 lg:col-span-6">

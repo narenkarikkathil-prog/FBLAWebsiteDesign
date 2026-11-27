@@ -104,6 +104,19 @@ export interface DismissedAlert {
   status_version: string;
 }
 
+export interface UserNotification {
+  id: string;
+  recipient_user_id: string;
+  sender_user_id: string;
+  sender_name: string;
+  sender_email?: string;
+  type: "friend_request" | "friend_accepted" | "group_invite";
+  message: string;
+  related_id?: string;
+  read: boolean;
+  created_at: string;
+}
+
 export interface AnalyticsSnapshot {
   pinClicks: number;
   pinFlips: number;

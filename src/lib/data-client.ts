@@ -10,6 +10,7 @@ import type {
   EventVisibility,
   Friendship,
   UserEventState,
+  UserNotification,
   UserProfile,
 } from "@/types/sunroom";
 import snapshotData from "@/data/events.snapshot.json";
@@ -26,6 +27,8 @@ import {
 const LS_KEYS = {
   activeUser: "sunroom_active_user_v2",
   loggedOut: "sunroom_logged_out_v1",
+  registeredAccounts: "sunroom_registered_accounts_v1",
+  notifications: "sunroom_user_notifications_v1",
   userEvents: "sunroom_user_events_v1",
   dismissedAlerts: "sunroom_dismissed_alerts_v1",
   boards: "sunroom_boards_v1",
@@ -33,6 +36,12 @@ const LS_KEYS = {
   messages: "sunroom_messages_v1",
   friendships: "sunroom_friendships_v1",
 };
+
+interface StoredAccountRecord {
+  username: string;
+  password: string;
+  user: UserProfile;
+}
 
 let supabaseSingleton: SupabaseClient | null = null;
 
@@ -109,6 +118,16 @@ export function getDemoUsers(): UserProfile[] {
   return DEMO_USERS;
 }
 
+export function getRegisteredAccounts(): StoredAccountRecord[] {
+  return safeRead<StoredAccountRecord[]>(LS_KEYS.registeredAccounts, []);
+}
+
+export function getAllUsers(): UserProfile[] {
+  const registered = getRegisteredAccounts().map((a) => a.user);
+  const seen = new Set(DEMO_USERS.map((u) => u.id));
+  return [...DEMO_USERS, ...registered.filter((u) => !seen.has(u.id))];
+}
+
 export function isSessionLoggedOut(): boolean {
   return safeRead<boolean>(LS_KEYS.loggedOut, false);
 }
@@ -117,9 +136,67 @@ export function setSessionLoggedOut(loggedOut: boolean) {
   safeWrite(LS_KEYS.loggedOut, loggedOut);
 }
 
+export function registerAccount(input: {
+  name: string;
+  email: string;
+  password: string;
+  age_range?: string;
+  interests?: UserProfile["interests"];
+}): { ok: boolean; user?: UserProfile; error?: string } {
+  const cleanName = input.name.trim();
+  const cleanEmail = input.email.trim().toLowerCase();
+  if (!cleanName || !cleanEmail || !cleanEmail.includes("@")) {
+    return { ok: false, error: "Please enter your name and a valid email address." };
+  }
+  if (input.password.length < 6) {
+    return { ok: false, error: "Password must be at least 6 characters." };
+  }
+
+  const allExisting = [...DEMO_ACCOUNTS, ...getRegisteredAccounts()];
+  if (allExisting.some((acc) => (acc.user.email ?? "").toLowerCase() === cleanEmail)) {
+    return { ok: false, error: "An account with this email already exists. Try signing in instead." };
+  }
+
+  const slugBase =
+    cleanEmail
+      .split("@")[0]
+      .replace(/[^a-z0-9_]/g, "_")
+      .slice(0, 18) || "neighbor";
+  const username = `${slugBase}_${Math.floor(100 + Math.random() * 900)}`;
+  const palette = ["#FFDE96", "#62C4DA", "#FA855A", "#C93638"];
+  const avatarColor = palette[cleanName.length % palette.length];
+
+  const newUser: UserProfile = {
+    id: `user-${Date.now()}`,
+    name: cleanName,
+    username,
+    email: cleanEmail,
+    bio: "New Sunroom neighbor in Pasco & Hillsborough.",
+    avatar_color: avatarColor,
+    age_range: input.age_range || "prefer_not_to_say",
+    interests: input.interests && input.interests.length > 0 ? input.interests : ["food", "music"],
+    hobbies: [],
+    audience_tags: ["prefer_not_to_say"],
+    access_needs: ["prefer_not_to_say"],
+    onboarding_completed: true,
+  };
+
+  const nextAccounts = [...getRegisteredAccounts(), { username, password: input.password, user: newUser }];
+  safeWrite(LS_KEYS.registeredAccounts, nextAccounts);
+  safeWrite(LS_KEYS.loggedOut, false);
+  safeWrite(LS_KEYS.activeUser, newUser);
+
+  const sb = getSupabaseClient();
+  if (sb) {
+    void sb.auth.signUp({ email: cleanEmail, password: input.password, options: { data: { name: cleanName } } });
+  }
+  return { ok: true, user: newUser };
+}
+
 export function authenticateDemoAccount(identifier: string, password: string): UserProfile | null {
   const clean = identifier.trim().toLowerCase();
-  const match = DEMO_ACCOUNTS.find(
+  const allAccounts = [...DEMO_ACCOUNTS, ...getRegisteredAccounts()];
+  const match = allAccounts.find(
     (acc) =>
       (acc.username.toLowerCase() === clean ||
         (acc.user.email ?? "").toLowerCase() === clean) &&
@@ -243,6 +320,41 @@ export function undismissAlert(userId: string, eventId: string, statusVersion: s
   return next.filter((d) => d.user_id === userId);
 }
 
+export function getUserNotifications(userId: string): UserNotification[] {
+  return safeRead<UserNotification[]>(LS_KEYS.notifications, []).filter(
+    (n) => n.recipient_user_id === userId,
+  );
+}
+
+export function addUserNotification(notif: Omit<UserNotification, "id" | "read" | "created_at">): UserNotification[] {
+  const all = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
+  const next: UserNotification[] = [
+    {
+      ...notif,
+      id: `notif-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      read: false,
+      created_at: new Date().toISOString(),
+    },
+    ...all,
+  ];
+  safeWrite(LS_KEYS.notifications, next);
+  return next.filter((n) => n.recipient_user_id === notif.recipient_user_id);
+}
+
+export function markNotificationRead(userId: string, notifId: string): UserNotification[] {
+  const all = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
+  const next = all.map((n) => (n.id === notifId && n.recipient_user_id === userId ? { ...n, read: true } : n));
+  safeWrite(LS_KEYS.notifications, next);
+  return next.filter((n) => n.recipient_user_id === userId);
+}
+
+export function dismissUserNotification(userId: string, notifId: string): UserNotification[] {
+  const all = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
+  const next = all.filter((n) => !(n.id === notifId && n.recipient_user_id === userId));
+  safeWrite(LS_KEYS.notifications, next);
+  return next.filter((n) => n.recipient_user_id === userId);
+}
+
 export function getFriendships(): Friendship[] {
   return safeRead<Friendship[]>(LS_KEYS.friendships, DEMO_FRIENDSHIPS);
 }
@@ -259,24 +371,184 @@ export function acceptOrAddFriend(userA: string, userB: string): Friendship[] {
   return next;
 }
 
+export function sendFriendRequestByEmail(
+  sender: UserProfile,
+  emailOrUsername: string,
+): { ok: boolean; friendships?: Friendship[]; targetUser?: UserProfile; error?: string; autoAccepted?: boolean } {
+  const clean = emailOrUsername.trim().toLowerCase();
+  if (!clean) {
+    return { ok: false, error: "Please enter a friend's email address." };
+  }
+  const users = getAllUsers();
+  const target = users.find(
+    (u) =>
+      (u.email ?? "").toLowerCase() === clean ||
+      (u.username ?? "").toLowerCase() === clean,
+  );
+  if (!target) {
+    return {
+      ok: false,
+      error: "No Sunroom account found with that email. Try maya@sunroom.local, eleanor@sunroom.local, jordan@sunroom.local, or any signed-up account.",
+    };
+  }
+  if (target.id === sender.id) {
+    return { ok: false, error: "You cannot send a friend request to yourself." };
+  }
+
+  const current = getFriendships();
+  const existing = current.find(
+    (f) =>
+      (f.user_a === sender.id && f.user_b === target.id) ||
+      (f.user_a === target.id && f.user_b === sender.id),
+  );
+
+  if (existing?.status === "accepted") {
+    return { ok: false, error: `You are already friends with ${target.name}.` };
+  }
+  if (existing?.status === "pending" && existing.user_a === sender.id) {
+    return { ok: false, error: `Friend request already pending with ${target.name}.` };
+  }
+
+  // If target already sent us a pending request, auto-accept and notify them
+  if (existing?.status === "pending" && existing.user_b === sender.id) {
+    const next: Friendship[] = current.map((f) =>
+      f.id === existing.id ? { ...f, status: "accepted" } : f,
+    );
+    safeWrite(LS_KEYS.friendships, next);
+    addUserNotification({
+      recipient_user_id: target.id,
+      sender_user_id: sender.id,
+      sender_name: sender.name,
+      sender_email: sender.email,
+      type: "friend_accepted",
+      message: `${sender.name} accepted your friend request!`,
+      related_id: existing.id,
+    });
+    return { ok: true, friendships: next, targetUser: target, autoAccepted: true };
+  }
+
+  const newFriendship: Friendship = {
+    id: `fr-${Date.now()}`,
+    user_a: sender.id,
+    user_b: target.id,
+    status: "pending",
+  };
+  const next = [...current, newFriendship];
+  safeWrite(LS_KEYS.friendships, next);
+
+  addUserNotification({
+    recipient_user_id: target.id,
+    sender_user_id: sender.id,
+    sender_name: sender.name,
+    sender_email: sender.email,
+    type: "friend_request",
+    message: `${sender.name} (${sender.email ?? sender.username}) sent you a friend request.`,
+    related_id: newFriendship.id,
+  });
+
+  return { ok: true, friendships: next, targetUser: target };
+}
+
+export function acceptFriendRequest(friendshipId: string, accepter: UserProfile): Friendship[] {
+  const current = getFriendships();
+  const target = current.find((f) => f.id === friendshipId);
+  const next: Friendship[] = current.map((f) =>
+    f.id === friendshipId ? { ...f, status: "accepted" } : f,
+  );
+  safeWrite(LS_KEYS.friendships, next);
+
+  if (target) {
+    const senderId = target.user_a === accepter.id ? target.user_b : target.user_a;
+    addUserNotification({
+      recipient_user_id: senderId,
+      sender_user_id: accepter.id,
+      sender_name: accepter.name,
+      sender_email: accepter.email,
+      type: "friend_accepted",
+      message: `${accepter.name} accepted your friend request.`,
+      related_id: friendshipId,
+    });
+  }
+  return next;
+}
+
+export function declineFriendRequest(friendshipId: string): Friendship[] {
+  const current = getFriendships();
+  const next = current.filter((f) => f.id !== friendshipId);
+  safeWrite(LS_KEYS.friendships, next);
+  return next;
+}
+
+export function unfriendUser(userA: string, userB: string): Friendship[] {
+  const current = getFriendships();
+  const next = current.filter(
+    (f) =>
+      !(
+        (f.user_a === userA && f.user_b === userB) ||
+        (f.user_a === userB && f.user_b === userA)
+      ),
+  );
+  safeWrite(LS_KEYS.friendships, next);
+  return next;
+}
+
 export function getGroups(): CommunityGroup[] {
   return safeRead<CommunityGroup[]>(LS_KEYS.groups, DEMO_GROUPS);
 }
 
-export function createGroup(name: string, description: string, creatorId: string): CommunityGroup[] {
+export function createGroup(
+  name: string,
+  description: string,
+  creatorId: string,
+  invitedMemberIds: string[] = [],
+  creatorName = "A neighbor",
+): CommunityGroup[] {
   const current = getGroups();
-  const next = [
-    ...current,
-    {
-      id: `grp-${Date.now()}`,
-      name,
-      description,
-      created_by: creatorId,
-      member_ids: [creatorId],
-    },
-  ];
+  const uniqueMembers = Array.from(new Set([creatorId, ...invitedMemberIds]));
+  const newGroup: CommunityGroup = {
+    id: `grp-${Date.now()}`,
+    name,
+    description,
+    created_by: creatorId,
+    member_ids: uniqueMembers,
+  };
+  const next = [...current, newGroup];
   safeWrite(LS_KEYS.groups, next);
+
+  for (const memberId of uniqueMembers) {
+    if (memberId !== creatorId) {
+      addUserNotification({
+        recipient_user_id: memberId,
+        sender_user_id: creatorId,
+        sender_name: creatorName,
+        type: "group_invite",
+        message: `${creatorName} added you to the group "${name}".`,
+        related_id: newGroup.id,
+      });
+    }
+  }
   return next;
+}
+
+export function deleteGroup(groupId: string): {
+  groups: CommunityGroup[];
+  boards: EventBoard[];
+  userEvents: UserEventState[];
+} {
+  const nextGroups = getGroups().filter((g) => g.id !== groupId);
+  safeWrite(LS_KEYS.groups, nextGroups);
+
+  const nextBoards = getBoards().filter((b) => b.group_id !== groupId);
+  safeWrite(LS_KEYS.boards, nextBoards);
+
+  const nextUserEvents = getAllUserEvents().map((ue) =>
+    ue.visibility === "group" && ue.group_id === groupId
+      ? { ...ue, visibility: "private" as EventVisibility, group_id: null }
+      : ue,
+  );
+  safeWrite(LS_KEYS.userEvents, nextUserEvents);
+
+  return { groups: nextGroups, boards: nextBoards, userEvents: nextUserEvents };
 }
 
 export function getBoards(): EventBoard[] {

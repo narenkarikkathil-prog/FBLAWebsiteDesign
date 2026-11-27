@@ -39,7 +39,6 @@ export function PinFlipModal() {
     sendDirectMessage,
   } = useSunroom();
 
-  const [flipped, setFlipped] = useState(false);
   const [clickedSignup, setClickedSignup] = useState(false);
   const [selectedBoardId, setSelectedBoardId] = useState("");
   const [selectedFriendId, setSelectedFriendId] = useState("");
@@ -61,16 +60,8 @@ export function PinFlipModal() {
       if (!dialog.open) {
         dialog.showModal();
       }
-      if (reducedMotion) {
-        setFlipped(true);
-      } else {
-        setFlipped(false);
-        const timer = setTimeout(() => setFlipped(true), 120);
-        return () => clearTimeout(timer);
-      }
     } else if (dialog.open) {
       dialog.close();
-      setFlipped(false);
       triggerRef.current?.focus();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -120,19 +111,24 @@ export function PinFlipModal() {
       {ev && (
         <div className="perspective-1200 relative mx-auto w-full max-w-2xl p-2">
           <motion.div
-            initial={reducedMotion ? { opacity: 0 } : { scale: 0.92, rotateY: 0, opacity: 0.7 }}
+            key={ev.id}
+            initial={reducedMotion ? { opacity: 0 } : { scale: 0.96, rotateY: 0 }}
             animate={
               reducedMotion
                 ? { opacity: 1 }
-                : { scale: 1, rotateY: flipped ? 180 : 0, opacity: 1 }
+                : { scale: 1, rotateY: 180 }
             }
-            transition={{ duration: reducedMotion ? 0.18 : 0.6, type: "spring", stiffness: 170, damping: 22 }}
+            transition={{
+              duration: reducedMotion ? 0.14 : 0.34,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="preserve-3d relative w-full"
           >
             {!reducedMotion && (
               <div
-                aria-hidden={flipped}
-                className="backface-hidden absolute inset-0 rounded-[24px] border border-[#E6DDD1] bg-[#FFFFFF] p-6 shadow-2xl"
+                aria-hidden="true"
+                style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
+                className="backface-hidden pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] border border-[#E6DDD1] bg-[#FFFFFF] p-6 shadow-2xl"
               >
                 <h2 className="font-serif text-2xl font-semibold text-[#2A1512]">{ev.title}</h2>
                 <p className="mt-1 text-sm text-[#5E433D]">{ev.org}</p>
@@ -149,7 +145,15 @@ export function PinFlipModal() {
             )}
 
             <div
-              style={reducedMotion ? undefined : { transform: "rotateY(180deg)" }}
+              style={
+                reducedMotion
+                  ? undefined
+                  : {
+                      transform: "rotateY(180deg)",
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                    }
+              }
               className="backface-hidden max-h-[85dvh] overflow-y-auto rounded-[24px] border border-[#E6DDD1] bg-[#FFFFFF] p-6 text-[#2A1512] shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4 border-b border-[#EFE8DC] pb-4">
@@ -331,13 +335,32 @@ export function PinFlipModal() {
                     </label>
                     <select
                       id="pin-visibility-select"
-                      value={visibility}
-                      onChange={(e) => setVisibility(ev.id, e.target.value as EventVisibility, groups[0]?.id)}
+                      value={
+                        visibility === "group" && userState?.group_id
+                          ? `group:${userState.group_id}`
+                          : visibility
+                      }
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val.startsWith("group:")) {
+                          setVisibility(ev.id, "group", val.slice("group:".length));
+                        } else {
+                          setVisibility(ev.id, val as EventVisibility, null);
+                        }
+                      }}
                       className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2A1512]"
                     >
                       <option value="private">Private (only me)</option>
                       <option value="friends">Friends</option>
-                      <option value="group">Group ({groups[0]?.name ?? "Community Crew"})</option>
+                      {groups.length > 0 && (
+                        <optgroup label="Share to Group">
+                          {groups.map((g) => (
+                            <option key={g.id} value={`group:${g.id}`}>
+                              Group: {g.name}
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
                     </select>
                   </div>
 

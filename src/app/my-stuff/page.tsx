@@ -240,15 +240,32 @@ export default function MyStuffPage() {
                       </label>
                       <select
                         id={`vis-${ev.id}`}
-                        value={st.visibility}
-                        onChange={(e) =>
-                          setVisibility(ev.id, e.target.value as EventVisibility, groups[0]?.id)
+                        value={
+                          st.visibility === "group" && st.group_id
+                            ? `group:${st.group_id}`
+                            : st.visibility
                         }
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          if (val.startsWith("group:")) {
+                            setVisibility(ev.id, "group", val.slice("group:".length));
+                          } else {
+                            setVisibility(ev.id, val as EventVisibility, null);
+                          }
+                        }}
                         className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2A1512]"
                       >
                         <option value="private">Private (default)</option>
                         <option value="friends">Friends</option>
-                        <option value="group">Group ({groups[0]?.name ?? "Crew"})</option>
+                        {groups.length > 0 && (
+                          <optgroup label="Share to Group">
+                            {groups.map((g) => (
+                              <option key={g.id} value={`group:${g.id}`}>
+                                Group: {g.name}
+                              </option>
+                            ))}
+                          </optgroup>
+                        )}
                       </select>
                     </div>
 
