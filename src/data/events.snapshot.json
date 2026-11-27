@@ -1,0 +1,1940 @@
+{
+  "syncedAt": "2026-11-27T19:27:16.659Z",
+  "events": [
+    {
+      "id": "cur-elfers-senior-social",
+      "title": "Elfers Senior Center Social Bingo & Hot Lunch",
+      "org": "Pasco County Senior Services",
+      "description": "Warm weekday gathering for Pasco neighbors ages 60 and up. Enjoy lighthearted community bingo, fresh coffee, and a hot congregate lunch in an easy-access dining hall.",
+      "category": [
+        "seniors",
+        "food"
+      ],
+      "audience_tags": [
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "large_print",
+        "free_transit"
+      ],
+      "start_time": "2026-11-27T15:30:00.000Z",
+      "end_time": "2026-11-27T18:30:00.000Z",
+      "price": 0,
+      "price_label": "Free (60+)",
+      "location": "Elfers Senior Center",
+      "address": "4136 Barker Dr, New Port Richey, FL 34652",
+      "county": "Pasco",
+      "lat": 28.2179,
+      "lng": -82.7219,
+      "source_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
+      "signup_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-metromin-tampa-kitchen",
+      "title": "Tampa Kitchen Prep & Community Meal Service",
+      "org": "Metropolitan Ministries Tampa",
+      "description": "Chop fresh ingredients and plate warm meals in Tampa's Main Kitchen alongside dedicated local volunteers.",
+      "category": [
+        "volunteering",
+        "food"
+      ],
+      "audience_tags": [
+        "volunteer",
+        "young_adult",
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-11-27T20:30:00.000Z",
+      "end_time": "2026-11-27T23:30:00.000Z",
+      "price": 0,
+      "price_label": "Free Volunteer",
+      "location": "Metropolitan Ministries Main Campus",
+      "address": "2002 N Florida Ave, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9628,
+      "lng": -82.4593,
+      "source_url": "https://www.metromin.org/",
+      "signup_url": "https://www.metromin.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "ical-pasco-lol-robotics",
+      "title": "Teen Robotics & Python Coding Workshop",
+      "org": "Pasco County Libraries — Land O' Lakes Branch",
+      "description": "Hands-on robotics kits and beginner Python challenges led by local high school mentors. All laptops provided free.",
+      "category": [
+        "learning",
+        "kids"
+      ],
+      "audience_tags": [
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-11-27T21:00:00.000Z",
+      "end_time": "2026-11-27T22:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Land O' Lakes Library",
+      "address": "2818 Collier Pkwy, Land O' Lakes, FL 34639",
+      "county": "Pasco",
+      "lat": 28.2169,
+      "lng": -82.4596,
+      "source_url": "https://www.pascolibraries.org/",
+      "signup_url": "https://www.pascolibraries.org/",
+      "source_type": "ical",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "ical-pasco-regency-asl",
+      "title": "Tactile Storytime & ASL Signing Hour",
+      "org": "Pasco County Libraries — Regency Park Branch",
+      "description": "Interactive stories paired with basic American Sign Language songs and soft sensory manipulatives for young families.",
+      "category": [
+        "kids",
+        "learning"
+      ],
+      "audience_tags": [
+        "parent"
+      ],
+      "access_needs": [
+        "asl_captions",
+        "sensory_friendly",
+        "wheelchair"
+      ],
+      "start_time": "2026-11-28T15:30:00.000Z",
+      "end_time": "2026-11-28T16:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Regency Park Library",
+      "address": "9701 Little Rd, New Port Richey, FL 34654",
+      "county": "Pasco",
+      "lat": 28.2994,
+      "lng": -82.6699,
+      "source_url": "https://www.pascolibraries.org/",
+      "signup_url": "https://www.pascolibraries.org/",
+      "source_type": "ical",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-cares-hudson-chair-yoga",
+      "title": "CARES Hudson Chair Yoga & Afternoon Card Club",
+      "org": "CARES Rao Musunuru Enrichment Center",
+      "description": "Gentle seated stretching led by certified instructors followed by pinochle, bridge, and conversation tables. Ideal for socializing and mobility.",
+      "category": [
+        "seniors",
+        "sports"
+      ],
+      "audience_tags": [
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-11-28T18:00:00.000Z",
+      "end_time": "2026-11-28T20:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "CARES Rao Musunuru Enrichment Center",
+      "address": "12417 Clocktower Pkwy, Hudson, FL 34667",
+      "county": "Pasco",
+      "lat": 28.3372,
+      "lng": -82.6871,
+      "source_url": "https://caresfl.org/",
+      "signup_url": "https://caresfl.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-brandon-senior-bridge",
+      "title": "Brandon Senior Center Afternoon Bridge & Gardening Chat",
+      "org": "Hillsborough County Aging Services",
+      "description": "Pull up a chair for social card games, seasonal Florida vegetable gardening tips, and neighborly conversation in Brandon.",
+      "category": [
+        "seniors",
+        "learning"
+      ],
+      "audience_tags": [
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-11-28T18:00:00.000Z",
+      "end_time": "2026-11-28T20:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Brandon Senior Center",
+      "address": "612 N Parsons Ave, Brandon, FL 33510",
+      "county": "Hillsborough",
+      "lat": 27.9453,
+      "lng": -82.2932,
+      "source_url": "https://www.hcfl.gov/residents/seniors/recreation-and-meals/senior-center-events",
+      "signup_url": "https://www.hcfl.gov/residents/seniors/recreation-and-meals/senior-center-events",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-brandon-coding-girls",
+      "title": "Tampa Bay High School Web & Design Study Jam",
+      "org": "HCPLC & FBLA Chapter Mentors",
+      "description": "Collaborative teen coding workshop building accessible community websites and practicing HTML/CSS/TypeScript together.",
+      "category": [
+        "learning",
+        "volunteering"
+      ],
+      "audience_tags": [
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-11-28T21:00:00.000Z",
+      "end_time": "2026-11-28T23:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Brandon Regional Library Study Room",
+      "address": "619 Vonderburg Dr, Brandon, FL 33511",
+      "county": "Hillsborough",
+      "lat": 27.9268,
+      "lng": -82.2955,
+      "source_url": "https://hcplc.org/events",
+      "signup_url": "https://hcplc.org/events",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-curtis-hixon-sunset-yoga",
+      "title": "Curtis Hixon Waterfront Sunset Community Yoga",
+      "org": "City of Tampa Parks & Recreation",
+      "description": "Bring a mat for a breezy all-levels community flow overlooking the Hillsborough River. Temporarily postponed due to forecast rain.",
+      "category": [
+        "sports"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "new_resident",
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-11-28T23:00:00.000Z",
+      "end_time": "2026-11-29T00:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Curtis Hixon Waterfront Park",
+      "address": "600 N Ashley Dr, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9491,
+      "lng": -82.4609,
+      "source_url": "https://www.tampa.gov/parks-and-recreation",
+      "signup_url": "https://www.tampa.gov/parks-and-recreation",
+      "source_type": "hand_curated",
+      "status": "postponed",
+      "status_note": "Postponed to next Tuesday at 6:00 PM due to evening coastal showers.",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-nami-pasco-connection",
+      "title": "NAMI Pasco Connection Peer Recovery Support Group",
+      "org": "NAMI Pasco",
+      "description": "Free, confidential peer-led support circle for adults navigating mental health recovery. Judgment-free conversation facilitated by trained peers.",
+      "category": [
+        "learning"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "parent",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-11-28T23:30:00.000Z",
+      "end_time": "2026-11-29T01:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "NAMI Pasco Community Room",
+      "address": "6480 Land O' Lakes Blvd, Land O' Lakes, FL 34638",
+      "county": "Pasco",
+      "lat": 28.2508,
+      "lng": -82.4589,
+      "source_url": "https://www.namipasco.org/",
+      "signup_url": "https://www.namipasco.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-starkey-nature-walk",
+      "title": "Jay B. Starkey Wilderness Birding & Pine Flatwoods Walk",
+      "org": "Pasco County Parks, Recreation & Natural Resources",
+      "description": "Ranger-led morning walk along paved accessible trail spotting woodpeckers, gopher tortoises, and Florida longleaf pines.",
+      "category": [
+        "sports",
+        "learning"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "parent",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-11-29T13:30:00.000Z",
+      "end_time": "2026-11-29T15:00:00.000Z",
+      "price": 0,
+      "price_label": "Free ($2 Park Entry)",
+      "location": "Jay B. Starkey Wilderness Park",
+      "address": "10500 Wilderness Park Blvd, New Port Richey, FL 34655",
+      "county": "Pasco",
+      "lat": 28.2435,
+      "lng": -82.6104,
+      "source_url": "https://www.pascocountyfl.gov/services/parks_recreation_and_natural_resources/index.php",
+      "signup_url": "https://www.pascocountyfl.gov/services/parks_recreation_and_natural_resources/index.php",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-ftb-tampa-warehouse",
+      "title": "Feeding Tampa Bay Community Food Sorting Shift",
+      "org": "Feeding Tampa Bay",
+      "description": "High-energy volunteer shift inspecting and packing produce boxes for families across Hillsborough & Pasco. Great for student service hours!",
+      "category": [
+        "volunteering",
+        "food"
+      ],
+      "audience_tags": [
+        "student",
+        "volunteer",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-11-29T14:00:00.000Z",
+      "end_time": "2026-11-29T17:00:00.000Z",
+      "price": 0,
+      "price_label": "Free Volunteer",
+      "location": "Feeding Tampa Bay Causeway Center",
+      "address": "3624 Causeway Blvd, Tampa, FL 33619",
+      "county": "Hillsborough",
+      "lat": 27.9344,
+      "lng": -82.4182,
+      "source_url": "https://ftb.org/",
+      "signup_url": "https://ftb.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-wilton-simpson-watercolor",
+      "title": "Dade City Morning Coffee & Senior Watercolor Circle",
+      "org": "Wilton Simpson Senior Center",
+      "description": "Relaxed morning art table with all brushes and paper provided. Beginners welcome—meet neighbors from East Pasco over pastries and tea.",
+      "category": [
+        "seniors",
+        "arts"
+      ],
+      "audience_tags": [
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "large_print"
+      ],
+      "start_time": "2026-11-29T14:30:00.000Z",
+      "end_time": "2026-11-29T16:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Wilton Simpson Senior Center",
+      "address": "13900 4th St, Dade City, FL 33525",
+      "county": "Pasco",
+      "lat": 28.3638,
+      "lng": -82.1924,
+      "source_url": "https://www.pascocountyfl.gov/services/senior_services/index.php",
+      "signup_url": "https://www.pascocountyfl.gov/services/senior_services/index.php",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-dade-city-cancelled-fair",
+      "title": "East Pasco Outdoor Craft & Honey Swap",
+      "org": "Dade City Downtown Association",
+      "description": "Local honey tastings and woodworking booths on Meridian Ave. Cancelled this weekend due to vendor pavilion maintenance.",
+      "category": [
+        "food",
+        "arts"
+      ],
+      "audience_tags": [
+        "parent",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-11-29T15:00:00.000Z",
+      "end_time": "2026-11-29T19:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Hibiscus Park Plaza",
+      "address": "14200 7th St, Dade City, FL 33523",
+      "county": "Pasco",
+      "lat": 28.3646,
+      "lng": -82.1959,
+      "source_url": "https://www.dadecityfl.com/",
+      "signup_url": "https://www.dadecityfl.com/",
+      "source_type": "hand_curated",
+      "status": "cancelled",
+      "status_note": "Cancelled this weekend for pavilion resurfacing; returning next month.",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "ical-pasco-new-river-seeds",
+      "title": "Wesley Chapel Seed Library Swap & Backyard Composting",
+      "org": "Pasco County Libraries — New River Branch",
+      "description": "Pick up free Florida-native heirloom vegetable seeds and learn easy patio and backyard composting with Master Gardeners.",
+      "category": [
+        "learning",
+        "food"
+      ],
+      "audience_tags": [
+        "parent",
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-11-29T16:00:00.000Z",
+      "end_time": "2026-11-29T17:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "New River Library",
+      "address": "34043 State Rd 54, Wesley Chapel, FL 33543",
+      "county": "Pasco",
+      "lat": 28.2389,
+      "lng": -82.2933,
+      "source_url": "https://www.pascolibraries.org/",
+      "signup_url": "https://www.pascolibraries.org/",
+      "source_type": "ical",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-grace-celebrate-recovery",
+      "title": "Grace Family Church Celebrate Recovery Community Night",
+      "org": "Grace Family Church — Lutz Campus",
+      "description": "Welcoming, judgment-free weekly recovery & life-hurts community gathering with dinner, live acoustic worship, and small-group support.",
+      "category": [
+        "learning",
+        "food"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "parent",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-11-29T23:30:00.000Z",
+      "end_time": "2026-11-30T01:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Grace Family Church (Van Dyke)",
+      "address": "5101 Van Dyke Rd, Lutz, FL 33558",
+      "county": "Hillsborough",
+      "lat": 28.1286,
+      "lng": -82.5215,
+      "source_url": "https://www.gfcflorida.com/",
+      "signup_url": "https://www.gfcflorida.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-metromin-west-pasco",
+      "title": "MiraclePlace West Pasco Family Support Volunteer Shift",
+      "org": "Metropolitan Ministries",
+      "description": "Help organize clothing closets, stock hygiene kits, and welcome families visiting the Holiday support center.",
+      "category": [
+        "volunteering",
+        "food"
+      ],
+      "audience_tags": [
+        "student",
+        "volunteer",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-11-30T14:00:00.000Z",
+      "end_time": "2026-11-30T17:00:00.000Z",
+      "price": 0,
+      "price_label": "Free Volunteer",
+      "location": "MiraclePlace West Pasco",
+      "address": "3214 US-19, Holiday, FL 34691",
+      "county": "Pasco",
+      "lat": 28.1984,
+      "lng": -82.7429,
+      "source_url": "https://www.metromin.org/",
+      "signup_url": "https://www.metromin.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-lol-senior-tech-help",
+      "title": "Land O' Lakes Senior Smartphone & Scam-Safety Clinic",
+      "org": "Land O' Lakes Senior Center & Student Volunteers",
+      "description": "One-on-one patient help with phones, Zoom family calls, and spotting text scams—paired with friendly Pasco high school volunteers.",
+      "category": [
+        "seniors",
+        "learning",
+        "volunteering"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "student",
+        "volunteer"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "large_print",
+        "asl_captions"
+      ],
+      "start_time": "2026-11-30T15:00:00.000Z",
+      "end_time": "2026-11-30T17:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Land O' Lakes Senior Center",
+      "address": "6801 Wisteria Loop, Land O' Lakes, FL 34638",
+      "county": "Pasco",
+      "lat": 28.2584,
+      "lng": -82.4633,
+      "source_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
+      "signup_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-town-n-country-seniors",
+      "title": "Town 'N Country Senior Latin Dance & Wellness Hour",
+      "org": "Hillsborough County Aging Services",
+      "description": "Joyful low-impact salsa and merengue social movement followed by blood pressure checks and fresh fruit cups.",
+      "category": [
+        "seniors",
+        "music",
+        "sports"
+      ],
+      "audience_tags": [
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-11-30T15:30:00.000Z",
+      "end_time": "2026-11-30T17:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Town 'N Country Senior Center",
+      "address": "7606 Paula Dr, Tampa, FL 33615",
+      "county": "Hillsborough",
+      "lat": 28.0195,
+      "lng": -82.567,
+      "source_url": "https://www.hcfl.gov/residents/seniors/recreation-and-meals/senior-center-events",
+      "signup_url": "https://www.hcfl.gov/residents/seniors/recreation-and-meals/senior-center-events",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "ical-hcplc-new-tampa-chess",
+      "title": "New Tampa All-Ages Community Chess & Strategy Club",
+      "org": "Hillsborough County Public Library (HCPLC)",
+      "description": "Boards and clocks supplied. Teens, adults, and seniors pair up for casual games and beginner opening tips.",
+      "category": [
+        "learning",
+        "kids",
+        "seniors"
+      ],
+      "audience_tags": [
+        "student",
+        "seniors_60_plus",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-11-30T21:30:00.000Z",
+      "end_time": "2026-11-30T23:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "New Tampa Regional Library",
+      "address": "10001 Cross Creek Blvd, Tampa, FL 33647",
+      "county": "Hillsborough",
+      "lat": 28.1419,
+      "lng": -82.3452,
+      "source_url": "https://hcplc.org/events",
+      "signup_url": "https://hcplc.org/events",
+      "source_type": "ical",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-nami-hillsborough-neuro",
+      "title": "NAMI Hillsborough Neurodivergent & Peer Support Circle",
+      "org": "NAMI Hillsborough",
+      "description": "Inclusive evening group sharing lived strategies, community resources, and peer encouragement in a calm, low-lighting meeting space.",
+      "category": [
+        "learning"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "student",
+        "parent"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly",
+        "asl_captions"
+      ],
+      "start_time": "2026-11-30T23:00:00.000Z",
+      "end_time": "2026-12-01T00:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "NAMI Hillsborough Center",
+      "address": "5501 W Waters Ave, Tampa, FL 33634",
+      "county": "Hillsborough",
+      "lat": 28.0258,
+      "lng": -82.5384,
+      "source_url": "https://namihillsborough.org/support-groups/",
+      "signup_url": "https://namihillsborough.org/calendar/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-idlewild-volleyball",
+      "title": "Idlewild Community Co-Ed Indoor Volleyball Night",
+      "org": "Idlewild Baptist Church Recreation Ministry",
+      "description": "Air-conditioned gym open for friendly co-ed pickup and league volleyball. Open to all Tampa Bay neighbors ages 16+.",
+      "category": [
+        "sports"
+      ],
+      "audience_tags": [
+        "student",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-01T00:00:00.000Z",
+      "end_time": "2026-12-01T02:00:00.000Z",
+      "price": 5,
+      "price_label": "$5 Drop-in",
+      "location": "Idlewild Recreation Center",
+      "address": "18333 Exciting Idlewild Blvd, Lutz, FL 33548",
+      "county": "Hillsborough",
+      "lat": 28.1455,
+      "lng": -82.4488,
+      "source_url": "https://www.idlewild.org/",
+      "signup_url": "https://www.idlewild.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "tm-usf-bulls-hoops",
+      "title": "USF Bulls Home Basketball Community Spirit Night",
+      "org": "Yuengling Center (USF)",
+      "description": "Cheer on the Bulls with discounted local community section tickets, pep band tunes, and family halftime contests.",
+      "category": [
+        "sports",
+        "music"
+      ],
+      "audience_tags": [
+        "student",
+        "young_adult",
+        "parent"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "asl_captions"
+      ],
+      "start_time": "2026-12-01T00:00:00.000Z",
+      "end_time": "2026-12-01T02:30:00.000Z",
+      "price": 15,
+      "price_label": "From $15",
+      "location": "Yuengling Center",
+      "address": "12499 USF Bull Run Dr, Tampa, FL 33617",
+      "county": "Hillsborough",
+      "lat": 28.0588,
+      "lng": -82.4084,
+      "source_url": "https://www.ticketmaster.com/",
+      "signup_url": "https://www.ticketmaster.com/",
+      "source_type": "ticketmaster",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-ftb-pasco-pantry",
+      "title": "Pasco Mobile Pantry & Neighbor Groceries Distribution",
+      "org": "Feeding Tampa Bay & Hopeville Partners",
+      "description": "Drive-through and walk-up fresh produce distribution in Pasco County, plus friendly volunteer roles helping load neighbors' groceries.",
+      "category": [
+        "food",
+        "volunteering"
+      ],
+      "audience_tags": [
+        "parent",
+        "seniors_60_plus",
+        "volunteer"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-01T14:30:00.000Z",
+      "end_time": "2026-12-01T17:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "West Pasco Distribution Lot",
+      "address": "6150 US-19, New Port Richey, FL 34652",
+      "county": "Pasco",
+      "lat": 28.2485,
+      "lng": -82.7254,
+      "source_url": "https://ftb.org/",
+      "signup_url": "https://ftb.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "ical-hcplc-brandon-esol",
+      "title": "Brandon English Conversation Cafe for Newcomers",
+      "org": "HCPLC — Brandon Regional Library",
+      "description": "Relaxed, supportive circle for new Tampa Bay residents to practice everyday English conversation and meet local neighbors.",
+      "category": [
+        "learning"
+      ],
+      "audience_tags": [
+        "new_resident",
+        "young_adult",
+        "parent"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-01T15:30:00.000Z",
+      "end_time": "2026-12-01T17:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Brandon Regional Library",
+      "address": "619 Vonderburg Dr, Brandon, FL 33511",
+      "county": "Hillsborough",
+      "lat": 27.9265,
+      "lng": -82.2952,
+      "source_url": "https://hcplc.org/events",
+      "signup_url": "https://hcplc.org/events",
+      "source_type": "ical",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-zephyrhills-line-dance",
+      "title": "Zephyrhills Senior Line Dancing & Acoustic Singalong",
+      "org": "Zephyrhills Senior Center",
+      "description": "No partner needed! Upbeat country and classic oldies line dancing tailored to all comfort levels, with plenty of breaks and hydration.",
+      "category": [
+        "seniors",
+        "music"
+      ],
+      "audience_tags": [
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-01T18:30:00.000Z",
+      "end_time": "2026-12-01T20:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Zephyrhills Senior Center",
+      "address": "4645 Airport Rd, Zephyrhills, FL 33542",
+      "county": "Pasco",
+      "lat": 28.2279,
+      "lng": -82.1558,
+      "source_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
+      "signup_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "ical-pasco-hugh-embry-bookclub",
+      "title": "Dade City Mystery Readers & Tea Club",
+      "org": "Pasco County Libraries — Hugh Embry Branch",
+      "description": "Monthly friendly book circle chatting about coastal mysteries and Florida history over iced tea. Large-print copies available.",
+      "category": [
+        "learning",
+        "seniors"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "large_print"
+      ],
+      "start_time": "2026-12-01T19:00:00.000Z",
+      "end_time": "2026-12-01T20:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Hugh Embry Library",
+      "address": "14215 4th St, Dade City, FL 33523",
+      "county": "Pasco",
+      "lat": 28.3652,
+      "lng": -82.1928,
+      "source_url": "https://www.pascolibraries.org/",
+      "signup_url": "https://www.pascolibraries.org/",
+      "source_type": "ical",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-cordelia-hunt-basketball",
+      "title": "Team Tampa Youth Basketball Skills & Scrimmage",
+      "org": "City of Tampa Parks & Recreation",
+      "description": "Free youth basketball clinic teaching passing, footwork, and sportsmanship for Hillsborough ages 9–15.",
+      "category": [
+        "sports",
+        "kids"
+      ],
+      "audience_tags": [
+        "student",
+        "parent"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-01T22:00:00.000Z",
+      "end_time": "2026-12-01T23:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Cordelia B. Hunt Community Center",
+      "address": "4810 N Himes Ave, Tampa, FL 33614",
+      "county": "Hillsborough",
+      "lat": 27.9899,
+      "lng": -82.5015,
+      "source_url": "https://www.tampa.gov/parks-and-recreation",
+      "signup_url": "https://www.tampa.gov/parks-and-recreation",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-st-timothy-bingo",
+      "title": "St. Timothy Parish Hall Community Bingo & Baked Goods",
+      "org": "St. Timothy Catholic Church",
+      "description": "Classic parish hall bingo welcoming neighbors of all ages with homemade desserts, early-bird cards, and friendly conversation.",
+      "category": [
+        "seniors",
+        "food"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "parent"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "large_print"
+      ],
+      "start_time": "2026-12-01T23:00:00.000Z",
+      "end_time": "2026-12-02T02:00:00.000Z",
+      "price": 10,
+      "price_label": "$10 Pack",
+      "location": "St. Timothy Parish Center",
+      "address": "17512 Lakeshore Rd, Lutz, FL 33558",
+      "county": "Hillsborough",
+      "lat": 28.1292,
+      "lng": -82.5021,
+      "source_url": "https://www.sainttims.org/",
+      "signup_url": "https://www.sainttims.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-glazer-sunshine-sunday",
+      "title": "Sunshine Sunday: Sensory-Friendly Museum Morning",
+      "org": "Glazer Children's Museum",
+      "description": "Early-morning low-sensory access with dimmed lights, lowered volume, capped attendance, and quiet calm-down spaces for neurodivergent kids.",
+      "category": [
+        "kids",
+        "learning"
+      ],
+      "audience_tags": [
+        "parent",
+        "student"
+      ],
+      "access_needs": [
+        "sensory_friendly",
+        "wheelchair"
+      ],
+      "start_time": "2026-12-02T13:00:00.000Z",
+      "end_time": "2026-12-02T15:00:00.000Z",
+      "price": 5,
+      "price_label": "$5 Reduced",
+      "location": "Glazer Children's Museum",
+      "address": "110 W Gasparilla Plaza, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9498,
+      "lng": -82.4622,
+      "source_url": "https://glazermuseum.org/",
+      "signup_url": "https://glazermuseum.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-fumc-npr-breakfast",
+      "title": "Saturday Community Breakfast & Fresh Pantry Walk-Up",
+      "org": "First United Methodist Church of New Port Richey",
+      "description": "Free hot pancake breakfast and take-home produce bags open to every neighbor in West Pasco—no ID or registration required.",
+      "category": [
+        "food",
+        "volunteering"
+      ],
+      "audience_tags": [
+        "all_ages",
+        "seniors_60_plus",
+        "volunteer"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-02T13:30:00.000Z",
+      "end_time": "2026-12-02T16:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "FUMC Fellowship Hall",
+      "address": "5901 Indiana Ave, New Port Richey, FL 34652",
+      "county": "Pasco",
+      "lat": 28.2449,
+      "lng": -82.7185,
+      "source_url": "https://www.cityofnewportrichey.org/",
+      "signup_url": "https://www.cityofnewportrichey.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-wesley-chapel-pickleball",
+      "title": "Wesley Chapel District Park Open Pickleball Ladder",
+      "org": "Pasco County Parks & Recreation",
+      "description": "Friendly Saturday morning outdoor pickleball courts divided by beginner and intermediate brackets.",
+      "category": [
+        "sports"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "seniors_60_plus",
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-02T13:30:00.000Z",
+      "end_time": "2026-12-02T16:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Wesley Chapel District Park",
+      "address": "7727 Boyette Rd, Wesley Chapel, FL 33545",
+      "county": "Pasco",
+      "lat": 28.2689,
+      "lng": -82.2995,
+      "source_url": "https://www.pascocountyfl.gov/",
+      "signup_url": "https://www.pascocountyfl.gov/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-julian-lane-cleanup",
+      "title": "Hillsborough Riverfront Volunteer Cleanup & Coffee",
+      "org": "Keep Tampa Bay Beautiful & City of Tampa",
+      "description": "Join neighbors for a 90-minute morning litter sweep along Julian B. Lane Park. Grabbers, gloves, and reusable bottles provided.",
+      "category": [
+        "volunteering",
+        "sports"
+      ],
+      "audience_tags": [
+        "student",
+        "volunteer",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-02T13:30:00.000Z",
+      "end_time": "2026-12-02T15:30:00.000Z",
+      "price": 0,
+      "price_label": "Free Volunteer",
+      "location": "Julian B. Lane Riverfront Park",
+      "address": "1001 N Boulevard, Tampa, FL 33607",
+      "county": "Hillsborough",
+      "lat": 27.9533,
+      "lng": -82.4686,
+      "source_url": "https://www.tampa.gov/parks-and-recreation",
+      "signup_url": "https://www.tampa.gov/parks-and-recreation",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-tampa-barksdale-social",
+      "title": "Barksdale Center Silver Sneakers & Coffee Social",
+      "org": "City of Tampa Parks & Recreation",
+      "description": "Active older adult fitness session followed by board games, puzzle swap, and local community announcements.",
+      "category": [
+        "seniors",
+        "sports"
+      ],
+      "audience_tags": [
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-02T14:00:00.000Z",
+      "end_time": "2026-12-02T16:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "David M. Barksdale Active Older Adult Center",
+      "address": "1801 N Lincoln Ave, Tampa, FL 33607",
+      "county": "Hillsborough",
+      "lat": 27.9598,
+      "lng": -82.4879,
+      "source_url": "https://www.tampa.gov/parks-and-recreation",
+      "signup_url": "https://www.tampa.gov/parks-and-recreation",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-plant-city-strawberry-market",
+      "title": "Plant City Saturday Farmers Market & Fiddle Jam",
+      "org": "Plant City Main Street",
+      "description": "Locally grown Hillsborough strawberries, raw honey, fresh bread, and live bluegrass fiddling on the brick plaza.",
+      "category": [
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "parent",
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-02T14:00:00.000Z",
+      "end_time": "2026-12-02T18:00:00.000Z",
+      "price": 0,
+      "price_label": "Free Entry",
+      "location": "McCall Park Downtown",
+      "address": "100 N Collins St, Plant City, FL 33563",
+      "county": "Hillsborough",
+      "lat": 28.0156,
+      "lng": -82.1228,
+      "source_url": "https://www.plantcitygov.com/",
+      "signup_url": "https://www.plantcitygov.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "ical-hcplc-germany-makerspace",
+      "title": "The Hive Makerspace: 3D Printing & Zine Binding",
+      "org": "HCPLC — John F. Germany Public Library",
+      "description": "Learn beginner 3D modeling or stitch your own community zine in downtown Tampa's free public makerspace.",
+      "category": [
+        "arts",
+        "learning"
+      ],
+      "audience_tags": [
+        "student",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-02T19:00:00.000Z",
+      "end_time": "2026-12-02T21:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "John F. Germany Public Library",
+      "address": "900 N Ashley Dr, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9519,
+      "lng": -82.4603,
+      "source_url": "https://hcplc.org/events",
+      "signup_url": "https://hcplc.org/events",
+      "source_type": "ical",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-sims-park-concert",
+      "title": "Cotee River Sunset Acoustic & Artisan Market",
+      "org": "New Port Richey Main Street & Parks Dept",
+      "description": "Stroll along Orange Lake & Sims Park for local acoustic bands, Florida produce stalls, and kid splash-pad fun.",
+      "category": [
+        "music",
+        "food",
+        "kids"
+      ],
+      "audience_tags": [
+        "parent",
+        "seniors_60_plus",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-02T22:00:00.000Z",
+      "end_time": "2026-12-03T01:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Sims Park Amphitheater",
+      "address": "6431 Bank St, New Port Richey, FL 34652",
+      "county": "Pasco",
+      "lat": 28.2512,
+      "lng": -82.7204,
+      "source_url": "https://www.cityofnewportrichey.org/",
+      "signup_url": "https://www.cityofnewportrichey.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-grace-lol-movie-night",
+      "title": "Outdoor Family Movie & Popcorn Under the Stars",
+      "org": "Grace Family Church — Land O' Lakes",
+      "description": "Bring lawn chairs and blankets for a free family-friendly screening on the SR-54 lawn with free popcorn, bounce area, and food trucks.",
+      "category": [
+        "kids",
+        "food"
+      ],
+      "audience_tags": [
+        "parent",
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-12-02T23:30:00.000Z",
+      "end_time": "2026-12-03T02:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Grace Family Church Land O' Lakes",
+      "address": "22920 State Rd 54, Land O' Lakes, FL 34639",
+      "county": "Pasco",
+      "lat": 28.1903,
+      "lng": -82.4357,
+      "source_url": "https://www.gfcflorida.com/",
+      "signup_url": "https://www.gfcflorida.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-metromin-east-pasco",
+      "title": "East Pasco Metro Market & Produce Volunteer Morning",
+      "org": "Metropolitan Ministries",
+      "description": "Assist East Pasco neighbors shopping our choice pantry in Dade City. Open to high school clubs and solo volunteers.",
+      "category": [
+        "volunteering",
+        "food"
+      ],
+      "audience_tags": [
+        "student",
+        "volunteer"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-03T14:00:00.000Z",
+      "end_time": "2026-12-03T17:30:00.000Z",
+      "price": 0,
+      "price_label": "Free Volunteer",
+      "location": "Metropolitan Ministries East Pasco",
+      "address": "13703 17th St, Dade City, FL 33525",
+      "county": "Pasco",
+      "lat": 28.3612,
+      "lng": -82.1994,
+      "source_url": "https://www.metromin.org/",
+      "signup_url": "https://www.metromin.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-ybor-saturday-market",
+      "title": "Ybor City Saturday Fresh Market & Local Crafts",
+      "org": "Ybor City Chamber & Centennial Park",
+      "description": "Year-round open-air market featuring handmade ceramics, Cuban pastries, plants, and neighborhood musicians.",
+      "category": [
+        "food",
+        "arts"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "parent",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-03T14:00:00.000Z",
+      "end_time": "2026-12-03T19:00:00.000Z",
+      "price": 0,
+      "price_label": "Free Entry",
+      "location": "Centennial Park Ybor City",
+      "address": "1800 E 8th Ave, Tampa, FL 33605",
+      "county": "Hillsborough",
+      "lat": 27.9606,
+      "lng": -82.439,
+      "source_url": "https://ybormarket.com/",
+      "signup_url": "https://ybormarket.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-lutz-senior-stories",
+      "title": "Lutz Senior Center Storytelling & Heritage Potluck",
+      "org": "Hillsborough County Aging Services",
+      "description": "Share favorite Tampa Bay memories over a friendly community potluck and acoustic guitar classics.",
+      "category": [
+        "seniors",
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-03T16:30:00.000Z",
+      "end_time": "2026-12-03T19:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Lutz Senior Center",
+      "address": "112 1st Ave NW, Lutz, FL 33548",
+      "county": "Hillsborough",
+      "lat": 28.1516,
+      "lng": -82.4628,
+      "source_url": "https://www.hcfl.gov/departments/aging-services",
+      "signup_url": "https://www.hcfl.gov/departments/aging-services",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-tampa-museum-studio",
+      "title": "Riverwalk Family Art Studio & Gallery Tour",
+      "org": "Tampa Museum of Art",
+      "description": "Hands-on collage and printmaking workshop inspired by current exhibitions, followed by an easygoing docent tour.",
+      "category": [
+        "arts",
+        "kids"
+      ],
+      "audience_tags": [
+        "parent",
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-03T18:00:00.000Z",
+      "end_time": "2026-12-03T20:00:00.000Z",
+      "price": 0,
+      "price_label": "Free w/ Admission",
+      "location": "Tampa Museum of Art",
+      "address": "120 W Gasparilla Plaza, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9493,
+      "lng": -82.4619,
+      "source_url": "https://tampamuseum.org/",
+      "signup_url": "https://tampamuseum.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-nami-pasco-family",
+      "title": "NAMI Pasco Family & Caregiver Support Group",
+      "org": "NAMI Pasco",
+      "description": "Peer-led support group for parents, spouses, and caregivers supporting a loved one with mental health conditions. Free and confidential.",
+      "category": [
+        "learning"
+      ],
+      "audience_tags": [
+        "parent",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "asl_captions"
+      ],
+      "start_time": "2026-12-03T23:30:00.000Z",
+      "end_time": "2026-12-04T01:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "East Pasco Resource Center",
+      "address": "38110 Daughtery Rd, Zephyrhills, FL 33540",
+      "county": "Pasco",
+      "lat": 28.2342,
+      "lng": -82.1812,
+      "source_url": "https://www.namipasco.org/",
+      "signup_url": "https://www.namipasco.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-idlewild-night-to-shine",
+      "title": "Special-Needs Buddy Volunteer Orientation (Night to Shine)",
+      "org": "Idlewild Special Needs Ministry",
+      "description": "Volunteer training for teens and adults to pair as red-carpet buddies, sensory room helpers, and hospitality hosts for guests with accessibility needs.",
+      "category": [
+        "volunteering",
+        "kids"
+      ],
+      "audience_tags": [
+        "student",
+        "volunteer",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly",
+        "asl_captions"
+      ],
+      "start_time": "2026-12-04T15:00:00.000Z",
+      "end_time": "2026-12-04T17:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Idlewild Worship & Ministry Building",
+      "address": "18333 Exciting Idlewild Blvd, Lutz, FL 33548",
+      "county": "Hillsborough",
+      "lat": 28.1461,
+      "lng": -82.448,
+      "source_url": "https://www.idlewild.org/",
+      "signup_url": "https://www.idlewild.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-usf-botanical-garden",
+      "title": "USF Botanical Gardens Pollinator & Orchid Walk",
+      "org": "USF Botanical Gardens",
+      "description": "Explore 16 acres of shaded tropical trails, butterfly beds, and native Florida orchids with student botany guides.",
+      "category": [
+        "learning",
+        "arts"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "student",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-12-04T15:00:00.000Z",
+      "end_time": "2026-12-04T17:00:00.000Z",
+      "price": 5,
+      "price_label": "$5 / Free USF",
+      "location": "USF Botanical Gardens",
+      "address": "12210 USF Pine Dr, Tampa, FL 33612",
+      "county": "Hillsborough",
+      "lat": 28.0558,
+      "lng": -82.421,
+      "source_url": "https://www.usf.edu/arts-sciences/centers/botanical-gardens/",
+      "signup_url": "https://www.usf.edu/arts-sciences/centers/botanical-gardens/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "ical-hcplc-temple-terrace-music",
+      "title": "Ukulele Strummers Circle on the Terrace",
+      "org": "Temple Terrace Public Library",
+      "description": "Loaner ukuleles available! Learn 4 easy chords and play sunlit folk favorites together.",
+      "category": [
+        "music",
+        "seniors"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "student",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-04T20:00:00.000Z",
+      "end_time": "2026-12-04T21:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Temple Terrace Public Library",
+      "address": "202 Bullard Pkwy, Temple Terrace, FL 33617",
+      "county": "Hillsborough",
+      "lat": 28.0358,
+      "lng": -82.3879,
+      "source_url": "https://hcplc.org/events",
+      "signup_url": "https://hcplc.org/events",
+      "source_type": "ical",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-aaapp-shine-workshop",
+      "title": "AAAPP Medicare SHINE & Healthy Aging Workshop",
+      "org": "Area Agency on Aging of Pasco-Pinellas",
+      "description": "Free unbiased counseling session with trained SHINE volunteers helping seniors (60+) and caregivers navigate health benefits.",
+      "category": [
+        "seniors",
+        "learning"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "parent"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "large_print",
+        "asl_captions"
+      ],
+      "start_time": "2026-12-05T15:00:00.000Z",
+      "end_time": "2026-12-05T17:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "AAAPP Resource Room",
+      "address": "9549 Koger Blvd, St. Petersburg / Pasco Regional Hub",
+      "county": "Pasco",
+      "lat": 28.1815,
+      "lng": -82.642,
+      "source_url": "https://agingcarefl.org/",
+      "signup_url": "https://agingcarefl.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "tm-tampa-theatre-jazz",
+      "title": "Tampa Bay Sunset Brass & Big Band Showcase",
+      "org": "Historic Tampa Theatre",
+      "description": "Evening performance of jazz standards and coastal swing inside Tampa's 1926 atmospheric movie palace.",
+      "category": [
+        "music",
+        "arts"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "asl_captions",
+        "free_transit"
+      ],
+      "start_time": "2026-12-06T00:30:00.000Z",
+      "end_time": "2026-12-06T02:30:00.000Z",
+      "price": 28,
+      "price_label": "From $28",
+      "location": "Tampa Theatre",
+      "address": "711 N Franklin St, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9502,
+      "lng": -82.4586,
+      "source_url": "https://tampatheatre.org/",
+      "signup_url": "https://tampatheatre.org/",
+      "source_type": "ticketmaster",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-lighthouse-tactile-art",
+      "title": "Tactile Art & Assistive Tech Circle (Low-Vision Friendly)",
+      "org": "Lighthouse for the Blind & Low Vision",
+      "description": "Peer meetup exploring screen-reader tips, tactile ceramics, and community advocacy in Hillsborough & Pasco.",
+      "category": [
+        "arts",
+        "learning"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "large_print",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-12-06T18:00:00.000Z",
+      "end_time": "2026-12-06T20:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Tampa Lighthouse Center",
+      "address": "1106 W Platt St, Tampa, FL 33606",
+      "county": "Hillsborough",
+      "lat": 27.9438,
+      "lng": -82.4706,
+      "source_url": "https://lighthouseblv.org/",
+      "signup_url": "https://lighthouseblv.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-richey-suncoast-spelling-bee",
+      "title": "The 25th Annual Putnam County Spelling Bee",
+      "org": "Richey Suncoast Theatre",
+      "description": "Centennial-season musical comedy at downtown New Port Richey's historic community playhouse—featuring audience volunteer spellers!",
+      "category": [
+        "arts",
+        "music"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "parent",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-07T00:30:00.000Z",
+      "end_time": "2026-12-07T02:30:00.000Z",
+      "price": 22,
+      "price_label": "$22",
+      "location": "Richey Suncoast Theatre",
+      "address": "6237 Grand Blvd, New Port Richey, FL 34652",
+      "county": "Pasco",
+      "lat": 28.2489,
+      "lng": -82.7195,
+      "source_url": "https://richeysuncoasttheatre.com/",
+      "signup_url": "https://richeysuncoasttheatre.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-galen-wilson-quilters",
+      "title": "Port Richey Community Quilting & Knit-for-Kids Circle",
+      "org": "Galen Wilson Senior Center",
+      "description": "Social sewing and knitting group creating cozy blankets for local Pasco pediatric clinics. Yarn and needles available.",
+      "category": [
+        "seniors",
+        "arts",
+        "volunteering"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "volunteer"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "large_print"
+      ],
+      "start_time": "2026-12-07T15:00:00.000Z",
+      "end_time": "2026-12-07T17:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Galen Wilson Senior Center",
+      "address": "8600 Galen Wilson Blvd, Port Richey, FL 34668",
+      "county": "Pasco",
+      "lat": 28.2825,
+      "lng": -82.7116,
+      "source_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
+      "signup_url": "https://www.pascocountyfl.gov/services/senior_services/senior_centers.php",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-st-timothy-picnic",
+      "title": "Lutz Multicultural Parish Picnic & Heritage Food Fair",
+      "org": "St. Timothy Catholic Church",
+      "description": "Outdoor celebration featuring regional dishes, live acoustic folk sets, lawn games for kids, and parish outreach booths.",
+      "category": [
+        "food",
+        "music",
+        "kids"
+      ],
+      "audience_tags": [
+        "parent",
+        "seniors_60_plus",
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-07T16:30:00.000Z",
+      "end_time": "2026-12-07T20:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "St. Timothy Grounds & JPII Gym",
+      "address": "17512 Lakeshore Rd, Lutz, FL 33558",
+      "county": "Hillsborough",
+      "lat": 28.1288,
+      "lng": -82.5015,
+      "source_url": "https://www.sainttims.org/",
+      "signup_url": "https://www.sainttims.org/",
+      "source_type": "hand_curated",
+      "status": "time_changed",
+      "status_note": "Start time shifted 30 mins earlier to 11:30 AM to beat afternoon heat.",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-npr-adaptive-kayak",
+      "title": "Accessible Pithlachascotee River Kayak Morning",
+      "org": "New Port Richey Parks & Recreation",
+      "description": "Guided calm-water paddle launching from Sims Park ADA-accessible kayak dock. Tandem kayaks and life vests provided.",
+      "category": [
+        "sports",
+        "volunteering"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "volunteer",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-12-08T13:30:00.000Z",
+      "end_time": "2026-12-08T15:30:00.000Z",
+      "price": 10,
+      "price_label": "$10",
+      "location": "Sims Park Boat & Kayak Launch",
+      "address": "6341 Bank St, New Port Richey, FL 34652",
+      "county": "Pasco",
+      "lat": 28.2506,
+      "lng": -82.721,
+      "source_url": "https://www.cityofnewportrichey.org/",
+      "signup_url": "https://www.cityofnewportrichey.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-fl-aquarium-discovery",
+      "title": "Day of Discovery: Sensory-Friendly Early Aquarium Access",
+      "org": "The Florida Aquarium & USF CARD",
+      "description": "Special early opening with no PA announcements, softer lighting, social story guides, and complimentary admission for personal care attendants.",
+      "category": [
+        "kids",
+        "learning"
+      ],
+      "audience_tags": [
+        "parent"
+      ],
+      "access_needs": [
+        "sensory_friendly",
+        "wheelchair",
+        "asl_captions"
+      ],
+      "start_time": "2026-12-09T13:00:00.000Z",
+      "end_time": "2026-12-09T14:30:00.000Z",
+      "price": 12,
+      "price_label": "$12 / Free Caregiver",
+      "location": "The Florida Aquarium",
+      "address": "701 Channelside Dr, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9439,
+      "lng": -82.445,
+      "source_url": "https://www.flaquarium.org/",
+      "signup_url": "https://www.flaquarium.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-wesley-chapel-grove-market",
+      "title": "The Grove Community Makers & Acoustic Saturday",
+      "org": "Wesley Chapel Community Collective",
+      "description": "Browse local Pasco candle makers, baked goods, and live acoustic guitar while kids enjoy face painting.",
+      "category": [
+        "arts",
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "parent",
+        "young_adult",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-09T16:00:00.000Z",
+      "end_time": "2026-12-09T21:00:00.000Z",
+      "price": 0,
+      "price_label": "Free Entry",
+      "location": "The Grove at Wesley Chapel",
+      "address": "6105 Wesley Grove Blvd, Wesley Chapel, FL 33544",
+      "county": "Pasco",
+      "lat": 28.2454,
+      "lng": -82.3497,
+      "source_url": "https://www.pascocountyfl.gov/",
+      "signup_url": "https://www.pascocountyfl.gov/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "tm-amalie-community-skate",
+      "title": "Tampa Bay Hockey Fan Fest & Community Ice Night",
+      "org": "Benchmark International Arena",
+      "description": "Regional sports night celebrating Tampa Bay youth hockey clubs with community concourse booths and anthem choir.",
+      "category": [
+        "sports",
+        "kids"
+      ],
+      "audience_tags": [
+        "parent",
+        "student",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-12-11T00:00:00.000Z",
+      "end_time": "2026-12-11T02:45:00.000Z",
+      "price": 35,
+      "price_label": "From $35",
+      "location": "Amalie / Benchmark Arena",
+      "address": "401 Channelside Dr, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9427,
+      "lng": -82.4518,
+      "source_url": "https://www.ticketmaster.com/",
+      "signup_url": "https://www.ticketmaster.com/",
+      "source_type": "ticketmaster",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-straz-sensory-theater",
+      "title": "Sensory-Friendly Youth Musical Matinee",
+      "org": "Straz Center for the Performing Arts",
+      "description": "Judgment-free theater experience with house lights dimly on, lowered audio peaks, sensory bags, and a quiet Sensory Integration Room.",
+      "category": [
+        "arts",
+        "kids",
+        "music"
+      ],
+      "audience_tags": [
+        "parent",
+        "student"
+      ],
+      "access_needs": [
+        "sensory_friendly",
+        "wheelchair",
+        "asl_captions"
+      ],
+      "start_time": "2026-12-11T19:00:00.000Z",
+      "end_time": "2026-12-11T21:00:00.000Z",
+      "price": 15,
+      "price_label": "$15",
+      "location": "Straz Center — Patel Conservatory",
+      "address": "1010 N W.C. MacInnes Pl, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9513,
+      "lng": -82.4648,
+      "source_url": "https://www.strazcenter.org/",
+      "signup_url": "https://www.strazcenter.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-tarpon-pasco-band",
+      "title": "Suncoast Youth & Community Wind Ensemble Concert",
+      "org": "Center for the Arts at Wesley Chapel",
+      "description": "Pasco student musicians and local adult community players perform film scores and American marches.",
+      "category": [
+        "music",
+        "kids"
+      ],
+      "audience_tags": [
+        "parent",
+        "student",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-12T23:30:00.000Z",
+      "end_time": "2026-12-13T01:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Center for the Arts at Wesley Chapel",
+      "address": "30651 Wells Rd, Wesley Chapel, FL 33545",
+      "county": "Pasco",
+      "lat": 28.2348,
+      "lng": -82.2881,
+      "source_url": "https://www.pasco.k12.fl.us/",
+      "signup_url": "https://www.pasco.k12.fl.us/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-trinity-caregiver-cafe",
+      "title": "Senior Connection Caregiver Memory Cafe (Trinity)",
+      "org": "Senior Connection Center",
+      "description": "Warm, welcoming social coffee hour for older adults experiencing memory changes and their family caregivers, featuring music therapy.",
+      "category": [
+        "seniors",
+        "learning",
+        "music"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "parent"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly",
+        "large_print"
+      ],
+      "start_time": "2026-12-13T15:00:00.000Z",
+      "end_time": "2026-12-13T16:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Trinity Community Meeting Room",
+      "address": "7813 Mitchell Blvd, New Port Richey, FL 34655",
+      "county": "Pasco",
+      "lat": 28.1945,
+      "lng": -82.6562,
+      "source_url": "https://seniorconnectioncenter.org/",
+      "signup_url": "https://seniorconnectioncenter.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-ruskin-drive-in-community",
+      "title": "SouthShore Coastal Cleanup & Ruskin Tomato Tasting",
+      "org": "Hillsborough Conservation & Ruskin Growers",
+      "description": "Morning coastal mangrove tidy-up near Ruskin followed by a neighborhood heirloom tomato tasting table.",
+      "category": [
+        "volunteering",
+        "food"
+      ],
+      "audience_tags": [
+        "volunteer",
+        "parent",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-16T14:00:00.000Z",
+      "end_time": "2026-12-16T17:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Ruskin Senior & Recreation Grounds",
+      "address": "905 6th St SE, Ruskin, FL 33570",
+      "county": "Hillsborough",
+      "lat": 27.7165,
+      "lng": -82.4281,
+      "source_url": "https://www.hcfl.gov/",
+      "signup_url": "https://www.hcfl.gov/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    },
+    {
+      "id": "cur-tampa-waterworks-drum",
+      "title": "Water Works Park Sunset Drum & Brass Circle",
+      "org": "Tampa Heights Community Arts",
+      "description": "Bring a percussion instrument or just clap along on the lawn overlooking Ulele Spring and the Riverwalk.",
+      "category": [
+        "music",
+        "arts"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "student",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-18T22:30:00.000Z",
+      "end_time": "2026-12-19T00:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Water Works Park",
+      "address": "1710 N Highland Ave, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9593,
+      "lng": -82.4631,
+      "source_url": "https://www.tampa.gov/parks-and-recreation",
+      "signup_url": "https://www.tampa.gov/parks-and-recreation",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-27T19:27:16.066Z"
+    }
+  ]
+}

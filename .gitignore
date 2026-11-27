@@ -26,8 +26,13 @@ yarn-error.log*
 *.sublime-workspace
 
 # Temporary & build outputs
+.next/
+out/
 dist/
 build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
 *.zip
 logs/
 *.log
