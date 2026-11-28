@@ -1,4 +1,5 @@
 import type { CommunityEvent } from "@/types/sunroom";
+import { buildExpandedRegionalEvents } from "@/lib/ingestion/expanded-regional-events";
 
 /**
  * Helper to generate relative upcoming dates anchored cleanly around the competition & demo window,
@@ -367,10 +368,10 @@ export function buildCuratedPascoHillsboroughEvents(): CommunityEvent[] {
       price: 0,
       price_label: "Free",
       location: "AAAPP Resource Room",
-      address: "9549 Koger Blvd, St. Petersburg / Pasco Regional Hub",
-      county: "Pasco",
-      lat: 28.1815,
-      lng: -82.642,
+      address: "9549 Koger Blvd N, St. Petersburg, FL 33702",
+      county: "Pinellas",
+      lat: 27.8588,
+      lng: -82.6392,
       source_url: "https://agingcarefl.org/",
       signup_url: "https://agingcarefl.org/",
       source_type: "hand_curated",
@@ -591,10 +592,10 @@ export function buildCuratedPascoHillsboroughEvents(): CommunityEvent[] {
       end_time: upcomingIso(6, 20, 0),
       price: 0,
       price_label: "Free",
-      location: "East Pasco Resource Center",
-      address: "38110 Daughtery Rd, Zephyrhills, FL 33540",
+      location: "Zephyrhills Public Library",
+      address: "5347 8th St, Zephyrhills, FL 33542",
       county: "Pasco",
-      lat: 28.2342,
+      lat: 28.2349,
       lng: -82.1812,
       source_url: "https://www.namipasco.org/",
       signup_url: "https://www.namipasco.org/",
@@ -1617,11 +1618,11 @@ export function buildCuratedPascoHillsboroughEvents(): CommunityEvent[] {
       end_time: upcomingIso(16, 11, 30),
       price: 0,
       price_label: "Free",
-      location: "Trinity Community Meeting Room",
-      address: "7813 Mitchell Blvd, New Port Richey, FL 34655",
+      location: "Starkey Ranch Theatre Library Cultural Center",
+      address: "12118 Lake Blanche Dr, Odessa, FL 33556",
       county: "Pasco",
-      lat: 28.1945,
-      lng: -82.6562,
+      lat: 28.2216,
+      lng: -82.6177,
       source_url: "https://seniorconnectioncenter.org/",
       signup_url: "https://seniorconnectioncenter.org/",
       source_type: "hand_curated",
@@ -1630,7 +1631,9 @@ export function buildCuratedPascoHillsboroughEvents(): CommunityEvent[] {
     },
   ];
 
-  return rawEvents.map((ev) => {
+  const allEvents = [...rawEvents, ...buildExpandedRegionalEvents(nowIso)];
+
+  return allEvents.map((ev) => {
     const photoKey = EVENT_PHOTO_MAP[ev.id] ?? "farmers_market";
     const photo = PHOTO_CATALOG[photoKey];
     return {

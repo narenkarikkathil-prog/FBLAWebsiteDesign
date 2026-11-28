@@ -87,7 +87,14 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
       });
 
       for (const ev of events) {
-        const markerColor = ev.county === "Pasco" ? "#C93638" : "#FA855A";
+        const markerColor =
+          ev.county === "Pasco"
+            ? "#C93638"
+            : ev.county === "Hillsborough"
+              ? "#FA855A"
+              : ev.county === "Pinellas"
+                ? "#62C4DA"
+                : "#2A1512";
         const icon = L.divIcon({
           className: "sunroom-map-marker",
           html: `<div style="width:24px;height:24px;border-radius:9999px;background:${markerColor};border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(42,21,18,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:7px;height:7px;border-radius:9999px;background:#FFDE96;"></span></div>`,
@@ -162,8 +169,8 @@ export function DiscoveryMap({ events, onSelectEvent }: DiscoveryMapProps) {
       )}
       <div
         ref={containerRef}
-        aria-label="Interactive map of Pasco and Hillsborough community events"
-        className="h-[480px] w-full overflow-hidden rounded-[22px] border border-[#E6DDD1] bg-[#FFFFFF] shadow-sm"
+        aria-label="Interactive map of Tampa Bay and nearby community events"
+        className="relative z-0 isolate h-[480px] w-full overflow-hidden rounded-[22px] border border-[#E6DDD1] bg-[#FFFFFF] shadow-sm"
       />
       <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#5E433D]">
         <span className="inline-flex items-center gap-1.5">

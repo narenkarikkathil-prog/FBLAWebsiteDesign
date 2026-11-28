@@ -100,7 +100,7 @@ export function SiteHeader() {
         : "Time Changed";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E6DDD1] bg-[#FAF7F2]">
+    <header className="sticky top-0 z-[1100] border-b border-[#E6DDD1] bg-[#FAF7F2]">
       <a
         href="#main-content"
         className="visually-hidden fixed left-3 top-3 z-50 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#2A1512] shadow-md"
@@ -169,7 +169,7 @@ export function SiteHeader() {
               <div
                 role="dialog"
                 aria-label="Schedule notifications and dismissed alerts"
-                className="fixed left-4 right-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-2xl border border-[#E6DDD1] bg-[#FFFFFF] p-4 text-[#2A1512] shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-96"
+                className="fixed left-4 right-4 top-16 z-[1150] max-h-[75dvh] overflow-y-auto rounded-2xl border border-[#E6DDD1] bg-[#FFFFFF] p-4 text-[#2A1512] shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-96"
               >
                 <div className="flex items-center justify-between border-b border-[#EFE8DC] pb-2.5">
                   <h2 className="font-serif text-base font-semibold text-[#2A1512]">

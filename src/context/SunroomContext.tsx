@@ -15,13 +15,13 @@ import type {
 } from "@/types/sunroom";
 import {
   acceptFriendRequest,
-  acceptOrAddFriend,
   addEventToBoard,
   authenticateDemoAccount,
   countVisibleFriendsGoing,
   createBoard,
   createGroup,
   declineFriendRequest,
+  deleteBoard,
   deleteGroup,
   dismissAlert,
   dismissUserNotification as dismissUserNotifStore,
@@ -43,6 +43,7 @@ import {
   registerAccount,
   saveActiveUser,
   sendFriendRequestByEmail,
+  sendFriendRequestById,
   sendMessage,
   setSessionLoggedOut,
   switchDemoUser,
@@ -92,7 +93,7 @@ interface SunroomContextValue {
   dismissUserNotification: (notifId: string) => void;
   getUserEventState: (eventId: string) => UserEventState | undefined;
   getFriendsGoingCount: (eventId: string) => number;
-  addFriend: (targetUserId: string) => void;
+  addFriend: (targetUserId: string) => { ok: boolean; message?: string; error?: string };
   sendFriendRequest: (email: string) => { ok: boolean; message?: string; error?: string };
   acceptFriend: (friendshipId: string) => void;
   declineFriend: (friendshipId: string) => void;
@@ -100,6 +101,7 @@ interface SunroomContextValue {
   addGroup: (name: string, description: string, memberIds?: string[]) => void;
   removeGroup: (groupId: string) => void;
   addBoard: (groupId: string, name: string, description: string) => void;
+  removeBoard: (boardId: string) => void;
   pinToBoard: (boardId: string, eventId: string, note?: string) => void;
   sendDirectMessage: (toUser: string, text: string, sharedEventId?: string | null) => Promise<void>;
 }
@@ -149,12 +151,12 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  // Optional Supabase Realtime subscription for DMs
+  // Optional Supabase Realtime subscription for DMs & Notifications
   useEffect(() => {
     const sb = getSupabaseClient();
     if (!sb) return;
     const channel = sb
-      .channel("sunroom-messages")
+      .channel("sunroom-realtime")
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "messages" },
@@ -165,12 +167,24 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
           );
         },
       )
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "user_notifications" },
+        (payload) => {
+          const incoming = payload.new as UserNotification;
+          if (incoming.recipient_user_id === activeUser.id) {
+            setUserNotifications((prev) =>
+              prev.some((n) => n.id === incoming.id) ? prev : [incoming, ...prev],
+            );
+          }
+        },
+      )
       .subscribe();
 
     return () => {
       void sb.removeChannel(channel);
     };
-  }, []);
+  }, [activeUser.id]);
 
   const openEventModal = useCallback((event: CommunityEvent) => {
     trackMetric("pin_click");
@@ -319,9 +333,19 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
 
   const addFriend = useCallback(
     (targetUserId: string) => {
-      setFriendships(acceptOrAddFriend(activeUser.id, targetUserId));
+      const res = sendFriendRequestById(activeUser, targetUserId);
+      if (!res.ok || !res.friendships || !res.targetUser) {
+        return { ok: false, error: res.error ?? "Could not send friend request." };
+      }
+      setFriendships(res.friendships);
+      return {
+        ok: true,
+        message: res.autoAccepted
+          ? `${res.targetUser.name} also sent you a request — you are now friends!`
+          : `Friend request sent to ${res.targetUser.name}. They received a notification!`,
+      };
     },
-    [activeUser.id],
+    [activeUser],
   );
 
   const sendFriendRequest = useCallback(
@@ -388,9 +412,19 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setUserEvents(res.userEvents);
   }, []);
 
-  const addBoard = useCallback((groupId: string, name: string, description: string) => {
-    setBoards(createBoard(groupId, name, description));
-  }, []);
+  const addBoard = useCallback(
+    (groupId: string, name: string, description: string) => {
+      setBoards(createBoard(groupId, name, description, activeUser.id));
+    },
+    [activeUser.id],
+  );
+
+  const removeBoard = useCallback(
+    (boardId: string) => {
+      setBoards(deleteBoard(boardId, activeUser.id));
+    },
+    [activeUser.id],
+  );
 
   const pinToBoard = useCallback(
     (boardId: string, eventId: string, note?: string) => {
@@ -449,6 +483,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     addGroup,
     removeGroup,
     addBoard,
+    removeBoard,
     pinToBoard,
     sendDirectMessage,
   };

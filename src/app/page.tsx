@@ -15,7 +15,7 @@ import {
 import { useSunroom } from "@/context/SunroomContext";
 import { computeEventScore } from "@/lib/scoring";
 import { CATEGORIES } from "@/lib/constants";
-import type { CategoryKey } from "@/types/sunroom";
+import type { CategoryKey, CountyRegion } from "@/types/sunroom";
 import { EventPinCard } from "@/components/pins/EventPinCard";
 
 export default function HomePage() {
@@ -30,7 +30,7 @@ export default function HomePage() {
   } = useSunroom();
 
   const [selectedCategory, setSelectedCategory] = useState<CategoryKey | "all">("all");
-  const [countyFilter, setCountyFilter] = useState<"all" | "Pasco" | "Hillsborough">("all");
+  const [countyFilter, setCountyFilter] = useState<"all" | CountyRegion>("all");
   const [freeOnly, setFreeOnly] = useState(false);
   const [accessibleOnly, setAccessibleOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -211,12 +211,16 @@ export default function HomePage() {
             <select
               aria-label="Filter by county"
               value={countyFilter}
-              onChange={(e) => setCountyFilter(e.target.value as "all" | "Pasco" | "Hillsborough")}
+              onChange={(e) => setCountyFilter(e.target.value as "all" | CountyRegion)}
               className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#2A1512]"
             >
-              <option value="all">Both Counties</option>
+              <option value="all">All Regions</option>
               <option value="Pasco">Pasco County</option>
               <option value="Hillsborough">Hillsborough County</option>
+              <option value="Pinellas">Pinellas County</option>
+              <option value="Hernando">Hernando County</option>
+              <option value="Polk">Polk County</option>
+              <option value="Manatee">Manatee County</option>
             </select>
 
             <button

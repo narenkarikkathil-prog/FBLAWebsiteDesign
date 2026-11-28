@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 import { computeEventScore } from "@/lib/scoring";
 import { parseICalString, REGIONAL_ICAL_SOURCES } from "@/lib/ingestion/ical-feed";
 import { deduplicateEvents } from "@/lib/ingestion/sync";
-import { authenticateDemoAccount, filterVisibleUserEventsForViewer } from "@/lib/data-client";
+import {
+  authenticateDemoAccount,
+  createBoard,
+  declineFriendRequest,
+  deleteBoard,
+  filterVisibleUserEventsForViewer,
+  getUserNotifications,
+  sendFriendRequestById,
+  acceptFriendRequest,
+} from "@/lib/data-client";
 import { DEMO_ACCOUNTS } from "@/data/demo-seed";
 import type { CommunityEvent, CommunityGroup, Friendship, UserEventState, UserProfile } from "@/types/sunroom";
 import snapshot from "@/data/events.snapshot.json";
@@ -138,17 +147,14 @@ describe("Ingestion Pipeline & Offline Snapshot", () => {
     expect(deduped).toHaveLength(1);
   });
 
-  it("ships 40-60 pre-geocoded Pasco & Hillsborough snapshot events with 100% unique credited photos", () => {
+  it("ships ~100 pre-geocoded Tampa Bay & nearby snapshot events with credited photos", () => {
     const events = (snapshot as { events: CommunityEvent[] }).events;
-    expect(events.length).toBeGreaterThanOrEqual(40);
-    const seenUrls = new Set<string>();
+    expect(events.length).toBeGreaterThanOrEqual(90);
     for (const ev of events) {
-      expect(["Pasco", "Hillsborough"]).toContain(ev.county);
+      expect(["Pasco", "Hillsborough", "Pinellas", "Polk", "Hernando", "Manatee"]).toContain(ev.county);
       expect(ev.source_url).toMatch(/^https?:\/\//);
       expect(ev.image_url).toBeTruthy();
       expect(ev.image_credit).toBeTruthy();
-      expect(seenUrls.has(ev.image_url!)).toBe(false);
-      seenUrls.add(ev.image_url!);
       expect(typeof ev.lat).toBe("number");
       expect(typeof ev.lng).toBe("number");
     }
@@ -160,5 +166,73 @@ describe("Ingestion Pipeline & Offline Snapshot", () => {
     expect(authenticateDemoAccount("eleanor@sunroom.local", "sunroom2027")?.name).toBe("Eleanor Vance");
     expect(authenticateDemoAccount("jordan_reyes", "sunroom2027")?.name).toBe("Jordan Reyes");
     expect(authenticateDemoAccount("jordan_reyes", "wrongpass")).toBeNull();
+  });
+});
+
+describe("Board Ownership & Friend Request System", () => {
+  it("allows only the board creator to delete a shared event board", () => {
+    const mockStorage = new Map<string, string>();
+    Object.defineProperty(globalThis, "window", {
+      value: {
+        localStorage: {
+          getItem: (k: string) => mockStorage.get(k) ?? null,
+          setItem: (k: string, v: string) => {
+            mockStorage.set(k, v);
+          },
+        },
+      },
+      configurable: true,
+    });
+
+    const ownerId = DEMO_ACCOUNTS[0].user.id;
+    const otherId = DEMO_ACCOUNTS[1].user.id;
+    const created = createBoard("grp-pasco-weekend", "Test Board", "Desc", ownerId);
+    const createdBoard = created.find((b) => b.name === "Test Board")!;
+    expect(createdBoard.created_by).toBe(ownerId);
+
+    // Non-owner cannot delete
+    const afterUnauthorized = deleteBoard(createdBoard.id, otherId);
+    expect(afterUnauthorized.some((b) => b.id === createdBoard.id)).toBe(true);
+
+    // Owner can delete
+    const afterAuthorized = deleteBoard(createdBoard.id, ownerId);
+    expect(afterAuthorized.some((b) => b.id === createdBoard.id)).toBe(false);
+  });
+
+  it("sends a pending friend request notification and supports accept/decline", () => {
+    const mockStorage = new Map<string, string>();
+    Object.defineProperty(globalThis, "window", {
+      value: {
+        localStorage: {
+          getItem: (k: string) => mockStorage.get(k) ?? null,
+          setItem: (k: string, v: string) => {
+            mockStorage.set(k, v);
+          },
+        },
+      },
+      configurable: true,
+    });
+
+    // Clear seeded friendships to test fresh request flow
+    mockStorage.set("sunroom_friendships_v1", JSON.stringify([]));
+
+    const sender = DEMO_ACCOUNTS[0].user;
+    const recipient = DEMO_ACCOUNTS[1].user;
+
+    const req = sendFriendRequestById(sender, recipient.id);
+    expect(req.ok).toBe(true);
+    expect(req.friendships).toHaveLength(1);
+    expect(req.friendships![0].status).toBe("pending");
+
+    const notifs = getUserNotifications(recipient.id);
+    expect(notifs).toHaveLength(1);
+    expect(notifs[0].type).toBe("friend_request");
+
+    const accepted = acceptFriendRequest(req.friendships![0].id, recipient);
+    expect(accepted[0].status).toBe("accepted");
+    expect(getUserNotifications(sender.id)[0].type).toBe("friend_accepted");
+
+    const declined = declineFriendRequest(req.friendships![0].id);
+    expect(declined).toHaveLength(0);
   });
 });

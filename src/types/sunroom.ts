@@ -12,6 +12,7 @@ export type EventStatus = "active" | "cancelled" | "postponed" | "time_changed";
 export type EventVisibility = "private" | "friends" | "group";
 export type SourceType = "ticketmaster" | "ical" | "hand_curated";
 export type PinSize = "S" | "M" | "L";
+export type CountyRegion = "Pasco" | "Hillsborough" | "Pinellas" | "Polk" | "Hernando" | "Manatee";
 
 export interface CommunityEvent {
   id: string;
@@ -27,7 +28,7 @@ export interface CommunityEvent {
   price_label: string;
   location: string;
   address: string;
-  county: "Pasco" | "Hillsborough";
+  county: CountyRegion;
   lat: number;
   lng: number;
   image_url?: string | null;
@@ -86,6 +87,7 @@ export interface EventBoard {
   group_id: string;
   name: string;
   description: string;
+  created_by?: string;
   items: { event_id: string; added_by: string; note?: string; created_at: string }[];
 }
 

@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { Calendar, List, Map as MapIcon } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { CATEGORIES, getCategoryLabel } from "@/lib/constants";
-import type { CategoryKey } from "@/types/sunroom";
+import type { CategoryKey, CountyRegion } from "@/types/sunroom";
 
 const DynamicDiscoveryMap = dynamic(
   () => import("@/components/map/DiscoveryMap").then((m) => m.DiscoveryMap),
@@ -29,7 +29,7 @@ export default function MapDiscoveryPage() {
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<CategoryKey[]>([]);
-  const [countyFilter, setCountyFilter] = useState<"all" | "Pasco" | "Hillsborough">("all");
+  const [countyFilter, setCountyFilter] = useState<"all" | CountyRegion>("all");
 
   function toggleCategory(cat: CategoryKey) {
     setSelectedCategories((prev) =>
@@ -142,12 +142,16 @@ export default function MapDiscoveryPage() {
           <select
             aria-label="Filter map by county"
             value={countyFilter}
-            onChange={(e) => setCountyFilter(e.target.value as "all" | "Pasco" | "Hillsborough")}
+            onChange={(e) => setCountyFilter(e.target.value as "all" | CountyRegion)}
             className="ml-auto rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512]"
           >
-            <option value="all">Pasco + Hillsborough</option>
+            <option value="all">All Tampa Bay &amp; Nearby</option>
             <option value="Pasco">Pasco County</option>
             <option value="Hillsborough">Hillsborough County</option>
+            <option value="Pinellas">Pinellas County</option>
+            <option value="Hernando">Hernando County</option>
+            <option value="Polk">Polk County</option>
+            <option value="Manatee">Manatee County</option>
           </select>
         </div>
 

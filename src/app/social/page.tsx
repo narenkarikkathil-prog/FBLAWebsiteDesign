@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Calendar, Mail, MessageCircle, Plus, Send, Trash2, UserCheck, UserMinus, Users } from "lucide-react";
+import { Bell, Calendar, Check, Mail, MessageCircle, Plus, Send, Trash2, UserCheck, UserMinus, Users } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { filterVisibleUserEventsForViewer } from "@/lib/data-client";
 
@@ -15,15 +15,18 @@ export default function SocialPage() {
     groups,
     boards,
     messages,
+    userNotifications,
     openEventModal,
     addFriend,
     sendFriendRequest,
     acceptFriend,
     declineFriend,
     unfriend,
+    dismissUserNotification,
     addGroup,
     removeGroup,
     addBoard,
+    removeBoard,
     pinToBoard,
     sendDirectMessage,
   } = useSunroom();
@@ -50,6 +53,17 @@ export default function SocialPage() {
 
   const eventMap = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
   const userMap = useMemo(() => new Map(demoUsers.map((u) => [u.id, u])), [demoUsers]);
+  const groupMap = useMemo(() => new Map(groups.map((g) => [g.id, g])), [groups]);
+
+  const incomingFriendRequests = useMemo(
+    () => friendships.filter((f) => f.status === "pending" && f.user_b === activeUser.id),
+    [friendships, activeUser.id],
+  );
+
+  const friendAcceptedNotifs = useMemo(
+    () => userNotifications.filter((n) => n.type === "friend_accepted"),
+    [userNotifications],
+  );
 
   const visibleFriendActivity = useMemo(() => {
     return filterVisibleUserEventsForViewer(activeUser.id, userEvents, friendships, groups).filter(
@@ -119,10 +133,78 @@ export default function SocialPage() {
         <div className="space-y-8 lg:col-span-7">
           {/* Neighbors & Friends */}
           <section className="editorial-panel p-6 sm:p-7">
-            <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
-              <Users className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
-              <span>Neighbors &amp; Friends</span>
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
+                <Users className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
+                <span>Neighbors &amp; Friends</span>
+              </h2>
+              {incomingFriendRequests.length > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#C93638] px-2.5 py-0.5 text-xs font-semibold text-[#FAF7F2]">
+                  <Bell className="h-3 w-3" aria-hidden="true" />
+                  <span>
+                    {incomingFriendRequests.length} {incomingFriendRequests.length === 1 ? "Request" : "Requests"}
+                  </span>
+                </span>
+              )}
+            </div>
+
+            {(incomingFriendRequests.length > 0 || friendAcceptedNotifs.length > 0) && (
+              <div className="mt-4 space-y-2 rounded-2xl border border-[#62C4DA]/50 bg-[#62C4DA]/15 p-3.5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2A1512]">
+                  Friend Request Notifications
+                </p>
+                {incomingFriendRequests.map((req) => {
+                  const sender = userMap.get(req.user_a);
+                  return (
+                    <div
+                      key={req.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] px-3 py-2"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-[#2A1512]">
+                          {sender?.name ?? "A neighbor"} sent you a friend request
+                        </p>
+                        {sender?.email && (
+                          <p className="text-[11px] text-[#5E433D]">{sender.email}</p>
+                        )}
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => acceptFriend(req.id)}
+                          className="rounded-full bg-[#C93638] px-3 py-1 text-xs font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
+                        >
+                          Accept
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => declineFriend(req.id)}
+                          className="rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
+                        >
+                          Decline
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+                {friendAcceptedNotifs.map((notif) => (
+                  <div
+                    key={notif.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] px-3 py-2"
+                  >
+                    <p className="text-xs font-semibold text-[#2A1512]">{notif.message}</p>
+                    <button
+                      type="button"
+                      onClick={() => dismissUserNotification(notif.id)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#5E433D] hover:text-[#2A1512]"
+                    >
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Dismiss</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Add Friend by Email */}
             <form onSubmit={handleSendFriendEmail} className="mt-4 flex flex-wrap gap-2">
@@ -236,8 +318,16 @@ export default function SocialPage() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => addFriend(neighbor.id)}
-                        className="shrink-0 rounded-full bg-[#FA855A]/75 px-3 py-1 text-xs font-semibold text-[#2A1512]"
+                        onClick={() => {
+                          const res = addFriend(neighbor.id);
+                          setFriendFeedback({
+                            ok: res.ok,
+                            text: res.ok
+                              ? (res.message ?? "Friend request sent!")
+                              : (res.error ?? "Could not send request."),
+                          });
+                        }}
+                        className="shrink-0 rounded-full bg-[#FA855A]/75 px-3 py-1 text-xs font-semibold text-[#2A1512] hover:bg-[#FA855A]"
                       >
                         Add Friend
                       </button>
@@ -419,7 +509,10 @@ export default function SocialPage() {
             </form>
 
             <div className="mt-5 space-y-4">
-              {boards.map((board) => (
+              {boards.map((board) => {
+                const ownerId = board.created_by ?? groupMap.get(board.group_id)?.created_by;
+                const isBoardOwner = ownerId === activeUser.id;
+                return (
                 <div
                   key={board.id}
                   className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4"
@@ -454,6 +547,17 @@ export default function SocialPage() {
                       >
                         Pin
                       </button>
+                      {isBoardOwner && (
+                        <button
+                          type="button"
+                          onClick={() => removeBoard(board.id)}
+                          aria-label={`Delete board ${board.name}`}
+                          title={`Delete ${board.name}`}
+                          className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] p-1.5 text-[#5E433D] hover:border-[#C93638] hover:text-[#C93638]"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      )}
                     </div>
                   </div>
 
@@ -480,7 +584,8 @@ export default function SocialPage() {
                     })}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         </div>

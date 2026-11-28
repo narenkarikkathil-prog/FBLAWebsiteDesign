@@ -170,6 +170,7 @@ export const DEMO_BOARDS: EventBoard[] = [
     group_id: "grp-pasco-weekend",
     name: "Saturday Sunshine Picks",
     description: "Free markets, library workshops & riverfront music for this month.",
+    created_by: DEMO_USERS[0].id,
     items: [
       {
         event_id: "cur-sims-park-concert",

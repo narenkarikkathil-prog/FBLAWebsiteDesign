@@ -45,6 +45,22 @@ interface StoredAccountRecord {
 
 let supabaseSingleton: SupabaseClient | null = null;
 
+function generateUuid(): string {
+  if (typeof globalThis !== "undefined" && globalThis.crypto?.randomUUID) {
+    return globalThis.crypto.randomUUID();
+  }
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function isUuid(val: string | undefined | null): val is string {
+  return Boolean(val && UUID_REGEX.test(val));
+}
+
 export function isSupabaseConfigured(): boolean {
   return Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
@@ -328,16 +344,31 @@ export function getUserNotifications(userId: string): UserNotification[] {
 
 export function addUserNotification(notif: Omit<UserNotification, "id" | "read" | "created_at">): UserNotification[] {
   const all = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
-  const next: UserNotification[] = [
-    {
-      ...notif,
-      id: `notif-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-      read: false,
-      created_at: new Date().toISOString(),
-    },
-    ...all,
-  ];
+  const newNotif: UserNotification = {
+    ...notif,
+    id: generateUuid(),
+    read: false,
+    created_at: new Date().toISOString(),
+  };
+  const next: UserNotification[] = [newNotif, ...all];
   safeWrite(LS_KEYS.notifications, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(notif.recipient_user_id) && isUuid(notif.sender_user_id)) {
+    void sb.from("user_notifications").insert({
+      id: newNotif.id,
+      recipient_user_id: newNotif.recipient_user_id,
+      sender_user_id: newNotif.sender_user_id,
+      sender_name: newNotif.sender_name,
+      sender_email: newNotif.sender_email ?? null,
+      type: newNotif.type,
+      message: newNotif.message,
+      related_id: newNotif.related_id ?? null,
+      read: false,
+      created_at: newNotif.created_at,
+    });
+  }
+
   return next.filter((n) => n.recipient_user_id === notif.recipient_user_id);
 }
 
@@ -345,6 +376,11 @@ export function markNotificationRead(userId: string, notifId: string): UserNotif
   const all = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
   const next = all.map((n) => (n.id === notifId && n.recipient_user_id === userId ? { ...n, read: true } : n));
   safeWrite(LS_KEYS.notifications, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(notifId)) {
+    void sb.from("user_notifications").update({ read: true }).eq("id", notifId);
+  }
   return next.filter((n) => n.recipient_user_id === userId);
 }
 
@@ -352,6 +388,11 @@ export function dismissUserNotification(userId: string, notifId: string): UserNo
   const all = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
   const next = all.filter((n) => !(n.id === notifId && n.recipient_user_id === userId));
   safeWrite(LS_KEYS.notifications, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(notifId)) {
+    void sb.from("user_notifications").delete().eq("id", notifId);
+  }
   return next.filter((n) => n.recipient_user_id === userId);
 }
 
@@ -371,26 +412,10 @@ export function acceptOrAddFriend(userA: string, userB: string): Friendship[] {
   return next;
 }
 
-export function sendFriendRequestByEmail(
+function sendFriendRequestToTarget(
   sender: UserProfile,
-  emailOrUsername: string,
+  target: UserProfile,
 ): { ok: boolean; friendships?: Friendship[]; targetUser?: UserProfile; error?: string; autoAccepted?: boolean } {
-  const clean = emailOrUsername.trim().toLowerCase();
-  if (!clean) {
-    return { ok: false, error: "Please enter a friend's email address." };
-  }
-  const users = getAllUsers();
-  const target = users.find(
-    (u) =>
-      (u.email ?? "").toLowerCase() === clean ||
-      (u.username ?? "").toLowerCase() === clean,
-  );
-  if (!target) {
-    return {
-      ok: false,
-      error: "No Sunroom account found with that email. Try maya@sunroom.local, eleanor@sunroom.local, jordan@sunroom.local, or any signed-up account.",
-    };
-  }
   if (target.id === sender.id) {
     return { ok: false, error: "You cannot send a friend request to yourself." };
   }
@@ -428,7 +453,7 @@ export function sendFriendRequestByEmail(
   }
 
   const newFriendship: Friendship = {
-    id: `fr-${Date.now()}`,
+    id: generateUuid(),
     user_a: sender.id,
     user_b: target.id,
     status: "pending",
@@ -436,17 +461,61 @@ export function sendFriendRequestByEmail(
   const next = [...current, newFriendship];
   safeWrite(LS_KEYS.friendships, next);
 
+  const sb = getSupabaseClient();
+  if (sb && isUuid(sender.id) && isUuid(target.id)) {
+    void sb.from("friendships").insert({
+      id: newFriendship.id,
+      user_a: sender.id,
+      user_b: target.id,
+      status: "pending",
+    });
+  }
+
   addUserNotification({
     recipient_user_id: target.id,
     sender_user_id: sender.id,
     sender_name: sender.name,
     sender_email: sender.email,
     type: "friend_request",
-    message: `${sender.name} (${sender.email ?? sender.username}) sent you a friend request.`,
+    message: `${sender.name} (${sender.email ?? sender.username ?? "neighbor"}) sent you a friend request.`,
     related_id: newFriendship.id,
   });
 
   return { ok: true, friendships: next, targetUser: target };
+}
+
+export function sendFriendRequestById(
+  sender: UserProfile,
+  targetUserId: string,
+): { ok: boolean; friendships?: Friendship[]; targetUser?: UserProfile; error?: string; autoAccepted?: boolean } {
+  const target = getAllUsers().find((u) => u.id === targetUserId);
+  if (!target) {
+    return { ok: false, error: "Could not find that neighbor's account." };
+  }
+  return sendFriendRequestToTarget(sender, target);
+}
+
+export function sendFriendRequestByEmail(
+  sender: UserProfile,
+  emailOrUsername: string,
+): { ok: boolean; friendships?: Friendship[]; targetUser?: UserProfile; error?: string; autoAccepted?: boolean } {
+  const clean = emailOrUsername.trim().toLowerCase();
+  if (!clean) {
+    return { ok: false, error: "Please enter a friend's email address." };
+  }
+  const users = getAllUsers();
+  const target = users.find(
+    (u) =>
+      (u.email ?? "").toLowerCase() === clean ||
+      (u.username ?? "").toLowerCase() === clean,
+  );
+  if (!target) {
+    return {
+      ok: false,
+      error: "No Sunroom account found with that email. Try maya@sunroom.local, eleanor@sunroom.local, jordan@sunroom.local, or any signed-up account.",
+    };
+  }
+  return sendFriendRequestToTarget(sender, target);
 }
 
 export function acceptFriendRequest(friendshipId: string, accepter: UserProfile): Friendship[] {
@@ -456,6 +525,11 @@ export function acceptFriendRequest(friendshipId: string, accepter: UserProfile)
     f.id === friendshipId ? { ...f, status: "accepted" } : f,
   );
   safeWrite(LS_KEYS.friendships, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(friendshipId)) {
+    void sb.from("friendships").update({ status: "accepted" }).eq("id", friendshipId);
+  }
 
   if (target) {
     const senderId = target.user_a === accepter.id ? target.user_b : target.user_a;
@@ -476,19 +550,28 @@ export function declineFriendRequest(friendshipId: string): Friendship[] {
   const current = getFriendships();
   const next = current.filter((f) => f.id !== friendshipId);
   safeWrite(LS_KEYS.friendships, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(friendshipId)) {
+    void sb.from("friendships").delete().eq("id", friendshipId);
+  }
   return next;
 }
 
 export function unfriendUser(userA: string, userB: string): Friendship[] {
   const current = getFriendships();
-  const next = current.filter(
+  const removed = current.find(
     (f) =>
-      !(
-        (f.user_a === userA && f.user_b === userB) ||
-        (f.user_a === userB && f.user_b === userA)
-      ),
+      (f.user_a === userA && f.user_b === userB) ||
+      (f.user_a === userB && f.user_b === userA),
   );
+  const next = current.filter((f) => f.id !== removed?.id);
   safeWrite(LS_KEYS.friendships, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(removed?.id)) {
+    void sb.from("friendships").delete().eq("id", removed.id);
+  }
   return next;
 }
 
@@ -506,7 +589,7 @@ export function createGroup(
   const current = getGroups();
   const uniqueMembers = Array.from(new Set([creatorId, ...invitedMemberIds]));
   const newGroup: CommunityGroup = {
-    id: `grp-${Date.now()}`,
+    id: generateUuid(),
     name,
     description,
     created_by: creatorId,
@@ -514,6 +597,30 @@ export function createGroup(
   };
   const next = [...current, newGroup];
   safeWrite(LS_KEYS.groups, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(creatorId)) {
+    void sb
+      .from("groups")
+      .insert({
+        id: newGroup.id,
+        name,
+        description,
+        created_by: creatorId,
+      })
+      .then(() => {
+        const rows = uniqueMembers
+          .filter((id) => isUuid(id))
+          .map((uid) => ({
+            group_id: newGroup.id,
+            user_id: uid,
+            role: uid === creatorId ? "owner" : "member",
+          }));
+        if (rows.length > 0) {
+          void sb.from("group_members").insert(rows);
+        }
+      });
+  }
 
   for (const memberId of uniqueMembers) {
     if (memberId !== creatorId) {
@@ -548,6 +655,11 @@ export function deleteGroup(groupId: string): {
   );
   safeWrite(LS_KEYS.userEvents, nextUserEvents);
 
+  const sb = getSupabaseClient();
+  if (sb && isUuid(groupId)) {
+    void sb.from("groups").delete().eq("id", groupId);
+  }
+
   return { groups: nextGroups, boards: nextBoards, userEvents: nextUserEvents };
 }
 
@@ -555,33 +667,81 @@ export function getBoards(): EventBoard[] {
   return safeRead<EventBoard[]>(LS_KEYS.boards, DEMO_BOARDS);
 }
 
-export function createBoard(groupId: string, name: string, description: string): EventBoard[] {
+export function createBoard(
+  groupId: string,
+  name: string,
+  description: string,
+  creatorId?: string,
+): EventBoard[] {
   const current = getBoards();
-  const next: EventBoard[] = [
-    ...current,
-    {
-      id: `brd-${Date.now()}`,
+  const newBoard: EventBoard = {
+    id: generateUuid(),
+    group_id: groupId,
+    name,
+    description,
+    created_by: creatorId,
+    items: [],
+  };
+  const next: EventBoard[] = [...current, newBoard];
+  safeWrite(LS_KEYS.boards, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(groupId)) {
+    void sb.from("boards").insert({
+      id: newBoard.id,
       group_id: groupId,
       name,
       description,
-      items: [],
-    },
-  ];
+      created_by: isUuid(creatorId) ? creatorId : null,
+    });
+  }
+  return next;
+}
+
+export function deleteBoard(boardId: string, requesterId: string): EventBoard[] {
+  const current = getBoards();
+  const target = current.find((b) => b.id === boardId);
+  if (!target) return current;
+
+  const ownerId =
+    target.created_by ?? getGroups().find((g) => g.id === target.group_id)?.created_by;
+  if (ownerId && ownerId !== requesterId) {
+    return current;
+  }
+
+  const next = current.filter((b) => b.id !== boardId);
   safeWrite(LS_KEYS.boards, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(boardId)) {
+    void sb.from("boards").delete().eq("id", boardId);
+  }
   return next;
 }
 
 export function addEventToBoard(boardId: string, eventId: string, userId: string, note?: string): EventBoard[] {
   const current = getBoards();
+  const now = new Date().toISOString();
   const next = current.map((board) => {
     if (board.id !== boardId) return board;
     if (board.items.some((it) => it.event_id === eventId)) return board;
     return {
       ...board,
-      items: [...board.items, { event_id: eventId, added_by: userId, note, created_at: new Date().toISOString() }],
+      items: [...board.items, { event_id: eventId, added_by: userId, note, created_at: now }],
     };
   });
   safeWrite(LS_KEYS.boards, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(boardId) && isUuid(userId)) {
+    void sb.from("board_items").upsert({
+      board_id: boardId,
+      event_id: eventId,
+      added_by: userId,
+      note: note ?? null,
+      created_at: now,
+    });
+  }
   return next;
 }
 
