@@ -129,7 +129,7 @@ dialog::backdrop {
 /* Uniform responsive card grid */
 .uniform-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.35rem;
 }
 
@@ -151,5 +151,79 @@ dialog::backdrop {
   }
   .editorial-card:hover {
     transform: none;
+  }
+}
+
+/* User-selected Accessibility & Reading Modes */
+html[data-text-scale="large"] {
+  font-size: 112.5%;
+}
+
+html[data-text-scale="xl"] {
+  font-size: 122%;
+}
+
+html[data-spacing="dyslexia"] body {
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+  line-height: 1.75;
+}
+
+html[data-contrast="high"] {
+  --bg-canvas: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F2ECE4;
+  --border-hairline: #2A1512;
+  --ink-brown: #140907;
+  --ink-brown-muted: #2A1512;
+}
+
+html[data-contrast="high"] .editorial-card,
+html[data-contrast="high"] .editorial-panel {
+  border-color: #2A1512;
+  border-width: 1.5px;
+}
+
+html[data-contrast="high"] [class*="text-[#5E433D]"] {
+  color: #140907 !important;
+}
+
+html[data-contrast="high"] [class*="border-[#E6DDD1]"],
+html[data-contrast="high"] [class*="border-[#D6C9B8]"],
+html[data-contrast="high"] [class*="border-[#E2D7C8]"] {
+  border-color: #2A1512 !important;
+}
+
+/* Validate-input-after-interaction (:user-invalid) */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: #C93638;
+}
+
+/* Print-friendly offline Community Resource Guide */
+@media print {
+  @page {
+    margin: 0.6in;
+  }
+  header,
+  footer,
+  dialog,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+  h1, h2, h3 {
+    break-after: avoid;
+  }
+  .editorial-card,
+  .editorial-panel {
+    box-shadow: none !important;
+    border: 1px solid #999999 !important;
+    break-inside: avoid;
   }
 }

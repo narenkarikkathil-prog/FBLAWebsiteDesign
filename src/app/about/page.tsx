@@ -51,7 +51,7 @@ export default function AboutAndMetricsPage() {
           Planning Rationale &amp; Website Success Metrics
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-[#5E433D]">
-          Built by our 3-member FBLA chapter team for Pasco &amp; Hillsborough County, Florida. Below is our evidence-backed design rationale, WCAG contrast verification, and live interactive product analytics.
+          Built by our 3-member FBLA chapter team for Tampa Bay &amp; surrounding 6 counties in Florida (Pasco, Hillsborough, Pinellas, Hernando, Polk, and Manatee). Below is our evidence-backed design rationale, WCAG contrast verification, and live interactive product analytics.
         </p>
       </section>
 
@@ -115,7 +115,7 @@ export default function AboutAndMetricsPage() {
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C93638]" aria-hidden="true" />
               <span>
-                <strong>Nightly Sync Pipeline:</strong> Scheduled Vercel Cron ingests Ticketmaster Discovery, Pasco/HCPLC library iCal feeds, and 30+ curated church, senior (60+), and support group listings into Supabase + static offline snapshot.
+                <strong>Nightly Sync Pipeline:</strong> Scheduled Vercel Cron ingests Ticketmaster Discovery, Pasco/HCPLC library iCal feeds, and 90+ curated church, senior (60+), ongoing services, and support group listings into Supabase + static offline snapshot.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
@@ -182,7 +182,7 @@ export default function AboutAndMetricsPage() {
           <div className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
             <h3 className="font-serif text-base font-semibold text-[#2A1512]">Offline Conference Backup</h3>
             <p className="mt-1 text-xs text-[#5E433D]">
-              Pre-geocoded 60-event local snapshot + localStorage persistence ensures uninterrupted demoing if venue Wi-Fi drops.
+              Pre-geocoded 100-event + 12 ongoing services local snapshot + localStorage persistence ensures uninterrupted demoing if venue Wi-Fi drops.
             </p>
           </div>
         </div>

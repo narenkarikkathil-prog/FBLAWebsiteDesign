@@ -4,9 +4,10 @@ import React, { useMemo, useState } from "react";
 import { ExternalLink, Search } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import type { SourceType } from "@/types/sunroom";
+import { CRISIS_HELPLINES } from "@/data/services.snapshot";
 
 export default function SourcesPage() {
-  const { events, syncedAt } = useSunroom();
+  const { events, services, syncedAt } = useSunroom();
   const [sourceFilter, setSourceFilter] = useState<SourceType | "all">("all");
   const [query, setQuery] = useState("");
 
@@ -21,6 +22,22 @@ export default function SourcesPage() {
       return true;
     });
   }, [events, sourceFilter, query]);
+
+  const filteredServices = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return services;
+    return services.filter((svc) =>
+      `${svc.name} ${svc.org} ${svc.county} ${svc.source_url}`.toLowerCase().includes(q),
+    );
+  }, [services, query]);
+
+  const filteredHelplines = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return CRISIS_HELPLINES;
+    return CRISIS_HELPLINES.filter((line) =>
+      `${line.name} ${line.number} ${line.source_url}`.toLowerCase().includes(q),
+    );
+  }, [query]);
 
   const counts = useMemo(() => {
     return {
@@ -40,7 +57,7 @@ export default function SourcesPage() {
           Verified Event &amp; Art Sources
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-[#5E433D]">
-          Every listing links directly to an official Pasco or Hillsborough County community calendar, church site, senior center, support organization, library cooperative, or Ticketmaster venue. Snapshot synced:{" "}
+          Every listing links directly to an official Tampa Bay &amp; surrounding 6-county community calendar, church site, senior center, support organization, library cooperative, or Ticketmaster venue. Snapshot synced:{" "}
           <strong className="text-[#2A1512]">
             {new Date(syncedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
           </strong>.
@@ -48,8 +65,10 @@ export default function SourcesPage() {
 
         <div className="mt-5 grid gap-3 sm:grid-cols-4">
           <div className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
-            <p className="text-xs font-semibold uppercase text-[#5E433D]">Total Cited Pins</p>
-            <p className="mt-1 font-serif text-3xl font-semibold text-[#C93638]">{events.length}</p>
+            <p className="text-xs font-semibold uppercase text-[#5E433D]">Total Cited Resources</p>
+            <p className="mt-1 font-serif text-3xl font-semibold text-[#C93638]">
+              {events.length + services.length + CRISIS_HELPLINES.length}
+            </p>
           </div>
           <div className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
             <p className="text-xs font-semibold uppercase text-[#5E433D]">Hand-Curated Local</p>
@@ -153,6 +172,67 @@ export default function SourcesPage() {
           </tbody>
         </table>
       </div>
+
+      {/* Ongoing Community Services & 24/7 Helplines Citations */}
+      <section className="editorial-panel mt-8 p-6 sm:p-8" aria-label="Ongoing Services and Helplines Citations">
+        <h2 className="font-serif text-2xl font-semibold text-[#2A1512]">
+          Ongoing Community Services &amp; 24/7 Helpline Sources ({filteredServices.length + filteredHelplines.length})
+        </h2>
+        <p className="mt-1 text-sm text-[#5E433D]">
+          Verified directory entries for food assistance, sliding-scale healthcare, senior care, legal aid, housing stabilization, and 24/7 crisis support.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E6DDD1]">
+          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <caption className="sr-only">Verified sources for ongoing community services and helplines</caption>
+            <thead>
+              <tr className="border-b border-[#E6DDD1] bg-[#FAF7F2] text-xs font-semibold uppercase tracking-wider text-[#5E433D]">
+                <th scope="col" className="px-4 py-3">Resource / Helpline</th>
+                <th scope="col" className="px-4 py-3">Organization / County</th>
+                <th scope="col" className="px-4 py-3">Last Verified</th>
+                <th scope="col" className="px-4 py-3">Citation Link</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#EFE8DC] bg-[#FFFFFF]">
+              {filteredHelplines.map((line) => (
+                <tr key={line.id}>
+                  <td className="px-4 py-3 font-semibold text-[#2A1512]">{line.name}</td>
+                  <td className="px-4 py-3 text-xs text-[#5E433D]">Statewide / Regional · {line.number}</td>
+                  <td className="px-4 py-3 text-xs text-[#5E433D]">24/7 Active</td>
+                  <td className="px-4 py-3">
+                    <a
+                      href={line.source_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#C93638] underline"
+                    >
+                      <span>Official Source</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </td>
+                </tr>
+              ))}
+              {filteredServices.map((svc) => (
+                <tr key={svc.id}>
+                  <td className="px-4 py-3 font-semibold text-[#2A1512]">{svc.name}</td>
+                  <td className="px-4 py-3 text-xs text-[#5E433D]">{svc.org} · {svc.county}</td>
+                  <td className="px-4 py-3 text-xs text-[#5E433D]">{svc.last_verified}</td>
+                  <td className="px-4 py-3">
+                    <a
+                      href={svc.source_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#C93638] underline"
+                    >
+                      <span>Official Source</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

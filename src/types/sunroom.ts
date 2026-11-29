@@ -130,3 +130,65 @@ export interface AnalyticsSnapshot {
   engagedSessions: number;
   totalSessions: number;
 }
+
+export type ServiceCategory =
+  | "food_assistance"
+  | "healthcare"
+  | "housing_shelter"
+  | "senior_care"
+  | "legal_aid"
+  | "mental_health"
+  | "youth_family"
+  | "emergency";
+
+export interface CommunityService {
+  id: string;
+  name: string;
+  org: string;
+  service_category: ServiceCategory;
+  description: string;
+  eligibility: string;
+  hours: string;
+  phone: string;
+  address: string;
+  county: CountyRegion;
+  lat: number;
+  lng: number;
+  access_needs: string[];
+  languages: string[];
+  source_url: string;
+  last_verified: string;
+  status: "verified" | "pending_review";
+}
+
+export interface CrisisHelpline {
+  id: string;
+  name: string;
+  name_es: string;
+  number: string;
+  text_code?: string;
+  availability: string;
+  description: string;
+  description_es: string;
+  source_url: string;
+}
+
+export interface ResourceSubmission {
+  id: string;
+  kind: "service" | "event";
+  title: string;
+  org: string;
+  county: CountyRegion;
+  address: string;
+  hours_or_date: string;
+  phone_or_url: string;
+  description: string;
+  eligibility: string;
+  access_needs: string[];
+  submitted_by: string;
+  status: "pending_review" | "verified";
+  created_at: string;
+}
+
+export type LocaleCode = "en" | "es";
+export type TextScaleOption = "default" | "large" | "xl";

@@ -35,7 +35,7 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
 
   return (
     <article
-      className="editorial-card flex h-full flex-col justify-between p-4 text-[#2A1512]"
+      className="editorial-card flex h-full min-w-0 flex-col justify-between overflow-hidden p-4 text-[#2A1512]"
       aria-label={event.title}
     >
       <div>
@@ -67,13 +67,13 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
               onClick={() => toggleStar(event.id)}
               aria-pressed={isStarred}
               aria-label={isStarred ? `Remove star from ${event.title}` : `Star ${event.title}`}
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
                 isStarred
                   ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
                   : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:border-[#C93638]"
               }`}
             >
-              <Star className="h-3.5 w-3.5" fill={isStarred ? "currentColor" : "none"} aria-hidden="true" />
+              <Star className="h-4 w-4" fill={isStarred ? "currentColor" : "none"} aria-hidden="true" />
             </button>
 
             <button
@@ -81,13 +81,13 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
               onClick={() => toggleBookmark(event.id)}
               aria-pressed={isBookmarked}
               aria-label={isBookmarked ? `Remove bookmark from ${event.title}` : `Bookmark ${event.title}`}
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
                 isBookmarked
                   ? "border-[#FA855A] bg-[#FA855A] text-[#2A1512]"
                   : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:border-[#FA855A]"
               }`}
             >
-              <Bookmark className="h-3.5 w-3.5" fill={isBookmarked ? "currentColor" : "none"} aria-hidden="true" />
+              <Bookmark className="h-4 w-4" fill={isBookmarked ? "currentColor" : "none"} aria-hidden="true" />
             </button>
           </div>
         </div>

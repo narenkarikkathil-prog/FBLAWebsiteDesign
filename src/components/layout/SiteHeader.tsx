@@ -17,26 +17,31 @@ import {
   Bell,
   RotateCcw,
   Check,
+  Languages,
 } from "lucide-react";
 import { SunroomLogo } from "@/components/brand/SunroomLogo";
 import { useSunroom } from "@/context/SunroomContext";
 import { trackMetric } from "@/lib/analytics";
+import type { TranslationKey } from "@/lib/i18n";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Discover", icon: Compass },
-  { href: "/my-stuff", label: "My Stuff", icon: BookmarkCheck },
-  { href: "/map", label: "Map", icon: MapPin },
-  { href: "/social", label: "Social", icon: Users },
-  { href: "/sources", label: "Sources", icon: BookOpen },
-  { href: "/about", label: "Metrics", icon: BarChart3 },
+const NAV_ITEMS: { href: string; labelKey: TranslationKey; icon: React.ComponentType<{ className?: string }> }[] = [
+  { href: "/", labelKey: "navDiscover", icon: Compass },
+  { href: "/my-stuff", labelKey: "navMyStuff", icon: BookmarkCheck },
+  { href: "/map", labelKey: "navMap", icon: MapPin },
+  { href: "/social", labelKey: "navSocial", icon: Users },
+  { href: "/sources", labelKey: "navSources", icon: BookOpen },
+  { href: "/about", labelKey: "navMetrics", icon: BarChart3 },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [a11yOpen, setA11yOpen] = useState(false);
   const notifContainerRef = useRef<HTMLDivElement>(null);
   const notifBellRef = useRef<HTMLButtonElement>(null);
+  const a11yContainerRef = useRef<HTMLDivElement>(null);
+  const a11yBtnRef = useRef<HTMLButtonElement>(null);
 
   const {
     events,
@@ -50,24 +55,43 @@ export function SiteHeader() {
     declineFriend,
     dismissUserNotification,
     openEventModal,
+    locale,
+    setLocale,
+    textSize,
+    setTextSize,
+    highContrast,
+    setHighContrast,
+    dyslexiaSpacing,
+    setDyslexiaSpacing,
+    resetA11ySettings,
+    t,
   } = useSunroom();
 
   useEffect(() => {
     trackMetric("page_view");
   }, [pathname]);
 
-  // Close notifications popover on Escape or click outside
+  // Close notifications & accessibility popovers on Escape or click outside
   useEffect(() => {
-    if (!notifOpen) return;
+    if (!notifOpen && !a11yOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setNotifOpen(false);
-        notifBellRef.current?.focus();
+        if (notifOpen) {
+          setNotifOpen(false);
+          notifBellRef.current?.focus();
+        }
+        if (a11yOpen) {
+          setA11yOpen(false);
+          a11yBtnRef.current?.focus();
+        }
       }
     };
     const onPointerDown = (e: PointerEvent) => {
-      if (notifContainerRef.current && !notifContainerRef.current.contains(e.target as Node)) {
+      if (notifOpen && notifContainerRef.current && !notifContainerRef.current.contains(e.target as Node)) {
         setNotifOpen(false);
+      }
+      if (a11yOpen && a11yContainerRef.current && !a11yContainerRef.current.contains(e.target as Node)) {
+        setA11yOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -76,7 +100,7 @@ export function SiteHeader() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [notifOpen]);
+  }, [notifOpen, a11yOpen]);
 
   const scheduleEvents = events.filter((ev) => ev.status !== "active");
   const dismissedKeys = new Set(
@@ -105,52 +129,178 @@ export function SiteHeader() {
         href="#main-content"
         className="visually-hidden fixed left-3 top-3 z-50 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#2A1512] shadow-md"
       >
-        Skip to main content
+        {t("skipToContent")}
       </a>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <div className="flex shrink-0 items-center gap-3">
-          <Link href="/" aria-label="Sunroom Home" className="rounded-lg py-0.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6">
+        <div className="flex min-w-0 shrink items-center gap-2.5">
+          <Link href="/" aria-label="Sunroom Home" className="shrink-0 rounded-lg py-0.5 max-[400px]:scale-90 max-[400px]:origin-left">
             <SunroomLogo size="sm" />
           </Link>
-          <span className="hidden text-xs font-medium text-[#5E433D] xl:inline-block">
-            Pasco &amp; Hillsborough, FL
+          <span className="hidden text-xs font-medium text-[#5E433D] 2xl:inline-block">
+            {t("regionTagline")}
           </span>
         </div>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
+          {NAV_ITEMS.map(({ href, labelKey, icon: Icon }) => {
             const active = pathname === href;
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                   active
                     ? "bg-[#FFFFFF] font-semibold text-[#C93638] ring-1 ring-[#E6DDD1] shadow-xs"
                     : "text-[#2A1512] hover:bg-[#F3EDE4]"
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
-                <span>{label}</span>
+                <span>{t(labelKey)}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Controls: Notifications Bell + Account Button */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Right Controls: Accessibility & Language + Notifications Bell + Account Button */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Accessibility & Language Popover */}
+          <div className="relative" ref={a11yContainerRef}>
+            <button
+              ref={a11yBtnRef}
+              type="button"
+              onClick={() => {
+                setNotifOpen(false);
+                setA11yOpen((prev) => !prev);
+              }}
+              aria-expanded={a11yOpen}
+              aria-label={t("a11yButtonLabel")}
+              className="inline-flex h-11 items-center gap-1 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638] sm:gap-1.5 sm:px-3"
+            >
+              <Languages className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
+              <span className="hidden min-[390px]:inline">Aa / </span>
+              <span>{locale.toUpperCase()}</span>
+            </button>
+
+            {a11yOpen && (
+              <div
+                role="dialog"
+                aria-label={t("a11yTitle")}
+                className="fixed left-4 right-4 top-16 z-[1150] rounded-2xl border border-[#E6DDD1] bg-[#FFFFFF] p-4 text-[#2A1512] shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-12 sm:w-96"
+              >
+                <div className="flex items-center justify-between border-b border-[#EFE8DC] pb-2.5">
+                  <h2 className="font-serif text-base font-semibold text-[#2A1512]">
+                    {t("a11yTitle")}
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setA11yOpen(false);
+                      a11yBtnRef.current?.focus();
+                    }}
+                    aria-label="Close accessibility menu"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#5E433D] hover:bg-[#FAF7F2]"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="mt-3 space-y-3.5 text-xs">
+                  <div>
+                    <span className="block font-semibold text-[#2A1512]">{t("languageLabel")}</span>
+                    <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                      {(["en", "es"] as const).map((code) => (
+                        <button
+                          key={code}
+                          type="button"
+                          aria-pressed={locale === code}
+                          onClick={() => setLocale(code)}
+                          className={`min-h-[40px] rounded-xl px-3 py-1.5 font-semibold transition-colors ${
+                            locale === code
+                              ? "bg-[#2A1512] text-[#FAF7F2]"
+                              : "border border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
+                          }`}
+                        >
+                          {code === "en" ? "English" : "Español"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="block font-semibold text-[#2A1512]">{t("textSizeLabel")}</span>
+                    <div className="mt-1.5 grid grid-cols-1 gap-1.5 min-[420px]:grid-cols-3">
+                      {(
+                        [
+                          { id: "default", label: t("textSizeDefault") },
+                          { id: "large", label: t("textSizeLarge") },
+                          { id: "xl", label: t("textSizeXL") },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={textSize === opt.id}
+                          onClick={() => setTextSize(opt.id)}
+                          className={`min-h-[40px] rounded-xl px-2 py-1.5 font-semibold transition-colors ${
+                            textSize === opt.id
+                              ? "bg-[#C93638] text-[#FAF7F2]"
+                              : "border border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 border-t border-[#EFE8DC] pt-3">
+                    <label className="flex min-h-[40px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2">
+                      <span className="font-semibold text-[#2A1512]">{t("highContrastLabel")}</span>
+                      <input
+                        type="checkbox"
+                        checked={highContrast}
+                        onChange={(e) => setHighContrast(e.target.checked)}
+                        className="h-4 w-4 accent-[#C93638]"
+                      />
+                    </label>
+                    <label className="flex min-h-[40px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2">
+                      <span className="font-semibold text-[#2A1512]">{t("dyslexiaSpacingLabel")}</span>
+                      <input
+                        type="checkbox"
+                        checked={dyslexiaSpacing}
+                        onChange={(e) => setDyslexiaSpacing(e.target.checked)}
+                        className="h-4 w-4 accent-[#C93638]"
+                      />
+                    </label>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={resetA11ySettings}
+                    className="w-full min-h-[40px] rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] px-3 py-1.5 font-semibold text-[#5E433D] hover:border-[#C93638] hover:text-[#2A1512]"
+                  >
+                    {t("resetA11y")}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Notifications Bell (visible on all viewports) */}
           <div className="relative" ref={notifContainerRef}>
             <button
               ref={notifBellRef}
               type="button"
-              onClick={() => setNotifOpen((prev) => !prev)}
+              onClick={() => {
+                setA11yOpen(false);
+                setNotifOpen((prev) => !prev);
+              }}
               aria-expanded={notifOpen}
-              aria-label={`Notifications (${totalUnreadCount} active, ${dismissedNotifications.length} dismissed)`}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638]"
+              aria-label={`${t("notifications")} (${totalUnreadCount} active, ${dismissedNotifications.length} dismissed)`}
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638]"
             >
               <Bell className="h-4 w-4" aria-hidden="true" />
               {totalUnreadCount > 0 ? (
@@ -333,7 +483,7 @@ export function SiteHeader() {
           <Link
             href="/account"
             aria-current={pathname === "/account" ? "page" : undefined}
-            className="hidden items-center gap-2 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-3.5 py-1.5 text-sm font-medium text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638] lg:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-3.5 py-1.5 text-sm font-medium text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638] xl:inline-flex"
           >
             {isAuthenticated ? (
               <>
@@ -347,12 +497,12 @@ export function SiteHeader() {
                 >
                   {activeUser.name[0]}
                 </span>
-                <span>Account</span>
+                <span>{t("account")}</span>
               </>
             ) : (
               <>
                 <LogIn className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
-                <span>Sign In</span>
+                <span>{t("signIn")}</span>
               </>
             )}
           </Link>
@@ -360,11 +510,15 @@ export function SiteHeader() {
           {/* Mobile / Tablet Menu Button */}
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() => {
+              setA11yOpen(false);
+              setNotifOpen(false);
+              setMobileOpen((prev) => !prev);
+            }}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex items-center justify-center rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] p-2 text-[#2A1512] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -375,10 +529,10 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#E6DDD1] bg-[#FFFFFF] px-4 py-4 lg:hidden"
+          className="border-t border-[#E6DDD1] bg-[#FFFFFF] px-4 py-4 xl:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1.5">
-            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            {NAV_ITEMS.map(({ href, labelKey, icon: Icon }) => {
               const active = pathname === href;
               return (
                 <Link
@@ -386,22 +540,22 @@ export function SiteHeader() {
                   href={href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                  className={`flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
                     active ? "bg-[#FAF7F2] font-semibold text-[#C93638]" : "text-[#2A1512] hover:bg-[#FAF7F2]"
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span>{label}</span>
+                  <span>{t(labelKey)}</span>
                 </Link>
               );
             })}
             <Link
               href="/account"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex items-center gap-2.5 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3.5 py-2.5 text-sm font-semibold text-[#2A1512]"
+              className="mt-2 flex min-h-[44px] items-center gap-2.5 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3.5 py-2.5 text-sm font-semibold text-[#2A1512]"
             >
               <UserCircle2 className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
-              <span>{isAuthenticated ? `Account (${activeUser.name})` : "Sign In"}</span>
+              <span>{isAuthenticated ? `${t("account")} (${activeUser.name})` : t("signIn")}</span>
             </Link>
           </nav>
         </div>

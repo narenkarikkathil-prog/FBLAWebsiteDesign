@@ -14,11 +14,11 @@ export function SiteFooter() {
         <div>
           <SunroomLogo size="sm" />
           <p className="mt-3 text-sm leading-relaxed text-[#5E433D]">
-            A calm neighborhood guide connecting Pasco &amp; Hillsborough County, Florida residents
-            with libraries, seniors (60+) socials, church outreach, support circles, and sensory-friendly outings.
+            A calm neighborhood guide connecting 6 Tampa Bay &amp; surrounding Florida counties
+            with ongoing local services, 24/7 helplines, libraries, seniors (60+) socials, and sensory-friendly outings.
           </p>
           <p className="mt-3 text-xs font-medium text-[#5E433D]">
-            {dataMode === "supabase" ? "Live Supabase Connected" : "Offline Snapshot Ready"} · {events.length} Curated Listings
+            {dataMode === "supabase" ? "Live Supabase Connected" : "Offline Snapshot Ready"} · {events.length} Curated Events
           </p>
         </div>
 
@@ -26,7 +26,7 @@ export function SiteFooter() {
           <h2 className="font-serif text-base font-semibold text-[#2A1512]">Navigation</h2>
           <ul className="mt-3 space-y-2 text-sm text-[#5E433D]">
             <li><Link href="/" className="hover:text-[#C93638]">Discover Home</Link></li>
-            <li><Link href="/map" className="hover:text-[#C93638]">Pasco &amp; Hillsborough Map</Link></li>
+            <li><Link href="/map" className="hover:text-[#C93638]">6-County Neighborhood Map</Link></li>
             <li><Link href="/my-stuff" className="hover:text-[#C93638]">My Stuff (Saved &amp; Going)</Link></li>
             <li><Link href="/social" className="hover:text-[#C93638]">Friends, Boards &amp; DMs</Link></li>
             <li><Link href="/account" className="hover:text-[#C93638]">Account Settings &amp; Sign In</Link></li>

@@ -2,11 +2,12 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { Bookmark, CheckCircle2, ExternalLink, Lock, Star } from "lucide-react";
+import { Bookmark, CalendarPlus, CheckCircle2, ExternalLink, Lock, Printer, Star } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import type { EventVisibility } from "@/types/sunroom";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { trackMetric } from "@/lib/analytics";
+import { downloadEventsIcs } from "@/lib/ics-export";
 
 type StuffTab = "signed_up" | "starred" | "bookmarked";
 
@@ -21,6 +22,7 @@ export default function MyStuffPage() {
     toggleBookmark,
     setSignedUp,
     setVisibility,
+    t,
   } = useSunroom();
 
   const [tab, setTab] = useState<StuffTab>("signed_up");
@@ -59,15 +61,38 @@ export default function MyStuffPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="editorial-panel mb-8 p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
-          {activeUser.name}&apos;s Saved Collection
-        </p>
-        <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
-          My Stuff
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#5E433D]">
-          Events you&apos;ve signed up for, starred, or bookmarked. Saves default to <strong className="text-[#2A1512]">Private</strong> unless you share them with Friends or a Group.
-        </p>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
+              {activeUser.name}&apos;s Saved Collection
+            </p>
+            <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
+              {t("myStuffTitle")}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm text-[#5E433D]">
+              {t("myStuffSubtitle")}
+            </p>
+          </div>
+          <div className="no-print flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
+            >
+              <Printer className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
+              <span>{t("printGuide")}</span>
+            </button>
+            <button
+              type="button"
+              disabled={visibleList.length === 0}
+              onClick={() => downloadEventsIcs(visibleList)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#2A1512] px-4 py-2 text-xs font-semibold text-[#FAF7F2] disabled:opacity-45"
+            >
+              <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+              <span>{t("exportIcs")}</span>
+            </button>
+          </div>
+        </div>
 
         <div
           role="tablist"
@@ -130,7 +155,7 @@ export default function MyStuffPage() {
               Nothing in {tab === "signed_up" ? "Signed Up" : tab === "starred" ? "Starred" : "Bookmarked"} yet
             </h2>
             <p className="mt-2 text-sm text-[#5E433D]">
-              Explore the Pasco &amp; Hillsborough feed or map to star, bookmark, or confirm your sign-ups.
+              Explore the 6-county Tampa Bay feed or map to star, bookmark, or confirm your sign-ups.
             </p>
             <div className="mt-5 flex justify-center gap-3">
               <Link
@@ -180,13 +205,13 @@ export default function MyStuffPage() {
                         </button>
                       </div>
 
-                      <div className="flex gap-1.5">
+                      <div className="no-print flex gap-1.5">
                         <button
                           type="button"
                           onClick={() => toggleStar(ev.id)}
                           aria-pressed={st.starred}
                           aria-label={st.starred ? `Unstar ${ev.title}` : `Star ${ev.title}`}
-                          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border ${
+                          className={`inline-flex h-11 w-11 items-center justify-center rounded-full border ${
                             st.starred ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]" : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512]"
                           }`}
                         >
@@ -197,7 +222,7 @@ export default function MyStuffPage() {
                           onClick={() => toggleBookmark(ev.id)}
                           aria-pressed={st.bookmarked}
                           aria-label={st.bookmarked ? `Remove bookmark for ${ev.title}` : `Bookmark ${ev.title}`}
-                          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border ${
+                          className={`inline-flex h-11 w-11 items-center justify-center rounded-full border ${
                             st.bookmarked ? "border-[#FA855A] bg-[#FA855A] text-[#2A1512]" : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512]"
                           }`}
                         >

@@ -236,3 +236,42 @@ describe("Board Ownership & Friend Request System", () => {
     expect(declined).toHaveLength(0);
   });
 });
+
+import { COMMUNITY_SERVICES_SNAPSHOT, CRISIS_HELPLINES } from "@/data/services.snapshot";
+import { getSnapshotEvents } from "@/lib/data-client";
+import { buildEventsIcs } from "@/lib/ics-export";
+import { getTranslator } from "@/lib/i18n";
+
+describe("Ongoing Community Services, Helplines, i18n & ICS Export", () => {
+  it("provides verified ongoing services across all 6 counties and 24/7 crisis helplines", () => {
+    expect(COMMUNITY_SERVICES_SNAPSHOT.length).toBeGreaterThanOrEqual(12);
+    const counties = new Set(COMMUNITY_SERVICES_SNAPSHOT.map((s) => s.county));
+    expect(counties.size).toBe(6);
+    for (const svc of COMMUNITY_SERVICES_SNAPSHOT) {
+      expect(svc.source_url).toMatch(/^https?:\/\//);
+      expect(svc.phone.length).toBeGreaterThan(3);
+      expect(svc.hours.length).toBeGreaterThan(3);
+      expect(typeof svc.lat).toBe("number");
+      expect(typeof svc.lng).toBe("number");
+    }
+    expect(CRISIS_HELPLINES.length).toBeGreaterThanOrEqual(4);
+    for (const line of CRISIS_HELPLINES) {
+      expect(line.source_url).toMatch(/^https?:\/\//);
+      expect(line.name_es.length).toBeGreaterThan(3);
+    }
+  });
+
+  it("generates valid RFC 5545 ICS calendar payloads and complete EN/ES translations", () => {
+    const { events } = getSnapshotEvents();
+    const ics = buildEventsIcs(events.slice(0, 2));
+    expect(ics).toContain("BEGIN:VCALENDAR");
+    expect(ics).toContain("BEGIN:VEVENT");
+    expect(ics).toContain("END:VCALENDAR");
+
+    const tEn = getTranslator("en");
+    const tEs = getTranslator("es");
+    expect(tEn("navDiscover")).toBe("Discover");
+    expect(tEs("navDiscover")).toBe("Explorar");
+    expect(tEs("crisisTitle")).toContain("24/7");
+  });
+});

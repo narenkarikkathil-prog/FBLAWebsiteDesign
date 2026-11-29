@@ -13,7 +13,7 @@ const DynamicDiscoveryMap = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-[480px] items-center justify-center rounded-[22px] border border-[#E6DDD1] bg-[#FFFFFF] text-sm font-medium text-[#5E433D]">
-        Loading Pasco &amp; Hillsborough OpenStreetMap...
+        Loading Tampa Bay 6-County OpenStreetMap...
       </div>
     ),
   },
@@ -22,9 +22,10 @@ const DynamicDiscoveryMap = dynamic(
 type DatePreset = "all" | "today" | "7d" | "30d" | "custom";
 
 export default function MapDiscoveryPage() {
-  const { events, openEventModal } = useSunroom();
+  const { events, services, openEventModal } = useSunroom();
 
   const [viewMode, setViewMode] = useState<"map" | "list">("map");
+  const [showServices, setShowServices] = useState(true);
   const [datePreset, setDatePreset] = useState<DatePreset>("all");
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
@@ -68,6 +69,11 @@ export default function MapDiscoveryPage() {
     });
   }, [events, countyFilter, selectedCategories, datePreset, customStart, customEnd]);
 
+  const filteredServices = useMemo(() => {
+    if (!showServices) return [];
+    return services.filter((svc) => countyFilter === "all" || svc.county === countyFilter);
+  }, [services, countyFilter, showServices]);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <section className="editorial-panel mb-6 p-6 sm:p-8">
@@ -80,11 +86,24 @@ export default function MapDiscoveryPage() {
               Neighborhood Map
             </h1>
             <p className="mt-1 text-sm text-[#5E433D]">
-              Explore {filteredEvents.length} pre-geocoded locations across Pasco &amp; Hillsborough County.
+              Explore {filteredEvents.length} events and {filteredServices.length} ongoing services across 6 Tampa Bay &amp; surrounding counties.
             </p>
           </div>
 
-          <div className="inline-flex rounded-full border border-[#D6C9B8] bg-[#FAF7F2] p-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={showServices}
+              onClick={() => setShowServices((prev) => !prev)}
+              className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                showServices
+                  ? "border-[#2A1512] bg-[#FFDE96] text-[#2A1512]"
+                  : "border-[#D6C9B8] bg-[#FFFFFF] text-[#2A1512]"
+              }`}
+            >
+              {showServices ? "Showing Ongoing Services" : "Show Ongoing Services"}
+            </button>
+            <div className="inline-flex rounded-full border border-[#D6C9B8] bg-[#FAF7F2] p-1">
             <button
               type="button"
               aria-pressed={viewMode === "map"}
@@ -107,6 +126,7 @@ export default function MapDiscoveryPage() {
               <List className="h-4 w-4" aria-hidden="true" />
               <span>List View</span>
             </button>
+          </div>
           </div>
         </div>
 
@@ -212,7 +232,11 @@ export default function MapDiscoveryPage() {
       </section>
 
       {viewMode === "map" ? (
-        <DynamicDiscoveryMap events={filteredEvents} onSelectEvent={openEventModal} />
+        <DynamicDiscoveryMap
+          events={filteredEvents}
+          services={filteredServices}
+          onSelectEvent={openEventModal}
+        />
       ) : filteredEvents.length === 0 ? (
         <div className="editorial-panel p-10 text-center">
           <h2 className="font-serif text-xl font-semibold text-[#C93638]">No events match those filters</h2>

@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { StatusAlertBanner } from "@/components/alerts/StatusAlertBanner";
 import { PinFlipModal } from "@/components/pins/PinFlipModal";
 import { OnboardingModal } from "@/components/onboarding/OnboardingModal";
+import { SuggestResourceModal } from "@/components/services/SuggestResourceModal";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -21,9 +22,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sunroom | Pasco & Hillsborough Community Hub (FBLA 2026–2027)",
+  title: "Sunroom | Tampa Bay 6-County Community Hub (FBLA 2026–2027)",
   description:
-    "Discover local events, senior (60+) programs, church outreach, support circles, and sensory-friendly outings across Pasco and Hillsborough County, Florida.",
+    "Discover local events, ongoing community services, 24/7 helplines, senior (60+) programs, and sensory-friendly outings across 6 Tampa Bay & surrounding Florida counties.",
 };
 
 export default function RootLayout({
@@ -43,6 +44,7 @@ export default function RootLayout({
           <SiteFooter />
           <PinFlipModal />
           <OnboardingModal />
+          <SuggestResourceModal />
         </SunroomProvider>
       </body>
     </html>

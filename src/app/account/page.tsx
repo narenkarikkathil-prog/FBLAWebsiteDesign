@@ -329,7 +329,7 @@ export default function AccountPage() {
               <span>3 Demo Accounts (For Judges &amp; Testing)</span>
             </h2>
             <p className="mt-1.5 text-xs text-[#5E433D]">
-              Each example account reshapes the ranking of all 60 community listings and social circles.
+              Each example account reshapes the ranking of all 100+ community listings and social circles.
             </p>
 
             <div className="mt-4 space-y-3">
@@ -576,7 +576,7 @@ export default function AccountPage() {
                 <span>Example Accounts</span>
               </h2>
               <p className="text-xs text-[#5E433D]">
-                Test how Sunroom re-orders events for different Pasco &amp; Hillsborough residents, or log out to use the Sign In form.
+                Test how Sunroom re-orders events for different Tampa Bay &amp; surrounding county residents, or log out to use the Sign In form.
               </p>
 
               <div className="space-y-3">

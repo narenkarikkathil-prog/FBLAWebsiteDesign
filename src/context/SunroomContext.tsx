@@ -4,15 +4,21 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import type {
   CommunityEvent,
   CommunityGroup,
+  CommunityService,
   DirectMessage,
   DismissedAlert,
   EventBoard,
   EventVisibility,
   Friendship,
+  LocaleCode,
+  ResourceSubmission,
+  TextScaleOption,
   UserEventState,
   UserNotification,
   UserProfile,
 } from "@/types/sunroom";
+import { COMMUNITY_SERVICES_SNAPSHOT } from "@/data/services.snapshot";
+import { getTranslator, type TranslationKey } from "@/lib/i18n";
 import {
   acceptFriendRequest,
   addEventToBoard,
@@ -104,7 +110,28 @@ interface SunroomContextValue {
   removeBoard: (boardId: string) => void;
   pinToBoard: (boardId: string, eventId: string, note?: string) => void;
   sendDirectMessage: (toUser: string, text: string, sharedEventId?: string | null) => Promise<void>;
+  services: CommunityService[];
+  submissions: ResourceSubmission[];
+  suggestModalOpen: boolean;
+  setSuggestModalOpen: (open: boolean) => void;
+  addResourceSubmission: (
+    input: Omit<ResourceSubmission, "id" | "status" | "created_at" | "submitted_by">,
+  ) => ResourceSubmission;
+  toggleSubmissionStatus: (submissionId: string) => void;
+  locale: LocaleCode;
+  setLocale: (locale: LocaleCode) => void;
+  textSize: TextScaleOption;
+  setTextSize: (size: TextScaleOption) => void;
+  highContrast: boolean;
+  setHighContrast: (enabled: boolean) => void;
+  dyslexiaSpacing: boolean;
+  setDyslexiaSpacing: (enabled: boolean) => void;
+  resetA11ySettings: () => void;
+  t: (key: TranslationKey) => string;
 }
+
+const SUBMISSIONS_STORAGE_KEY = "sunroom_submitted_resources_v1";
+const A11Y_STORAGE_KEY = "sunroom_a11y_prefs_v1";
 
 const SunroomContext = createContext<SunroomContextValue | null>(null);
 
@@ -127,6 +154,13 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
 
   const [activeModalEvent, setActiveModalEvent] = useState<CommunityEvent | null>(null);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
+  const [suggestModalOpen, setSuggestModalOpen] = useState(false);
+  const [submissions, setSubmissions] = useState<ResourceSubmission[]>([]);
+  const [locale, setLocaleState] = useState<LocaleCode>("en");
+  const [textSize, setTextSizeState] = useState<TextScaleOption>("default");
+  const [highContrast, setHighContrastState] = useState(false);
+  const [dyslexiaSpacing, setDyslexiaSpacingState] = useState(false);
+  const a11yHydratedRef = React.useRef(false);
 
   // Hydrate client local state & Supabase live feed if configured
   useEffect(() => {
@@ -143,6 +177,32 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setGroups(getGroups());
     setBoards(getBoards());
     setMessages(getMessages());
+
+    try {
+      const rawSubs = window.localStorage.getItem(SUBMISSIONS_STORAGE_KEY);
+      if (rawSubs) {
+        setSubmissions(JSON.parse(rawSubs) as ResourceSubmission[]);
+      }
+      const rawA11y = window.localStorage.getItem(A11Y_STORAGE_KEY);
+      if (rawA11y) {
+        const parsed = JSON.parse(rawA11y) as Partial<{
+          locale: LocaleCode;
+          textSize: TextScaleOption;
+          highContrast: boolean;
+          dyslexiaSpacing: boolean;
+        }>;
+        if (parsed.locale === "en" || parsed.locale === "es") setLocaleState(parsed.locale);
+        if (parsed.textSize === "default" || parsed.textSize === "large" || parsed.textSize === "xl") {
+          setTextSizeState(parsed.textSize);
+        }
+        if (typeof parsed.highContrast === "boolean") setHighContrastState(parsed.highContrast);
+        if (typeof parsed.dyslexiaSpacing === "boolean") setDyslexiaSpacingState(parsed.dyslexiaSpacing);
+      }
+    } catch {
+      // Ignore malformed local storage
+    } finally {
+      a11yHydratedRef.current = true;
+    }
 
     void loadEvents().then((res) => {
       setEvents(res.events);
@@ -185,6 +245,182 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
       void sb.removeChannel(channel);
     };
   }, [activeUser.id]);
+
+  // Sync accessibility & language preferences to <html>
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    root.lang = locale;
+    root.dataset.textScale = textSize;
+    root.dataset.contrast = highContrast ? "high" : "default";
+    root.dataset.spacing = dyslexiaSpacing ? "dyslexia" : "default";
+  }, [locale, textSize, highContrast, dyslexiaSpacing]);
+
+  const persistA11y = useCallback(
+    (patch: Partial<{ locale: LocaleCode; textSize: TextScaleOption; highContrast: boolean; dyslexiaSpacing: boolean }>) => {
+      try {
+        const next = { locale, textSize, highContrast, dyslexiaSpacing, ...patch };
+        window.localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+    },
+    [locale, textSize, highContrast, dyslexiaSpacing],
+  );
+
+  const setLocale = useCallback(
+    (next: LocaleCode) => {
+      setLocaleState(next);
+      persistA11y({ locale: next });
+    },
+    [persistA11y],
+  );
+  const setTextSize = useCallback(
+    (next: TextScaleOption) => {
+      setTextSizeState(next);
+      persistA11y({ textSize: next });
+    },
+    [persistA11y],
+  );
+  const setHighContrast = useCallback(
+    (next: boolean) => {
+      setHighContrastState(next);
+      persistA11y({ highContrast: next });
+    },
+    [persistA11y],
+  );
+  const setDyslexiaSpacing = useCallback(
+    (next: boolean) => {
+      setDyslexiaSpacingState(next);
+      persistA11y({ dyslexiaSpacing: next });
+    },
+    [persistA11y],
+  );
+  const resetA11ySettings = useCallback(() => {
+    setLocaleState("en");
+    setTextSizeState("default");
+    setHighContrastState(false);
+    setDyslexiaSpacingState(false);
+    try {
+      window.localStorage.setItem(
+        A11Y_STORAGE_KEY,
+        JSON.stringify({ locale: "en", textSize: "default", highContrast: false, dyslexiaSpacing: false }),
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const t = useMemo(() => getTranslator(locale), [locale]);
+
+  const addResourceSubmission = useCallback(
+    (input: Omit<ResourceSubmission, "id" | "status" | "created_at" | "submitted_by">) => {
+      const created: ResourceSubmission = {
+        ...input,
+        id: `sub-${Date.now()}`,
+        submitted_by: activeUser.name,
+        status: "pending_review",
+        created_at: new Date().toISOString(),
+      };
+      setSubmissions((prev) => {
+        const next = [created, ...prev];
+        try {
+          window.localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage quota
+        }
+        return next;
+      });
+      return created;
+    },
+    [activeUser.name],
+  );
+
+  const toggleSubmissionStatus = useCallback((submissionId: string) => {
+    setSubmissions((prev) => {
+      const next = prev.map((sub) =>
+        sub.id === submissionId
+          ? { ...sub, status: sub.status === "pending_review" ? ("verified" as const) : ("pending_review" as const) }
+          : sub,
+      );
+      try {
+        window.localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota
+      }
+      return next;
+    });
+  }, []);
+
+  const COUNTY_CENTROIDS: Record<string, { lat: number; lng: number }> = {
+    Pasco: { lat: 28.29, lng: -82.43 },
+    Hillsborough: { lat: 27.95, lng: -82.46 },
+    Pinellas: { lat: 27.87, lng: -82.73 },
+    Hernando: { lat: 28.55, lng: -82.46 },
+    Polk: { lat: 28.04, lng: -81.95 },
+    Manatee: { lat: 27.49, lng: -82.56 },
+  };
+
+  const services = useMemo<CommunityService[]>(() => {
+    const approvedSubs: CommunityService[] = submissions
+      .filter((s) => s.kind === "service" && s.status === "verified")
+      .map((s) => {
+        const coords = COUNTY_CENTROIDS[s.county] ?? { lat: 28.12, lng: -82.46 };
+        return {
+          id: s.id,
+          name: s.title,
+          org: s.org,
+          service_category: "youth_family",
+          description: s.description,
+          eligibility: s.eligibility || "Open to local residents",
+          hours: s.hours_or_date,
+          phone: s.phone_or_url,
+          address: s.address,
+          county: s.county,
+          lat: coords.lat,
+          lng: coords.lng,
+          access_needs: s.access_needs.length > 0 ? s.access_needs : ["Community Submitted"],
+          languages: ["English"],
+          source_url: s.phone_or_url.startsWith("http") ? s.phone_or_url : "https://211tampabay.org/",
+          last_verified: s.created_at.slice(0, 10),
+          status: "verified",
+        };
+      });
+    return [...approvedSubs, ...COMMUNITY_SERVICES_SNAPSHOT];
+  }, [submissions]);
+
+  const mergedEvents = useMemo<CommunityEvent[]>(() => {
+    const approvedEvents: CommunityEvent[] = submissions
+      .filter((s) => s.kind === "event" && s.status === "verified")
+      .map((s) => {
+        const coords = COUNTY_CENTROIDS[s.county] ?? { lat: 28.12, lng: -82.46 };
+        return {
+          id: s.id,
+          title: s.title,
+          org: s.org,
+          description: s.description,
+          category: ["volunteering", "learning"],
+          audience_tags: ["Families", "Community"],
+          access_needs: s.access_needs.length > 0 ? s.access_needs : ["Community Submitted"],
+          start_time: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+          price: 0,
+          price_label: s.eligibility || "Free",
+          location: s.org,
+          address: s.address,
+          county: s.county,
+          lat: coords.lat,
+          lng: coords.lng,
+          image_url: null,
+          image_credit: "Community Submitted",
+          source_url: s.phone_or_url.startsWith("http") ? s.phone_or_url : "https://211tampabay.org/",
+          signup_url: s.phone_or_url.startsWith("http") ? s.phone_or_url : "https://211tampabay.org/",
+          source_type: "hand_curated",
+          status: "active",
+          status_updated_at: s.created_at,
+        };
+      });
+    return [...approvedEvents, ...events];
+  }, [events, submissions]);
 
   const openEventModal = useCallback((event: CommunityEvent) => {
     trackMetric("pin_click");
@@ -442,7 +678,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   );
 
   const value: SunroomContextValue = {
-    events,
+    events: mergedEvents,
     dataMode,
     syncedAt,
     activeUser,
@@ -486,6 +722,22 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     removeBoard,
     pinToBoard,
     sendDirectMessage,
+    services,
+    submissions,
+    suggestModalOpen,
+    setSuggestModalOpen,
+    addResourceSubmission,
+    toggleSubmissionStatus,
+    locale,
+    setLocale,
+    textSize,
+    setTextSize,
+    highContrast,
+    setHighContrast,
+    dyslexiaSpacing,
+    setDyslexiaSpacing,
+    resetA11ySettings,
+    t,
   };
 
   return <SunroomContext.Provider value={value}>{children}</SunroomContext.Provider>;
