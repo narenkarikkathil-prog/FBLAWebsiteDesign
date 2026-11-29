@@ -117,6 +117,7 @@ interface SunroomContextValue {
   removeBoard: (boardId: string) => void;
   pinToBoard: (boardId: string, eventId: string, note?: string) => void;
   sendDirectMessage: (toUser: string, text: string, sharedEventId?: string | null) => Promise<void>;
+  refreshSocialState: () => Promise<void>;
   services: CommunityService[];
   submissions: ResourceSubmission[];
   suggestModalOpen: boolean;
@@ -220,10 +221,28 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
       setDemoUsers(users);
     });
     if (!loggedOut && user.id !== "guest") {
-      void loadRemoteSocialState(user.id).then((social) => {
-        setFriendships(social.friendships);
-        setUserNotifications(social.notifications);
-      });
+      const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      if (!uuidRe.test(user.id) && user.email) {
+        void fetch(`/api/users/lookup?q=${encodeURIComponent(user.email)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((payload: { user?: { id?: string } | null } | null) => {
+            const realId = payload?.user?.id;
+            if (realId && uuidRe.test(realId)) {
+              const upgraded = saveActiveUser({ ...user, id: realId });
+              setActiveUser(upgraded);
+              void loadRemoteSocialState(realId).then((social) => {
+                setFriendships(social.friendships);
+                setUserNotifications(social.notifications);
+              });
+            }
+          })
+          .catch(() => {});
+      } else {
+        void loadRemoteSocialState(user.id).then((social) => {
+          setFriendships(social.friendships);
+          setUserNotifications(social.notifications);
+        });
+      }
     }
   }, []);
 
@@ -499,6 +518,10 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
       setDismissedAlerts(getDismissedAlerts(res.user.id));
       setUserNotifications(getUserNotifications(res.user.id));
       void loadSupabaseUsers().then((users) => setDemoUsers(users));
+      void loadRemoteSocialState(res.user.id).then((social) => {
+        setFriendships(social.friendships);
+        setUserNotifications(social.notifications);
+      });
       return { ok: true, needsEmailConfirm: res.needsEmailConfirm };
     },
     [],
@@ -590,6 +613,16 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
       countVisibleFriendsGoing(eventId, activeUser.id, userEvents, friendships, groups),
     [activeUser.id, userEvents, friendships, groups],
   );
+
+  const refreshSocialState = useCallback(async () => {
+    const users = await loadSupabaseUsers();
+    setDemoUsers(users);
+    if (isAuthenticated && activeUser.id !== "guest") {
+      const social = await loadRemoteSocialState(activeUser.id);
+      setFriendships(social.friendships);
+      setUserNotifications(social.notifications);
+    }
+  }, [isAuthenticated, activeUser.id]);
 
   const addFriend = useCallback(
     (targetUserId: string) => {
@@ -746,6 +779,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     removeBoard,
     pinToBoard,
     sendDirectMessage,
+    refreshSocialState,
     services,
     submissions,
     suggestModalOpen,

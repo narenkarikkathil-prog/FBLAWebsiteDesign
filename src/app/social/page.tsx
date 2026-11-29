@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { Bell, Calendar, Check, Mail, MessageCircle, Plus, Send, Trash2, UserCheck, UserMinus, Users } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Bell, Calendar, Check, Mail, MessageCircle, Plus, RefreshCw, Send, Trash2, UserCheck, UserMinus, Users } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { filterVisibleUserEventsForViewer } from "@/lib/data-client";
 
@@ -29,7 +29,19 @@ export default function SocialPage() {
     removeBoard,
     pinToBoard,
     sendDirectMessage,
+    refreshSocialState,
   } = useSunroom();
+
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() => {
+    void refreshSocialState();
+    const onFocus = () => {
+      void refreshSocialState();
+    };
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, [refreshSocialState]);
 
   const otherNeighbors = useMemo(
     () => demoUsers.filter((u) => u.id !== activeUser.id),
@@ -138,14 +150,27 @@ export default function SocialPage() {
                 <Users className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
                 <span>Neighbors &amp; Friends</span>
               </h2>
-              {incomingFriendRequests.length > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#C93638] px-2.5 py-0.5 text-xs font-semibold text-[#FAF7F2]">
-                  <Bell className="h-3 w-3" aria-hidden="true" />
-                  <span>
-                    {incomingFriendRequests.length} {incomingFriendRequests.length === 1 ? "Request" : "Requests"}
+              <div className="flex items-center gap-2">
+                {incomingFriendRequests.length > 0 && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#C93638] px-2.5 py-0.5 text-xs font-semibold text-[#FAF7F2]">
+                    <Bell className="h-3 w-3" aria-hidden="true" />
+                    <span>
+                      {incomingFriendRequests.length} {incomingFriendRequests.length === 1 ? "Request" : "Requests"}
+                    </span>
                   </span>
-                </span>
-              )}
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRefreshing(true);
+                    void refreshSocialState().finally(() => setRefreshing(false));
+                  }}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
+                  <span>Refresh</span>
+                </button>
+              </div>
             </div>
 
             {(incomingFriendRequests.length > 0 || friendAcceptedNotifs.length > 0) && (
