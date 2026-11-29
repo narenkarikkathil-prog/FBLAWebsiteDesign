@@ -13,6 +13,7 @@ import {
   acceptFriendRequest,
 } from "@/lib/data-client";
 import { DEMO_ACCOUNTS } from "@/data/demo-seed";
+import { isSessionLoggedOut, registerAccount } from "@/lib/data-client";
 import type { CommunityEvent, CommunityGroup, Friendship, UserEventState, UserProfile } from "@/types/sunroom";
 import snapshot from "@/data/events.snapshot.json";
 
@@ -160,12 +161,32 @@ describe("Ingestion Pipeline & Offline Snapshot", () => {
     }
   });
 
-  it("authenticates all 3 persona accounts and rejects invalid passwords", () => {
-    expect(DEMO_ACCOUNTS).toHaveLength(3);
-    expect(authenticateDemoAccount("maya_patel", "sunroom2027")?.name).toBe("Maya Patel");
-    expect(authenticateDemoAccount("eleanor@sunroom.local", "sunroom2027")?.name).toBe("Eleanor Vance");
-    expect(authenticateDemoAccount("jordan_reyes", "sunroom2027")?.name).toBe("Jordan Reyes");
-    expect(authenticateDemoAccount("jordan_reyes", "wrongpass")).toBeNull();
+  it("starts logged out with zero demo accounts and authenticates registered users", () => {
+    const mockStorage = new Map<string, string>();
+    Object.defineProperty(globalThis, "window", {
+      value: {
+        localStorage: {
+          getItem: (k: string) => mockStorage.get(k) ?? null,
+          setItem: (k: string, v: string) => {
+            mockStorage.set(k, v);
+          },
+        },
+      },
+      configurable: true,
+    });
+
+    expect(DEMO_ACCOUNTS).toHaveLength(0);
+    expect(isSessionLoggedOut()).toBe(true);
+
+    const reg = registerAccount({
+      name: "Alex Rivera",
+      email: "alex@example.com",
+      password: "password123",
+    });
+    expect(reg.ok).toBe(true);
+    expect(isSessionLoggedOut()).toBe(false);
+    expect(authenticateDemoAccount("alex@example.com", "password123")?.name).toBe("Alex Rivera");
+    expect(authenticateDemoAccount("alex@example.com", "wrongpass")).toBeNull();
   });
 });
 
@@ -184,9 +205,9 @@ describe("Board Ownership & Friend Request System", () => {
       configurable: true,
     });
 
-    const ownerId = DEMO_ACCOUNTS[0].user.id;
-    const otherId = DEMO_ACCOUNTS[1].user.id;
-    const created = createBoard("grp-pasco-weekend", "Test Board", "Desc", ownerId);
+    const ownerId = "user-owner-1";
+    const otherId = "user-other-2";
+    const created = createBoard("grp-local", "Test Board", "Desc", ownerId);
     const createdBoard = created.find((b) => b.name === "Test Board")!;
     expect(createdBoard.created_by).toBe(ownerId);
 
@@ -213,11 +234,8 @@ describe("Board Ownership & Friend Request System", () => {
       configurable: true,
     });
 
-    // Clear seeded friendships to test fresh request flow
-    mockStorage.set("sunroom_friendships_v1", JSON.stringify([]));
-
-    const sender = DEMO_ACCOUNTS[0].user;
-    const recipient = DEMO_ACCOUNTS[1].user;
+    const sender = registerAccount({ name: "Sam Lee", email: "sam@example.com", password: "password123" }).user!;
+    const recipient = registerAccount({ name: "Priya Nair", email: "priya@example.com", password: "password123" }).user!;
 
     const req = sendFriendRequestById(sender, recipient.id);
     expect(req.ok).toBe(true);

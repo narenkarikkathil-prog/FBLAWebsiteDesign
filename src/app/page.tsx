@@ -23,6 +23,7 @@ import { EventPinCard } from "@/components/pins/EventPinCard";
 import { CrisisHelplineStrip } from "@/components/services/CrisisHelplineStrip";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { SERVICE_CATEGORY_META } from "@/lib/i18n";
+import { SunroomIntroPage } from "@/components/intro/SunroomIntroPage";
 
 export default function HomePage() {
   const {
@@ -159,6 +160,10 @@ export default function HomePage() {
       accent: "bg-[#FFDE96]/35",
     },
   ];
+
+  if (!isAuthenticated) {
+    return <SunroomIntroPage />;
+  }
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">

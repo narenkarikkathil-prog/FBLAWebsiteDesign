@@ -22,6 +22,7 @@ import {
   DEMO_MESSAGES,
   DEMO_USER_EVENTS,
   DEMO_USERS,
+  GUEST_PROFILE,
 } from "@/data/demo-seed";
 
 const LS_KEYS = {
@@ -145,7 +146,10 @@ export function getAllUsers(): UserProfile[] {
 }
 
 export function isSessionLoggedOut(): boolean {
-  return safeRead<boolean>(LS_KEYS.loggedOut, false);
+  const loggedOut = safeRead<boolean>(LS_KEYS.loggedOut, false);
+  if (loggedOut) return true;
+  const active = safeRead<UserProfile | null>(LS_KEYS.activeUser, null);
+  return !active || active.id === "guest";
 }
 
 export function setSessionLoggedOut(loggedOut: boolean) {
@@ -183,7 +187,7 @@ export function registerAccount(input: {
   const avatarColor = palette[cleanName.length % palette.length];
 
   const newUser: UserProfile = {
-    id: `user-${Date.now()}`,
+    id: generateUuid(),
     name: cleanName,
     username,
     email: cleanEmail,
@@ -225,7 +229,7 @@ export function authenticateDemoAccount(identifier: string, password: string): U
 }
 
 export function getActiveUser(): UserProfile {
-  return safeRead<UserProfile>(LS_KEYS.activeUser, DEMO_USERS[0]);
+  return safeRead<UserProfile>(LS_KEYS.activeUser, GUEST_PROFILE);
 }
 
 export function saveActiveUser(user: UserProfile): UserProfile {
@@ -248,7 +252,7 @@ export function saveActiveUser(user: UserProfile): UserProfile {
 }
 
 export function switchDemoUser(userId: string): UserProfile {
-  const found = DEMO_USERS.find((u) => u.id === userId) ?? DEMO_USERS[0];
+  const found = getAllUsers().find((u) => u.id === userId) ?? GUEST_PROFILE;
   safeWrite(LS_KEYS.activeUser, found);
   return found;
 }
@@ -512,7 +516,7 @@ export function sendFriendRequestByEmail(
   if (!target) {
     return {
       ok: false,
-      error: "No Sunroom account found with that email. Try maya@sunroom.local, eleanor@sunroom.local, jordan@sunroom.local, or any signed-up account.",
+      error: "No Sunroom account found with that email or username. Make sure your neighbor has created an account.",
     };
   }
   return sendFriendRequestToTarget(sender, target);

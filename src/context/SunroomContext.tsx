@@ -18,6 +18,7 @@ import type {
   UserProfile,
 } from "@/types/sunroom";
 import { COMMUNITY_SERVICES_SNAPSHOT } from "@/data/services.snapshot";
+import { GUEST_PROFILE } from "@/data/demo-seed";
 import { getTranslator, type TranslationKey } from "@/lib/i18n";
 import {
   acceptFriendRequest,
@@ -141,9 +142,9 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   const [dataMode, setDataMode] = useState<"supabase" | "offline_snapshot">("offline_snapshot");
   const [syncedAt, setSyncedAt] = useState<string>(initialSnap.syncedAt);
 
-  const [demoUsers, setDemoUsers] = useState<UserProfile[]>(() => getDemoUsers());
-  const [activeUser, setActiveUser] = useState<UserProfile>(() => getDemoUsers()[0]);
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [demoUsers, setDemoUsers] = useState<UserProfile[]>([]);
+  const [activeUser, setActiveUser] = useState<UserProfile>(GUEST_PROFILE);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEvents, setUserEvents] = useState<UserEventState[]>([]);
   const [dismissedAlerts, setDismissedAlerts] = useState<DismissedAlert[]>([]);
   const [userNotifications, setUserNotifications] = useState<UserNotification[]>([]);
@@ -485,6 +486,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(() => {
     setSessionLoggedOut(true);
     setIsAuthenticated(false);
+    setActiveUser(GUEST_PROFILE);
   }, []);
 
   const toggleStar = useCallback(

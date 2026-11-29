@@ -222,7 +222,7 @@ export default function SocialPage() {
                   required
                   value={friendEmail}
                   onChange={(e) => setFriendEmail(e.target.value)}
-                  placeholder="Add friend by email (e.g. jordan@sunroom.local)..."
+                  placeholder="Add friend by email or username..."
                   className="w-full rounded-full border border-[#D6C9B8] bg-[#FAF7F2] py-2 pl-9 pr-4 text-xs text-[#2A1512]"
                 />
               </div>

@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, KeyRound, LogIn, LogOut, Sliders, UserCheck, UserPlus } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Check, LogIn, LogOut, ShieldCheck, Sliders, Sparkles, UserPlus } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
-import { DEMO_ACCOUNTS } from "@/data/demo-seed";
 import {
   ACCESS_NEEDS_CHIPS,
   AGE_RANGES,
@@ -14,6 +14,7 @@ import {
 import type { CategoryKey } from "@/types/sunroom";
 
 export default function AccountPage() {
+  const router = useRouter();
   const {
     activeUser,
     isAuthenticated,
@@ -25,6 +26,14 @@ export default function AccountPage() {
   } = useSunroom();
 
   const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mode = new URLSearchParams(window.location.search).get("mode");
+    if (mode === "signup" || mode === "signin") {
+      setAuthMode(mode);
+    }
+  }, []);
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [signupName, setSignupName] = useState("");
@@ -53,6 +62,7 @@ export default function AccountPage() {
     setLoginError(null);
     setIdentifier("");
     setPassword("");
+    router.push("/");
   }
 
   function handleSignupSubmit(e: React.FormEvent) {
@@ -72,21 +82,13 @@ export default function AccountPage() {
     setSignupName("");
     setSignupEmail("");
     setSignupPassword("");
+    router.push("/");
   }
 
   function toggleSignupInterest(cat: CategoryKey) {
     setSignupInterests((prev) =>
       prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat],
     );
-  }
-
-  function handleQuickFill(username: string, pass: string) {
-    setIdentifier(username);
-    setPassword(pass);
-    const res = loginWithCredentials(username, pass);
-    if (res.ok) {
-      setLoginError(null);
-    }
   }
 
   function toggleCategory(cat: CategoryKey) {
@@ -163,8 +165,8 @@ export default function AccountPage() {
             </h1>
             <p className="mt-2 text-sm text-[#5E433D]">
               {authMode === "signin"
-                ? "Sign in to personalize your Pasco & Hillsborough feed, save private RSVPs, and message group boards."
-                : "Join neighbors across Pasco & Hillsborough, connect with friends by email, and organize shared event boards."}
+                ? "Sign in to personalize your 6-county Tampa Bay feed, save private RSVPs, and message group boards."
+                : "Join neighbors across 6 Tampa Bay counties, connect with friends by email, and organize shared event boards."}
             </p>
 
             {authMode === "signin" ? (
@@ -179,7 +181,7 @@ export default function AccountPage() {
                     required
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder="e.g. maya_patel or maya@sunroom.local"
+                    placeholder="you@example.com or username"
                     className="mt-1.5 w-full rounded-xl border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A1512]"
                   />
                 </div>
@@ -325,48 +327,33 @@ export default function AccountPage() {
 
           <section className="editorial-panel p-6 sm:p-8 lg:col-span-6">
             <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#2A1512]">
-              <KeyRound className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
-              <span>3 Demo Accounts (For Judges &amp; Testing)</span>
+              <Sparkles className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
+              <span>What You Get with a Sunroom Account</span>
             </h2>
-            <p className="mt-1.5 text-xs text-[#5E433D]">
-              Each example account reshapes the ranking of all 100+ community listings and social circles.
+            <p className="mt-1.5 text-sm text-[#5E433D]">
+              Everything in Sunroom is built around resident privacy, accessibility, and local connection.
             </p>
 
-            <div className="mt-4 space-y-3">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <div
-                  key={acc.username}
-                  className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="font-serif text-base font-semibold text-[#2A1512]">
-                        {acc.user.name}
-                      </p>
-                      <p className="text-xs font-medium text-[#C93638]">{acc.personaLabel}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleQuickFill(acc.username, acc.password)}
-                      className="rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2A1512] ring-1 ring-[#D6C9B8] hover:ring-[#C93638]"
-                    >
-                      Sign in as {acc.user.name.split(" ")[0]}
-                    </button>
-                  </div>
-                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#5E433D]">
-                    <span>
-                      Username: <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5 font-semibold text-[#2A1512]">{acc.username}</code>
-                    </span>
-                    <span>
-                      Email: <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5 font-semibold text-[#2A1512]">{acc.user.email}</code>
-                    </span>
-                    <span>
-                      Password: <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5 font-semibold text-[#2A1512]">{acc.password}</code>
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ul className="mt-5 space-y-3 text-sm text-[#2A1512]">
+              <li className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
+                <strong className="font-serif text-base">Personalized 6-County Feed</strong>
+                <p className="mt-1 text-xs text-[#5E433D]">
+                  Events and volunteer opportunities are ranked by your interests, accessibility needs, and preferred counties.
+                </p>
+              </li>
+              <li className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
+                <strong className="font-serif text-base">Private-by-Default Saves &amp; Printable Guide</strong>
+                <p className="mt-1 text-xs text-[#5E433D]">
+                  Bookmark or RSVP to events privately, export `.ics` calendar files, or print your neighborhood guide.
+                </p>
+              </li>
+              <li className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
+                <strong className="font-serif text-base">Neighborhood Circles &amp; Shared Boards</strong>
+                <p className="mt-1 text-xs text-[#5E433D]">
+                  Create your own groups and shared event boards with neighbors you invite.
+                </p>
+              </li>
+            </ul>
           </section>
         </div>
       ) : (
@@ -569,59 +556,19 @@ export default function AccountPage() {
               </div>
             </section>
 
-            {/* 3 Example Accounts Switcher / Credentials Reference */}
+            {/* Privacy & Account Status */}
             <section className="editorial-panel space-y-4 p-6 sm:p-8 lg:col-span-5">
               <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#2A1512]">
-                <UserCheck className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
-                <span>Example Accounts</span>
+                <ShieldCheck className="h-5 w-5 text-[#188038]" aria-hidden="true" />
+                <span>Privacy &amp; Community Circles</span>
               </h2>
-              <p className="text-xs text-[#5E433D]">
-                Test how Sunroom re-orders events for different Tampa Bay &amp; surrounding county residents, or log out to use the Sign In form.
+              <p className="text-sm text-[#5E433D]">
+                Your saved events and RSVPs default to <strong className="text-[#2A1512]">Private</strong>. Share individual pins with friends or groups anytime from <Link href="/my-stuff" className="font-semibold text-[#C93638] underline">My Stuff</Link> or <Link href="/social" className="font-semibold text-[#C93638] underline">Social</Link>.
               </p>
-
-              <div className="space-y-3">
-                {DEMO_ACCOUNTS.map((acc) => {
-                  const isCurrent = acc.user.id === activeUser.id;
-                  return (
-                    <div
-                      key={acc.username}
-                      className={`rounded-2xl border p-4 ${
-                        isCurrent
-                          ? "border-[#C93638] bg-[#FAF7F2]"
-                          : "border-[#E6DDD1] bg-[#FFFFFF]"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="font-serif text-base font-semibold text-[#2A1512]">
-                            {acc.user.name}
-                          </p>
-                          <p className="text-xs font-medium text-[#5E433D]">{acc.personaLabel}</p>
-                        </div>
-                        {isCurrent ? (
-                          <span className="rounded-full bg-[#C93638] px-2.5 py-0.5 text-[11px] font-semibold text-[#FAF7F2]">
-                            Active
-                          </span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              handleQuickFill(acc.username, acc.password);
-                              setNameInput(acc.user.name);
-                              setBioInput(acc.user.bio ?? "");
-                            }}
-                            className="rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
-                          >
-                            Switch
-                          </button>
-                        )}
-                      </div>
-                      <p className="mt-2 text-[11px] text-[#5E433D]">
-                        Login: <code>{acc.username}</code> · Pass: <code>{acc.password}</code>
-                      </p>
-                    </div>
-                  );
-                })}
+              <div className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4 text-xs text-[#5E433D]">
+                <p className="font-semibold text-[#2A1512]">Signed-In Profile</p>
+                <p className="mt-1">Username: <code>{activeUser.username ?? "neighbor"}</code></p>
+                {activeUser.email && <p className="mt-0.5">Email: <code>{activeUser.email}</code></p>}
               </div>
             </section>
           </div>
