@@ -30,7 +30,9 @@ export default function SocialPage() {
     pinToBoard,
     sendDirectMessage,
     refreshSocialState,
+    locale,
   } = useSunroom();
+  const es = locale === "es";
 
   const [refreshing, setRefreshing] = useState(false);
 
@@ -136,13 +138,15 @@ export default function SocialPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="editorial-panel mb-8 p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
-          Friends, Shared Boards &amp; Realtime DMs
+          {es ? "Amigos, Tableros Compartidos y Mensajes en Tiempo Real" : "Friends, Shared Boards & Realtime DMs"}
         </p>
         <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
-          Community Circles
+          {es ? "Círculos Comunitarios" : "Community Circles"}
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[#5E433D]">
-          Coordinate weekend volunteering, church picnics, and senior socials together. Only saves marked <strong className="text-[#2A1512]">Friends</strong> or <strong className="text-[#2A1512]">Group</strong> appear here—private saves remain hidden.
+          {es
+            ? "Coordina voluntariado, picnics y eventos sociales. Solo los guardados marcados como Amigos o Grupo aparecen aquí."
+            : "Coordinate weekend volunteering, church picnics, and senior socials together. Only saves marked Friends or Group appear here—private saves remain hidden."}
         </p>
       </div>
 
@@ -153,7 +157,7 @@ export default function SocialPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
                 <Users className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
-                <span>Neighbors &amp; Friends</span>
+                <span>{es ? "Vecinos y Amigos" : "Neighbors & Friends"}</span>
               </h2>
               <div className="flex items-center gap-2">
                 {incomingFriendRequests.length > 0 && (
@@ -173,7 +177,7 @@ export default function SocialPage() {
                   className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
-                  <span>Refresh</span>
+                  <span>{es ? "Actualizar" : "Refresh"}</span>
                 </button>
               </div>
             </div>
@@ -181,7 +185,7 @@ export default function SocialPage() {
             {(incomingFriendRequests.length > 0 || friendAcceptedNotifs.length > 0) && (
               <div className="mt-4 space-y-2 rounded-2xl border border-[#62C4DA]/50 bg-[#62C4DA]/15 p-3.5">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2A1512]">
-                  Friend Request Notifications
+                  {es ? "Notificaciones de Solicitud de Amistad" : "Friend Request Notifications"}
                 </p>
                 {incomingFriendRequests.map((req) => {
                   const sender = userMap.get(req.user_a);
@@ -192,7 +196,8 @@ export default function SocialPage() {
                     >
                       <div className="min-w-0">
                         <p className="text-xs font-semibold text-[#2A1512]">
-                          {sender?.name ?? "A neighbor"} sent you a friend request
+                          {sender?.name ?? (es ? "Un vecino" : "A neighbor")}{" "}
+                          {es ? "te envió una solicitud de amistad" : "sent you a friend request"}
                         </p>
                         {sender?.email && (
                           <p className="text-[11px] text-[#5E433D]">{sender.email}</p>
@@ -204,14 +209,14 @@ export default function SocialPage() {
                           onClick={() => acceptFriend(req.id)}
                           className="rounded-full bg-[#C93638] px-3 py-1 text-xs font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
                         >
-                          Accept
+                          {es ? "Aceptar" : "Accept"}
                         </button>
                         <button
                           type="button"
                           onClick={() => declineFriend(req.id)}
                           className="rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
                         >
-                          Decline
+                          {es ? "Rechazar" : "Decline"}
                         </button>
                       </div>
                     </div>
@@ -229,7 +234,7 @@ export default function SocialPage() {
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#5E433D] hover:text-[#2A1512]"
                     >
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Dismiss</span>
+                      <span>{es ? "Descartar" : "Dismiss"}</span>
                     </button>
                   </div>
                 ))}
@@ -252,7 +257,7 @@ export default function SocialPage() {
                   required
                   value={friendEmail}
                   onChange={(e) => setFriendEmail(e.target.value)}
-                  placeholder="Add friend by email or username..."
+                  placeholder={es ? "Agregar amigo por correo o usuario..." : "Add friend by email or username..."}
                   className="w-full rounded-full border border-[#D6C9B8] bg-[#FAF7F2] py-2 pl-9 pr-4 text-xs text-[#2A1512]"
                 />
               </div>
@@ -260,7 +265,7 @@ export default function SocialPage() {
                 type="submit"
                 className="rounded-full bg-[#C93638] px-4 py-2 text-xs font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
               >
-                Send Friend Request
+                {es ? "Enviar Solicitud" : "Send Friend Request"}
               </button>
             </form>
 

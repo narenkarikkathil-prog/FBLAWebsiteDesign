@@ -7,7 +7,8 @@ import type { SourceType } from "@/types/sunroom";
 import { CRISIS_HELPLINES } from "@/data/services.snapshot";
 
 export default function SourcesPage() {
-  const { events, services, syncedAt } = useSunroom();
+  const { events, services, syncedAt, locale } = useSunroom();
+  const es = locale === "es";
   const [sourceFilter, setSourceFilter] = useState<SourceType | "all">("all");
   const [query, setQuery] = useState("");
 
@@ -51,36 +52,46 @@ export default function SourcesPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <section className="editorial-panel mb-8 p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
-          FBLA Citations &amp; Media Attribution
+          {es ? "Citas FBLA y Atribución de Medios" : "FBLA Citations & Media Attribution"}
         </p>
         <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
-          Verified Event &amp; Art Sources
+          {es ? "Fuentes Verificadas de Eventos y Arte" : "Verified Event & Art Sources"}
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-[#5E433D]">
-          Every listing links directly to an official Tampa Bay &amp; surrounding 6-county community calendar, church site, senior center, support organization, library cooperative, or Ticketmaster venue. Snapshot synced:{" "}
+          {es
+            ? "Cada recurso enlaza directamente con un calendario oficial comunitario, iglesia, centro de adultos mayores, biblioteca o sede de Ticketmaster en 6 condados de Tampa Bay. Sincronizado: "
+            : "Every listing links directly to an official Tampa Bay & surrounding 6-county community calendar, church site, senior center, support organization, library cooperative, or Ticketmaster venue. Snapshot synced: "}
           <strong className="text-[#2A1512]">
-            {new Date(syncedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+            {new Date(syncedAt).toLocaleDateString(es ? "es-US" : "en-US", { month: "short", day: "numeric", year: "numeric" })}
           </strong>.
         </p>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-4">
           <div className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
-            <p className="text-xs font-semibold uppercase text-[#5E433D]">Total Cited Resources</p>
+            <p className="text-xs font-semibold uppercase text-[#5E433D]">
+              {es ? "Total de Recursos Citados" : "Total Cited Resources"}
+            </p>
             <p className="mt-1 font-serif text-3xl font-semibold text-[#C93638]">
               {events.length + services.length + CRISIS_HELPLINES.length}
             </p>
           </div>
           <div className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
-            <p className="text-xs font-semibold uppercase text-[#5E433D]">Hand-Curated Local</p>
+            <p className="text-xs font-semibold uppercase text-[#5E433D]">
+              {es ? "Curados Localmente" : "Hand-Curated Local"}
+            </p>
             <p className="mt-1 font-serif text-3xl font-semibold text-[#2A1512]">{counts.hand_curated}</p>
           </div>
           <div className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
-            <p className="text-xs font-semibold uppercase text-[#5E433D]">Library iCal Feeds</p>
+            <p className="text-xs font-semibold uppercase text-[#5E433D]">
+              {es ? "Calendarios iCal de Bibliotecas" : "Library iCal Feeds"}
+            </p>
             <p className="mt-1 font-serif text-3xl font-semibold text-[#2A1512]">{counts.ical}</p>
           </div>
           <div className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4">
-            <p className="text-xs font-semibold uppercase text-[#5E433D]">Custom SVG Artwork</p>
-            <p className="mt-1 font-serif text-3xl font-semibold text-[#2A1512]">8 / 8 Original</p>
+            <p className="text-xs font-semibold uppercase text-[#5E433D]">
+              {es ? "Ilustraciones SVG Originales" : "Custom SVG Artwork"}
+            </p>
+            <p className="mt-1 font-serif text-3xl font-semibold text-[#2A1512]">8 / 8 {es ? "Originales" : "Original"}</p>
           </div>
         </div>
 

@@ -14,7 +14,8 @@ interface EventPinCardProps {
 
 export function EventPinCard({ scored, rank }: EventPinCardProps) {
   const { event, score, friendsGoing } = scored;
-  const { getUserEventState, toggleStar, toggleBookmark, openEventModal } = useSunroom();
+  const { getUserEventState, toggleStar, toggleBookmark, openEventModal, locale } = useSunroom();
+  const es = locale === "es";
   const state = getUserEventState(event.id);
 
   const isStarred = state?.starred ?? false;
@@ -47,7 +48,7 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
             </span>
             {isTopMatch && (
               <span className="rounded-full bg-[#FFDE96]/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#2A1512]">
-                Top Match
+                {es ? "Mejor Opción" : "Top Match"}
               </span>
             )}
             {event.status !== "active" && (
@@ -132,7 +133,7 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
         <div className="flex items-center gap-1.5">
           {isSignedUp && (
             <span className="rounded-full bg-[#C93638] px-2.5 py-0.5 text-[11px] font-semibold text-[#FAF7F2]">
-              Going
+              {es ? "Asistiré" : "Going"}
             </span>
           )}
           {friendsGoing > 0 && (

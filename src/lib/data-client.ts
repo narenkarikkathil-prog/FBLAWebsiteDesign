@@ -257,6 +257,15 @@ export function switchDemoUser(userId: string): UserProfile {
   return found;
 }
 
+function postSocialSync(payload: Record<string, unknown>) {
+  if (typeof window === "undefined" || typeof fetch !== "function") return;
+  void fetch("/api/social/sync", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).catch(() => {});
+}
+
 export function getAllUserEvents(): UserEventState[] {
   return safeRead<UserEventState[]>(LS_KEYS.userEvents, DEMO_USER_EVENTS);
 }
@@ -295,6 +304,7 @@ export function upsertUserEvent(
   if (sb) {
     void sb.from("user_events").upsert(updated);
   }
+  postSocialSync({ action: "upsert_user_event", userEvent: updated });
   return next;
 }
 
@@ -670,6 +680,7 @@ export function createGroup(
         }
       });
   }
+  postSocialSync({ action: "create_group", group: newGroup });
 
   for (const memberId of uniqueMembers) {
     if (memberId !== creatorId) {
@@ -708,6 +719,7 @@ export function deleteGroup(groupId: string): {
   if (sb && isUuid(groupId)) {
     void sb.from("groups").delete().eq("id", groupId);
   }
+  postSocialSync({ action: "delete_group", groupId });
 
   return { groups: nextGroups, boards: nextBoards, userEvents: nextUserEvents };
 }
@@ -744,6 +756,7 @@ export function createBoard(
       created_by: isUuid(creatorId) ? creatorId : null,
     });
   }
+  postSocialSync({ action: "create_board", board: newBoard });
   return next;
 }
 
@@ -765,6 +778,7 @@ export function deleteBoard(boardId: string, requesterId: string): EventBoard[] 
   if (sb && isUuid(boardId)) {
     void sb.from("boards").delete().eq("id", boardId);
   }
+  postSocialSync({ action: "delete_board", boardId });
   return next;
 }
 
@@ -791,6 +805,10 @@ export function addEventToBoard(boardId: string, eventId: string, userId: string
       created_at: now,
     });
   }
+  postSocialSync({
+    action: "pin_to_board",
+    boardItem: { board_id: boardId, event_id: eventId, added_by: userId, note, created_at: now },
+  });
   return next;
 }
 
@@ -805,7 +823,7 @@ export async function sendMessage(
   sharedEventId?: string | null,
 ): Promise<DirectMessage[]> {
   const msg: DirectMessage = {
-    id: `msg-${Date.now()}`,
+    id: generateUuid(),
     from_user: fromUser,
     to_user: toUser,
     text,
@@ -815,6 +833,7 @@ export async function sendMessage(
   const current = getMessages();
   const next = [...current, msg];
   safeWrite(LS_KEYS.messages, next);
+  postSocialSync({ action: "send_message", message: msg });
 
   const sb = getSupabaseClient();
   if (sb) {
@@ -1162,41 +1181,101 @@ export async function sendFriendRequestByEmailAsync(
 
 export async function loadRemoteSocialState(
   userId: string,
-): Promise<{ friendships: Friendship[]; notifications: UserNotification[] }> {
+): Promise<{
+  friendships: Friendship[];
+  notifications: UserNotification[];
+  groups: CommunityGroup[];
+  boards: EventBoard[];
+  messages: DirectMessage[];
+  userEvents: UserEventState[];
+}> {
   const localFriendships = getFriendships();
   const localNotifs = getUserNotifications(userId);
+  const localGroups = getGroups();
+  const localBoards = getBoards();
+  const localMessages = getMessages();
+  const localUserEvents = getAllUserEvents();
+
   if (!isUuid(userId) || typeof window === "undefined") {
-    return { friendships: localFriendships, notifications: localNotifs };
+    return {
+      friendships: localFriendships,
+      notifications: localNotifs,
+      groups: localGroups,
+      boards: localBoards,
+      messages: localMessages,
+      userEvents: localUserEvents,
+    };
   }
 
   try {
     const resp = await fetch(`/api/social/sync?userId=${encodeURIComponent(userId)}`);
     if (!resp.ok) {
-      return { friendships: localFriendships, notifications: localNotifs };
+      return {
+        friendships: localFriendships,
+        notifications: localNotifs,
+        groups: localGroups,
+        boards: localBoards,
+        messages: localMessages,
+        userEvents: localUserEvents,
+      };
     }
     const data = (await resp.json()) as {
       friendships?: Friendship[];
       notifications?: UserNotification[];
+      groups?: CommunityGroup[];
+      boards?: EventBoard[];
+      messages?: DirectMessage[];
+      userEvents?: UserEventState[];
     };
 
-    const fMap = new Map<string, Friendship>();
-    for (const f of localFriendships) fMap.set(f.id, f);
-    for (const f of data.friendships ?? []) fMap.set(f.id, f);
-    const mergedFriendships = Array.from(fMap.values());
+    // Trust remote friendships from Supabase so unfriending on one side removes it on the other side
+    const otherUserFriendships = localFriendships.filter(
+      (f) => f.user_a !== userId && f.user_b !== userId,
+    );
+    const remoteFriendships = data.friendships ?? [];
+    const mergedFriendships = [...otherUserFriendships, ...remoteFriendships];
     safeWrite(LS_KEYS.friendships, mergedFriendships);
 
     // Trust remote notifications from Supabase so dismissed/accepted notifications don't reappear on refresh
     const remoteNotifs = (data.notifications ?? []).sort(
       (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
     );
-
     const allStoredNotifs = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
     const otherNotifs = allStoredNotifs.filter((n) => n.recipient_user_id !== userId);
     safeWrite(LS_KEYS.notifications, [...remoteNotifs, ...otherNotifs]);
 
-    return { friendships: mergedFriendships, notifications: remoteNotifs };
+    const remoteGroups = data.groups ?? [];
+    safeWrite(LS_KEYS.groups, remoteGroups);
+
+    const remoteBoards = data.boards ?? [];
+    safeWrite(LS_KEYS.boards, remoteBoards);
+
+    const remoteMessages = data.messages ?? [];
+    safeWrite(LS_KEYS.messages, remoteMessages);
+
+    const ueMap = new Map<string, UserEventState>();
+    for (const ue of localUserEvents) ueMap.set(`${ue.user_id}|${ue.event_id}`, ue);
+    for (const ue of data.userEvents ?? []) ueMap.set(`${ue.user_id}|${ue.event_id}`, ue);
+    const mergedUserEvents = Array.from(ueMap.values());
+    safeWrite(LS_KEYS.userEvents, mergedUserEvents);
+
+    return {
+      friendships: mergedFriendships,
+      notifications: remoteNotifs,
+      groups: remoteGroups,
+      boards: remoteBoards,
+      messages: remoteMessages,
+      userEvents: mergedUserEvents,
+    };
   } catch {
-    return { friendships: localFriendships, notifications: localNotifs };
+    return {
+      friendships: localFriendships,
+      notifications: localNotifs,
+      groups: localGroups,
+      boards: localBoards,
+      messages: localMessages,
+      userEvents: localUserEvents,
+    };
   }
 }
 

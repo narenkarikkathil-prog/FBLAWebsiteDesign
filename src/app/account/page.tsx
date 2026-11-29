@@ -23,7 +23,9 @@ export default function AccountPage() {
     logout,
     updateProfile,
     setOnboardingOpen,
+    locale,
   } = useSunroom();
+  const es = locale === "es";
 
   const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
 
@@ -161,12 +163,22 @@ export default function AccountPage() {
             </div>
 
             <h1 className="mt-2 font-serif text-3xl font-semibold text-[#2A1512]">
-              {authMode === "signin" ? "Sign in to Sunroom" : "Create your Sunroom account"}
+              {authMode === "signin"
+                ? es
+                  ? "Iniciar sesión en Sunroom"
+                  : "Sign in to Sunroom"
+                : es
+                  ? "Crea tu cuenta de Sunroom"
+                  : "Create your Sunroom account"}
             </h1>
             <p className="mt-2 text-sm text-[#5E433D]">
               {authMode === "signin"
-                ? "Sign in to personalize your 6-county Tampa Bay feed, save private RSVPs, and message group boards."
-                : "Join neighbors across 6 Tampa Bay counties, connect with friends by email, and organize shared event boards."}
+                ? es
+                  ? "Inicia sesión para personalizar tu calendario en 6 condados, guardar eventos en privado y enviar mensajes."
+                  : "Sign in to personalize your 6-county Tampa Bay feed, save private RSVPs, and message group boards."
+                : es
+                  ? "Únete a vecinos en 6 condados de Tampa Bay, conecta con amigos y organiza tableros compartidos."
+                  : "Join neighbors across 6 Tampa Bay counties, connect with friends by email, and organize shared event boards."}
             </p>
 
             {authMode === "signin" ? (

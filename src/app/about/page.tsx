@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Activity, CheckCircle2, Eye, Layers, ShieldCheck } from "lucide-react";
 import { getAnalyticsSnapshot } from "@/lib/analytics";
+import { useSunroom } from "@/context/SunroomContext";
 import type { AnalyticsSnapshot } from "@/types/sunroom";
 
 const CONTRAST_PAIRS = [
@@ -14,6 +15,8 @@ const CONTRAST_PAIRS = [
 ];
 
 export default function AboutAndMetricsPage() {
+  const { locale } = useSunroom();
+  const es = locale === "es";
   const [metrics, setMetrics] = useState<AnalyticsSnapshot | null>(null);
 
   useEffect(() => {
@@ -45,13 +48,15 @@ export default function AboutAndMetricsPage() {
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6">
       <section className="editorial-panel p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
-          FBLA 2026–2027 Evidence, Accessibility &amp; Telemetry
+          {es ? "Evidencia FBLA 2026–2027, Accesibilidad y Telemetría" : "FBLA 2026–2027 Evidence, Accessibility & Telemetry"}
         </p>
         <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
-          Planning Rationale &amp; Website Success Metrics
+          {es ? "Planificación y Métricas de Éxito del Sitio" : "Planning Rationale & Website Success Metrics"}
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-[#5E433D]">
-          Built by our 3-member FBLA chapter team for Tampa Bay &amp; surrounding 6 counties in Florida (Pasco, Hillsborough, Pinellas, Hernando, Polk, and Manatee). Below is our evidence-backed design rationale, WCAG contrast verification, and live interactive product analytics.
+          {es
+            ? "Desarrollado por nuestro equipo de FBLA para Tampa Bay y 6 condados cercanos de Florida. Aquí presentamos la base de diseño, verificación WCAG y analíticas en vivo."
+            : "Built by our 3-member FBLA chapter team for Tampa Bay & surrounding 6 counties in Florida (Pasco, Hillsborough, Pinellas, Hernando, Polk, and Manatee). Below is our evidence-backed design rationale, WCAG contrast verification, and live interactive product analytics."}
         </p>
       </section>
 
@@ -59,10 +64,10 @@ export default function AboutAndMetricsPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
             <Activity className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
-            <span>Live Website Engagement Metrics</span>
+            <span>{es ? "Métricas de Participación en Vivo" : "Live Website Engagement Metrics"}</span>
           </h2>
           <span className="rounded-full bg-[#FFDE96]/60 px-3 py-1 text-xs font-semibold text-[#2A1512]">
-            Live session telemetry
+            {es ? "Telemetría de sesión en vivo" : "Live session telemetry"}
           </span>
         </div>
 

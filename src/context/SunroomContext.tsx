@@ -233,6 +233,10 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
               void loadRemoteSocialState(realId).then((social) => {
                 setFriendships(social.friendships);
                 setUserNotifications(social.notifications);
+                setGroups(social.groups);
+                setBoards(social.boards);
+                setMessages(social.messages);
+                setUserEvents(social.userEvents);
               });
             }
           })
@@ -241,6 +245,10 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
         void loadRemoteSocialState(user.id).then((social) => {
           setFriendships(social.friendships);
           setUserNotifications(social.notifications);
+          setGroups(social.groups);
+          setBoards(social.boards);
+          setMessages(social.messages);
+          setUserEvents(social.userEvents);
         });
       }
     }
@@ -494,8 +502,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setUserNotifications(getUserNotifications(res.user.id));
     void loadSupabaseUsers().then((users) => setDemoUsers(users));
     void loadRemoteSocialState(res.user.id).then((social) => {
-      setFriendships(social.friendships);
-      setUserNotifications(social.notifications);
+      applyRemoteSocial(social);
     });
     return { ok: true };
   }, []);
@@ -519,8 +526,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
       setUserNotifications(getUserNotifications(res.user.id));
       void loadSupabaseUsers().then((users) => setDemoUsers(users));
       void loadRemoteSocialState(res.user.id).then((social) => {
-        setFriendships(social.friendships);
-        setUserNotifications(social.notifications);
+        applyRemoteSocial(social);
       });
       return { ok: true, needsEmailConfirm: res.needsEmailConfirm };
     },
@@ -614,15 +620,26 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     [activeUser.id, userEvents, friendships, groups],
   );
 
+  const applyRemoteSocial = useCallback(
+    (social: Awaited<ReturnType<typeof loadRemoteSocialState>>) => {
+      setFriendships(social.friendships);
+      setUserNotifications(social.notifications);
+      setGroups(social.groups);
+      setBoards(social.boards);
+      setMessages(social.messages);
+      setUserEvents(social.userEvents);
+    },
+    [],
+  );
+
   const refreshSocialState = useCallback(async () => {
     const users = await loadSupabaseUsers();
     setDemoUsers(users);
     if (isAuthenticated && activeUser.id !== "guest") {
       const social = await loadRemoteSocialState(activeUser.id);
-      setFriendships(social.friendships);
-      setUserNotifications(social.notifications);
+      applyRemoteSocial(social);
     }
-  }, [isAuthenticated, activeUser.id]);
+  }, [isAuthenticated, activeUser.id, applyRemoteSocial]);
 
   const addFriend = useCallback(
     (targetUserId: string) => {

@@ -22,8 +22,10 @@ export default function MyStuffPage() {
     toggleBookmark,
     setSignedUp,
     setVisibility,
+    locale,
     t,
   } = useSunroom();
+  const es = locale === "es";
 
   const [tab, setTab] = useState<StuffTab>("signed_up");
   const [confirmPromptId, setConfirmPromptId] = useState<string | null>(null);
@@ -112,9 +114,9 @@ export default function MyStuffPage() {
         >
           {(
             [
-              { key: "signed_up", label: "Signed Up", count: counts.signed_up, icon: CheckCircle2 },
-              { key: "starred", label: "Starred", count: counts.starred, icon: Star },
-              { key: "bookmarked", label: "Bookmarked", count: counts.bookmarked, icon: Bookmark },
+              { key: "signed_up", label: es ? "Inscritos" : "Signed Up", count: counts.signed_up, icon: CheckCircle2 },
+              { key: "starred", label: es ? "Destacados" : "Starred", count: counts.starred, icon: Star },
+              { key: "bookmarked", label: es ? "Guardados" : "Bookmarked", count: counts.bookmarked, icon: Bookmark },
             ] as const
           ).map(({ key, label, count, icon: Icon }) => {
             const active = tab === key;
@@ -152,23 +154,27 @@ export default function MyStuffPage() {
         {visibleList.length === 0 ? (
           <div className="editorial-panel p-12 text-center">
             <h2 className="font-serif text-2xl font-semibold text-[#C93638]">
-              Nothing in {tab === "signed_up" ? "Signed Up" : tab === "starred" ? "Starred" : "Bookmarked"} yet
+              {es
+                ? `Aún no hay nada en ${tab === "signed_up" ? "Inscritos" : tab === "starred" ? "Destacados" : "Guardados"}`
+                : `Nothing in ${tab === "signed_up" ? "Signed Up" : tab === "starred" ? "Starred" : "Bookmarked"} yet`}
             </h2>
             <p className="mt-2 text-sm text-[#5E433D]">
-              Explore the 6-county Tampa Bay feed or map to star, bookmark, or confirm your sign-ups.
+              {es
+                ? "Explora los eventos en los 6 condados de Tampa Bay o el mapa para guardar o confirmar inscripciones."
+                : "Explore the 6-county Tampa Bay feed or map to star, bookmark, or confirm your sign-ups."}
             </p>
             <div className="mt-5 flex justify-center gap-3">
               <Link
                 href="/"
                 className="rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2]"
               >
-                Browse Discover Feed
+                {es ? "Explorar Eventos" : "Browse Discover Feed"}
               </Link>
               <Link
                 href="/map"
                 className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-5 py-2 text-sm font-semibold text-[#2A1512]"
               >
-                Open Map
+                {es ? "Abrir Mapa" : "Open Map"}
               </Link>
             </div>
           </div>

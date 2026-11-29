@@ -22,7 +22,8 @@ const DynamicDiscoveryMap = dynamic(
 type DatePreset = "all" | "today" | "7d" | "30d" | "custom";
 
 export default function MapDiscoveryPage() {
-  const { events, services, openEventModal } = useSunroom();
+  const { events, services, openEventModal, locale } = useSunroom();
+  const es = locale === "es";
 
   const [viewMode, setViewMode] = useState<"map" | "list">("map");
   const [showServices, setShowServices] = useState(true);
@@ -80,13 +81,15 @@ export default function MapDiscoveryPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
-              OpenStreetMap + Marker Clustering
+              OpenStreetMap + {es ? "Agrupación de Marcadores" : "Marker Clustering"}
             </p>
             <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
-              Neighborhood Map
+              {es ? "Mapa Vecinal" : "Neighborhood Map"}
             </h1>
             <p className="mt-1 text-sm text-[#5E433D]">
-              Explore {filteredEvents.length} events and {filteredServices.length} ongoing services across 6 Tampa Bay &amp; surrounding counties.
+              {es
+                ? `Explora ${filteredEvents.length} eventos y ${filteredServices.length} servicios continuos en 6 condados de Tampa Bay.`
+                : `Explore ${filteredEvents.length} events and ${filteredServices.length} ongoing services across 6 Tampa Bay & surrounding counties.`}
             </p>
           </div>
 
@@ -101,7 +104,13 @@ export default function MapDiscoveryPage() {
                   : "border-[#D6C9B8] bg-[#FFFFFF] text-[#2A1512]"
               }`}
             >
-              {showServices ? "Showing Ongoing Services" : "Show Ongoing Services"}
+              {es
+                ? showServices
+                  ? "Mostrando Servicios Continuos"
+                  : "Mostrar Servicios Continuos"
+                : showServices
+                  ? "Showing Ongoing Services"
+                  : "Show Ongoing Services"}
             </button>
             <div className="inline-flex rounded-full border border-[#D6C9B8] bg-[#FAF7F2] p-1">
             <button
@@ -113,7 +122,7 @@ export default function MapDiscoveryPage() {
               }`}
             >
               <MapIcon className="h-4 w-4" aria-hidden="true" />
-              <span>Map View</span>
+              <span>{es ? "Vista de Mapa" : "Map View"}</span>
             </button>
             <button
               type="button"
@@ -124,7 +133,7 @@ export default function MapDiscoveryPage() {
               }`}
             >
               <List className="h-4 w-4" aria-hidden="true" />
-              <span>List View</span>
+              <span>{es ? "Vista de Lista" : "List View"}</span>
             </button>
           </div>
           </div>
