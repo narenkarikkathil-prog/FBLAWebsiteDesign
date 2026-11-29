@@ -593,7 +593,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
 
   const addFriend = useCallback(
     (targetUserId: string) => {
-      const res = sendFriendRequestById(activeUser, targetUserId);
+      const res = sendFriendRequestById(activeUser, targetUserId, demoUsers);
       if (!res.ok || !res.friendships || !res.targetUser) {
         return { ok: false, error: res.error ?? "Could not send friend request." };
       }
@@ -605,7 +605,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
           : `Friend request sent to ${res.targetUser.name}. They received a notification!`,
       };
     },
-    [activeUser],
+    [activeUser, demoUsers],
   );
 
   const sendFriendRequest = useCallback(

@@ -252,6 +252,17 @@ describe("Board Ownership & Friend Request System", () => {
 
     const declined = declineFriendRequest(req.friendships![0].id);
     expect(declined).toHaveLength(0);
+
+    // Also supports knownUsers loaded remotely from Supabase (not in localStorage)
+    const remoteUser = {
+      ...recipient,
+      id: "99999999-9999-4999-8999-999999999999",
+      email: "remote@example.com",
+      name: "Remote Neighbor",
+    };
+    const remoteReq = sendFriendRequestById(sender, remoteUser.id, [remoteUser]);
+    expect(remoteReq.ok).toBe(true);
+    expect(remoteReq.targetUser?.id).toBe(remoteUser.id);
   });
 });
 

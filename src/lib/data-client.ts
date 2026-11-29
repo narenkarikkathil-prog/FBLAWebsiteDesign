@@ -505,8 +505,11 @@ function sendFriendRequestToTarget(
 export function sendFriendRequestById(
   sender: UserProfile,
   targetUserId: string,
+  knownUsers: UserProfile[] = [],
 ): { ok: boolean; friendships?: Friendship[]; targetUser?: UserProfile; error?: string; autoAccepted?: boolean } {
-  const target = getAllUsers().find((u) => u.id === targetUserId);
+  const target =
+    knownUsers.find((u) => u.id === targetUserId) ??
+    getAllUsers().find((u) => u.id === targetUserId);
   if (!target) {
     return { ok: false, error: "Could not find that neighbor's account." };
   }
@@ -580,6 +583,13 @@ export function declineFriendRequest(friendshipId: string): Friendship[] {
   if (sb && isUuid(friendshipId)) {
     void sb.from("friendships").delete().eq("id", friendshipId);
   }
+  if (typeof window !== "undefined" && isUuid(friendshipId) && typeof fetch === "function") {
+    void fetch("/api/social/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "decline_friendship", friendshipId }),
+    }).catch(() => {});
+  }
   return next;
 }
 
@@ -596,6 +606,13 @@ export function unfriendUser(userA: string, userB: string): Friendship[] {
   const sb = getSupabaseClient();
   if (sb && isUuid(removed?.id)) {
     void sb.from("friendships").delete().eq("id", removed.id);
+  }
+  if (typeof window !== "undefined" && isUuid(userA) && isUuid(userB) && typeof fetch === "function") {
+    void fetch("/api/social/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "unfriend", userA, userB }),
+    }).catch(() => {});
   }
   return next;
 }
