@@ -371,6 +371,13 @@ export function addUserNotification(notif: Omit<UserNotification, "id" | "read" 
       read: false,
       created_at: newNotif.created_at,
     });
+    if (typeof window !== "undefined") {
+      void fetch("/api/social/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "create_notification", notification: newNotif }),
+      }).catch(() => {});
+    }
   }
 
   return next.filter((n) => n.recipient_user_id === notif.recipient_user_id);
@@ -473,6 +480,13 @@ function sendFriendRequestToTarget(
       user_b: target.id,
       status: "pending",
     });
+    if (typeof window !== "undefined") {
+      void fetch("/api/social/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "create_friendship", friendship: newFriendship }),
+      }).catch(() => {});
+    }
   }
 
   addUserNotification({
@@ -533,6 +547,13 @@ export function acceptFriendRequest(friendshipId: string, accepter: UserProfile)
   const sb = getSupabaseClient();
   if (sb && isUuid(friendshipId)) {
     void sb.from("friendships").update({ status: "accepted" }).eq("id", friendshipId);
+    if (typeof window !== "undefined") {
+      void fetch("/api/social/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "accept_friendship", friendshipId }),
+      }).catch(() => {});
+    }
   }
 
   if (target) {
@@ -1087,6 +1108,48 @@ export async function sendFriendRequestByEmailAsync(
   }
 
   return localRes;
+}
+
+export async function loadRemoteSocialState(
+  userId: string,
+): Promise<{ friendships: Friendship[]; notifications: UserNotification[] }> {
+  const localFriendships = getFriendships();
+  const localNotifs = getUserNotifications(userId);
+  if (!isUuid(userId) || typeof window === "undefined") {
+    return { friendships: localFriendships, notifications: localNotifs };
+  }
+
+  try {
+    const resp = await fetch(`/api/social/sync?userId=${encodeURIComponent(userId)}`);
+    if (!resp.ok) {
+      return { friendships: localFriendships, notifications: localNotifs };
+    }
+    const data = (await resp.json()) as {
+      friendships?: Friendship[];
+      notifications?: UserNotification[];
+    };
+
+    const fMap = new Map<string, Friendship>();
+    for (const f of localFriendships) fMap.set(f.id, f);
+    for (const f of data.friendships ?? []) fMap.set(f.id, f);
+    const mergedFriendships = Array.from(fMap.values());
+    safeWrite(LS_KEYS.friendships, mergedFriendships);
+
+    const nMap = new Map<string, UserNotification>();
+    for (const n of localNotifs) nMap.set(n.id, n);
+    for (const n of data.notifications ?? []) nMap.set(n.id, n);
+    const mergedNotifs = Array.from(nMap.values()).sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    );
+
+    const allStoredNotifs = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
+    const otherNotifs = allStoredNotifs.filter((n) => n.recipient_user_id !== userId);
+    safeWrite(LS_KEYS.notifications, [...mergedNotifs, ...otherNotifs]);
+
+    return { friendships: mergedFriendships, notifications: mergedNotifs };
+  } catch {
+    return { friendships: localFriendships, notifications: localNotifs };
+  }
 }
 
 export async function signOutSupabase(): Promise<void> {

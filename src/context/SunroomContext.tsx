@@ -47,6 +47,7 @@ import {
   getUserNotifications,
   isSessionLoggedOut,
   loadEvents,
+  loadRemoteSocialState,
   loadSupabaseUsers,
   markNotificationRead,
   registerAccount,
@@ -218,6 +219,12 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     void loadSupabaseUsers().then((users) => {
       setDemoUsers(users);
     });
+    if (!loggedOut && user.id !== "guest") {
+      void loadRemoteSocialState(user.id).then((social) => {
+        setFriendships(social.friendships);
+        setUserNotifications(social.notifications);
+      });
+    }
   }, []);
 
   // Optional Supabase Realtime subscription for DMs & Notifications
@@ -467,6 +474,10 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setDismissedAlerts(getDismissedAlerts(res.user.id));
     setUserNotifications(getUserNotifications(res.user.id));
     void loadSupabaseUsers().then((users) => setDemoUsers(users));
+    void loadRemoteSocialState(res.user.id).then((social) => {
+      setFriendships(social.friendships);
+      setUserNotifications(social.notifications);
+    });
     return { ok: true };
   }, []);
 
