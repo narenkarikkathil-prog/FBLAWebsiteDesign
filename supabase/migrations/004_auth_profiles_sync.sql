@@ -55,3 +55,25 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_auth_user();
+
+-- Backfill existing auth.users who signed up before this trigger was added
+insert into public.users (id, email, name, username, avatar_color, age_range, interests, onboarding_completed)
+select
+  u.id,
+  lower(u.email),
+  coalesce(nullif(u.raw_user_meta_data->>'name', ''), split_part(coalesce(u.email, 'Neighbor'), '@', 1)),
+  lower(coalesce(
+    u.raw_user_meta_data->>'username',
+    regexp_replace(split_part(coalesce(u.email, 'neighbor'), '@', 1), '[^a-zA-Z0-9_]', '_', 'g')
+      || '_' || substr(replace(u.id::text, '-', ''), 1, 4)
+  )),
+  coalesce(u.raw_user_meta_data->>'avatar_color', '#FA855A'),
+  coalesce(u.raw_user_meta_data->>'age_range', 'prefer_not_to_say'),
+  array['food', 'music']::text[],
+  true
+from auth.users u
+on conflict (id) do update
+set
+  email = excluded.email,
+  username = coalesce(public.users.username, excluded.username),
+  updated_at = now();

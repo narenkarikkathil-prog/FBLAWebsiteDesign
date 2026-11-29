@@ -1045,24 +1045,48 @@ export async function sendFriendRequestByEmailAsync(
   if (localRes.ok) return localRes;
 
   const clean = emailOrUsername.trim().toLowerCase();
+  if (!clean) return localRes;
+
   const sb = getSupabaseClient();
-  if (!sb || !clean) return localRes;
+  if (sb) {
+    try {
+      const { data: byEmail } = await sb
+        .from("users")
+        .select("*")
+        .ilike("email", clean)
+        .maybeSingle();
+
+      if (byEmail) {
+        return sendFriendRequestToTarget(sender, mapSupabaseRowToUserProfile(byEmail as Record<string, unknown>));
+      }
+
+      const { data: byUsername, error: usernameErr } = await sb
+        .from("users")
+        .select("*")
+        .ilike("username", clean)
+        .maybeSingle();
+
+      if (!usernameErr && byUsername) {
+        return sendFriendRequestToTarget(sender, mapSupabaseRowToUserProfile(byUsername as Record<string, unknown>));
+      }
+    } catch {
+      // Fall through to server lookup
+    }
+  }
 
   try {
-    const { data, error } = await sb
-      .from("users")
-      .select("*")
-      .or(`email.ilike.${clean},username.ilike.${clean}`)
-      .maybeSingle();
-
-    if (error || !data) {
-      return localRes;
+    const resp = await fetch(`/api/users/lookup?q=${encodeURIComponent(clean)}`);
+    if (resp.ok) {
+      const payload = (await resp.json()) as { user?: Record<string, unknown> | null };
+      if (payload.user) {
+        return sendFriendRequestToTarget(sender, mapSupabaseRowToUserProfile(payload.user));
+      }
     }
-    const target = mapSupabaseRowToUserProfile(data as Record<string, unknown>);
-    return sendFriendRequestToTarget(sender, target);
   } catch {
-    return localRes;
+    // Offline fallback
   }
+
+  return localRes;
 }
 
 export async function signOutSupabase(): Promise<void> {
