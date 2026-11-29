@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Bell, Calendar, Check, Mail, MessageCircle, Plus, RefreshCw, Send, Trash2, UserCheck, UserMinus, Users } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { filterVisibleUserEventsForViewer } from "@/lib/data-client";
@@ -35,6 +35,8 @@ export default function SocialPage() {
   const es = locale === "es";
 
   const [refreshing, setRefreshing] = useState(false);
+  const dmScrollRef = useRef<HTMLDivElement>(null);
+  const prevThreadCountRef = useRef(0);
 
   useEffect(() => {
     void refreshSocialState();
@@ -105,6 +107,17 @@ export default function SocialPage() {
         (m.from_user === activeChatPeerId && m.to_user === activeUser.id),
     );
   }, [messages, activeUser.id, activeChatPeerId]);
+
+  useEffect(() => {
+    const el = dmScrollRef.current;
+    if (!el) return;
+    const isNewMessage = threadMessages.length > prevThreadCountRef.current;
+    prevThreadCountRef.current = threadMessages.length;
+    el.scrollTo({
+      top: el.scrollHeight,
+      behavior: isNewMessage ? "smooth" : "auto",
+    });
+  }, [threadMessages.length, activeChatPeerId]);
 
   const getFriendship = (peerId: string) =>
     friendships.find(
@@ -637,10 +650,12 @@ export default function SocialPage() {
         <section className="editorial-panel flex flex-col p-6 sm:p-7 lg:col-span-5">
           <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
             <MessageCircle className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
-            <span>Direct Messages</span>
+            <span>{es ? "Mensajes Directos" : "Direct Messages"}</span>
           </h2>
           <p className="mt-1 text-xs text-[#5E433D]">
-            Supabase Realtime messaging with inline shared event cards.
+            {es
+              ? "Mensajería en tiempo real con tarjetas de eventos compartidas."
+              : "Supabase Realtime messaging with inline shared event cards."}
           </p>
 
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Choose neighbor conversation">
@@ -664,7 +679,10 @@ export default function SocialPage() {
             })}
           </div>
 
-          <div className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4 max-h-[420px]">
+          <div
+            ref={dmScrollRef}
+            className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4 max-h-[420px]"
+          >
             {threadMessages.length === 0 ? (
               <p className="text-xs text-[#5E433D]">
                 Say hello and share a local event pin!
