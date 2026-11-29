@@ -404,6 +404,13 @@ export function dismissUserNotification(userId: string, notifId: string): UserNo
   if (sb && isUuid(notifId)) {
     void sb.from("user_notifications").delete().eq("id", notifId);
   }
+  if (typeof window !== "undefined" && isUuid(notifId) && typeof fetch === "function") {
+    void fetch("/api/social/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "dismiss_notification", notificationId: notifId }),
+    }).catch(() => {});
+  }
   return next.filter((n) => n.recipient_user_id === userId);
 }
 
@@ -1060,19 +1067,45 @@ export async function authenticateAccountAsync(
 
 export async function loadSupabaseUsers(): Promise<UserProfile[]> {
   const local = getAllUsers();
+  let remoteUsers: UserProfile[] = [];
+
   const sb = getSupabaseClient();
-  if (!sb) return local;
-  try {
-    const { data, error } = await sb.from("users").select("*").limit(100);
-    if (error || !data) return local;
-    const remoteUsers = data.map((r) => mapSupabaseRowToUserProfile(r as Record<string, unknown>));
-    const byId = new Map<string, UserProfile>();
-    for (const u of local) byId.set(u.id, u);
-    for (const u of remoteUsers) byId.set(u.id, u);
-    return Array.from(byId.values());
-  } catch {
-    return local;
+  if (sb) {
+    try {
+      const { data, error } = await sb.from("users").select("*").limit(100);
+      if (!error && data && data.length > 0) {
+        remoteUsers = data.map((r) => mapSupabaseRowToUserProfile(r as Record<string, unknown>));
+      }
+    } catch {
+      // Fall back to /api/social/sync
+    }
   }
+
+  if (remoteUsers.length === 0 && typeof window !== "undefined") {
+    try {
+      const resp = await fetch("/api/social/sync");
+      if (resp.ok) {
+        const payload = (await resp.json()) as { users?: Record<string, unknown>[] };
+        if (Array.isArray(payload.users)) {
+          remoteUsers = payload.users.map((r) => mapSupabaseRowToUserProfile(r));
+        }
+      }
+    } catch {
+      // Offline fallback
+    }
+  }
+
+  // Deduplicate by email (preferring UUID records from Supabase over legacy local IDs)
+  const byKey = new Map<string, UserProfile>();
+  for (const u of local) {
+    const key = u.email ? `email:${u.email.toLowerCase()}` : `id:${u.id}`;
+    byKey.set(key, u);
+  }
+  for (const u of remoteUsers) {
+    const key = u.email ? `email:${u.email.toLowerCase()}` : `id:${u.id}`;
+    byKey.set(key, u);
+  }
+  return Array.from(byKey.values());
 }
 
 export async function sendFriendRequestByEmailAsync(
@@ -1152,18 +1185,16 @@ export async function loadRemoteSocialState(
     const mergedFriendships = Array.from(fMap.values());
     safeWrite(LS_KEYS.friendships, mergedFriendships);
 
-    const nMap = new Map<string, UserNotification>();
-    for (const n of localNotifs) nMap.set(n.id, n);
-    for (const n of data.notifications ?? []) nMap.set(n.id, n);
-    const mergedNotifs = Array.from(nMap.values()).sort(
+    // Trust remote notifications from Supabase so dismissed/accepted notifications don't reappear on refresh
+    const remoteNotifs = (data.notifications ?? []).sort(
       (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
     );
 
     const allStoredNotifs = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
     const otherNotifs = allStoredNotifs.filter((n) => n.recipient_user_id !== userId);
-    safeWrite(LS_KEYS.notifications, [...mergedNotifs, ...otherNotifs]);
+    safeWrite(LS_KEYS.notifications, [...remoteNotifs, ...otherNotifs]);
 
-    return { friendships: mergedFriendships, notifications: mergedNotifs };
+    return { friendships: mergedFriendships, notifications: remoteNotifs };
   } catch {
     return { friendships: localFriendships, notifications: localNotifs };
   }

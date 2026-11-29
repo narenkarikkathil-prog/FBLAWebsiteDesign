@@ -14,13 +14,18 @@ function getAdminClient() {
 
 export async function GET(req: NextRequest) {
   const userId = req.nextUrl.searchParams.get("userId")?.trim() ?? "";
-  if (!UUID_REGEX.test(userId)) {
-    return NextResponse.json({ friendships: [], notifications: [] });
-  }
-
   const admin = getAdminClient();
   if (!admin) {
-    return NextResponse.json({ friendships: [], notifications: [] });
+    return NextResponse.json({ friendships: [], notifications: [], users: [] });
+  }
+
+  const { data: users } = await admin
+    .from("users")
+    .select("id, name, username, email, bio, avatar_color, age_range, interests, hobbies, audience_tags, access_needs, onboarding_completed")
+    .limit(100);
+
+  if (!UUID_REGEX.test(userId)) {
+    return NextResponse.json({ friendships: [], notifications: [], users: users ?? [] });
   }
 
   const [{ data: friendships }, { data: notifications }] = await Promise.all([
@@ -38,6 +43,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     friendships: friendships ?? [],
     notifications: notifications ?? [],
+    users: users ?? [],
   });
 }
 
@@ -84,9 +90,23 @@ export async function POST(req: NextRequest) {
         );
       }
     } else if (body.action === "accept_friendship" && body.friendshipId && UUID_REGEX.test(body.friendshipId)) {
-      await admin.from("friendships").update({ status: "accepted" }).eq("id", body.friendshipId);
+      await Promise.all([
+        admin.from("friendships").update({ status: "accepted" }).eq("id", body.friendshipId),
+        admin
+          .from("user_notifications")
+          .delete()
+          .eq("related_id", body.friendshipId)
+          .eq("type", "friend_request"),
+      ]);
     } else if (body.action === "decline_friendship" && body.friendshipId && UUID_REGEX.test(body.friendshipId)) {
-      await admin.from("friendships").delete().eq("id", body.friendshipId);
+      await Promise.all([
+        admin.from("friendships").delete().eq("id", body.friendshipId),
+        admin
+          .from("user_notifications")
+          .delete()
+          .eq("related_id", body.friendshipId)
+          .eq("type", "friend_request"),
+      ]);
     } else if (body.action === "unfriend" && body.userA && body.userB && UUID_REGEX.test(body.userA) && UUID_REGEX.test(body.userB)) {
       await admin
         .from("friendships")

@@ -44,8 +44,13 @@ export default function SocialPage() {
   }, [refreshSocialState]);
 
   const otherNeighbors = useMemo(
-    () => demoUsers.filter((u) => u.id !== activeUser.id),
-    [demoUsers, activeUser.id],
+    () =>
+      demoUsers.filter(
+        (u) =>
+          u.id !== activeUser.id &&
+          !(u.email && activeUser.email && u.email.toLowerCase() === activeUser.email.toLowerCase()),
+      ),
+    [demoUsers, activeUser.id, activeUser.email],
   );
 
   const [selectedFriendId, setSelectedFriendId] = useState<string>(otherNeighbors[0]?.id ?? "");
