@@ -642,6 +642,19 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     }
   }, [isAuthenticated, activeUser.id, applyRemoteSocial]);
 
+  // Auto-refresh DMs, groups, boards, friend requests & notifications while tab is visible
+  useEffect(() => {
+    if (!isAuthenticated || activeUser.id === "guest") return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void loadRemoteSocialState(activeUser.id).then((social) => {
+          applyRemoteSocial(social);
+        });
+      }
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [isAuthenticated, activeUser.id, applyRemoteSocial]);
+
   const addFriend = useCallback(
     (targetUserId: string) => {
       const res = sendFriendRequestById(activeUser, targetUserId, demoUsers);

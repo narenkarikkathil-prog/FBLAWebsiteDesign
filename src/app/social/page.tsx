@@ -41,8 +41,16 @@ export default function SocialPage() {
     const onFocus = () => {
       void refreshSocialState();
     };
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void refreshSocialState();
+      }
+    }, 4000);
     window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      window.clearInterval(interval);
+    };
   }, [refreshSocialState]);
 
   const otherNeighbors = useMemo(
