@@ -833,4 +833,246 @@ export function filterVisibleUserEventsForViewer(
   });
 }
 
+function mapSupabaseRowToUserProfile(row: Record<string, unknown>): UserProfile {
+  return {
+    id: String(row.id),
+    name: String(row.name ?? "Neighbor"),
+    username: row.username ? String(row.username) : undefined,
+    email: row.email ? String(row.email) : undefined,
+    bio: row.bio ? String(row.bio) : undefined,
+    avatar_color: String(row.avatar_color ?? "#FA855A"),
+    age_range: String(row.age_range ?? "prefer_not_to_say"),
+    interests: Array.isArray(row.interests) ? (row.interests as UserProfile["interests"]) : ["food", "music"],
+    hobbies: Array.isArray(row.hobbies) ? (row.hobbies as string[]) : [],
+    audience_tags: Array.isArray(row.audience_tags) ? (row.audience_tags as string[]) : [],
+    access_needs: Array.isArray(row.access_needs) ? (row.access_needs as string[]) : [],
+    onboarding_completed: Boolean(row.onboarding_completed ?? true),
+  };
+}
+
+export async function registerAccountAsync(input: {
+  name: string;
+  email: string;
+  password: string;
+  age_range?: string;
+  interests?: UserProfile["interests"];
+}): Promise<{ ok: boolean; user?: UserProfile; error?: string; needsEmailConfirm?: boolean }> {
+  const cleanName = input.name.trim();
+  const cleanEmail = input.email.trim().toLowerCase();
+  if (!cleanName || !cleanEmail || !cleanEmail.includes("@")) {
+    return { ok: false, error: "Please enter your name and a valid email address." };
+  }
+  if (input.password.length < 6) {
+    return { ok: false, error: "Password must be at least 6 characters." };
+  }
+
+  const sb = getSupabaseClient();
+  if (!sb) {
+    return registerAccount(input);
+  }
+
+  const slugBase =
+    cleanEmail
+      .split("@")[0]
+      .replace(/[^a-z0-9_]/g, "_")
+      .slice(0, 18) || "neighbor";
+  const username = `${slugBase}_${Math.floor(100 + Math.random() * 900)}`;
+  const palette = ["#FFDE96", "#62C4DA", "#FA855A", "#C93638"];
+  const avatarColor = palette[cleanName.length % palette.length];
+  const interests: UserProfile["interests"] =
+    input.interests && input.interests.length > 0 ? input.interests : ["food", "music"];
+
+  const { data, error } = await sb.auth.signUp({
+    email: cleanEmail,
+    password: input.password,
+    options: {
+      data: {
+        name: cleanName,
+        username,
+        avatar_color: avatarColor,
+        age_range: input.age_range || "prefer_not_to_say",
+      },
+    },
+  });
+
+  if (error) {
+    return { ok: false, error: error.message };
+  }
+
+  if (!data.user) {
+    return { ok: false, error: "Could not create Supabase user." };
+  }
+
+  const newUser: UserProfile = {
+    id: data.user.id,
+    name: cleanName,
+    username,
+    email: cleanEmail,
+    bio: "New Sunroom neighbor in Tampa Bay.",
+    avatar_color: avatarColor,
+    age_range: input.age_range || "prefer_not_to_say",
+    interests,
+    hobbies: [],
+    audience_tags: ["prefer_not_to_say"],
+    access_needs: ["prefer_not_to_say"],
+    onboarding_completed: true,
+  };
+
+  if (data.session) {
+    await sb.from("users").upsert({
+      id: newUser.id,
+      email: newUser.email,
+      name: newUser.name,
+      username: newUser.username,
+      bio: newUser.bio,
+      avatar_color: newUser.avatar_color,
+      age_range: newUser.age_range,
+      interests: newUser.interests,
+      hobbies: newUser.hobbies,
+      audience_tags: newUser.audience_tags,
+      access_needs: newUser.access_needs,
+      onboarding_completed: true,
+      updated_at: new Date().toISOString(),
+    });
+  }
+
+  const nextAccounts = [
+    ...getRegisteredAccounts().filter((a) => a.user.id !== newUser.id),
+    { username, password: input.password, user: newUser },
+  ];
+  safeWrite(LS_KEYS.registeredAccounts, nextAccounts);
+  safeWrite(LS_KEYS.loggedOut, false);
+  safeWrite(LS_KEYS.activeUser, newUser);
+
+  return { ok: true, user: newUser, needsEmailConfirm: !data.session };
+}
+
+export async function authenticateAccountAsync(
+  identifier: string,
+  password: string,
+): Promise<{ ok: boolean; user?: UserProfile; error?: string }> {
+  const clean = identifier.trim().toLowerCase();
+  if (!clean || !password) {
+    return { ok: false, error: "Please enter your email/username and password." };
+  }
+
+  const sb = getSupabaseClient();
+  if (sb) {
+    let loginEmail = clean;
+    if (!clean.includes("@")) {
+      const { data: userRow } = await sb
+        .from("users")
+        .select("email")
+        .ilike("username", clean)
+        .maybeSingle();
+      if (userRow?.email) {
+        loginEmail = String(userRow.email).toLowerCase();
+      }
+    }
+
+    if (loginEmail.includes("@")) {
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: loginEmail,
+        password,
+      });
+      if (!error && data.user) {
+        const { data: profileRow } = await sb
+          .from("users")
+          .select("*")
+          .eq("id", data.user.id)
+          .maybeSingle();
+
+        const userProfile: UserProfile = profileRow
+          ? mapSupabaseRowToUserProfile(profileRow as Record<string, unknown>)
+          : {
+              id: data.user.id,
+              name: String(data.user.user_metadata?.name ?? loginEmail.split("@")[0]),
+              username: data.user.user_metadata?.username
+                ? String(data.user.user_metadata.username)
+                : undefined,
+              email: data.user.email ?? loginEmail,
+              avatar_color: "#FA855A",
+              age_range: "prefer_not_to_say",
+              interests: ["food", "music"],
+              hobbies: [],
+              audience_tags: [],
+              access_needs: [],
+              onboarding_completed: true,
+            };
+
+        safeWrite(LS_KEYS.loggedOut, false);
+        safeWrite(LS_KEYS.activeUser, userProfile);
+        return { ok: true, user: userProfile };
+      }
+      if (error && !error.message.toLowerCase().includes("fetch")) {
+        // Fall through to local fallback only if not found locally
+        const localUser = authenticateDemoAccount(clean, password);
+        if (localUser) return { ok: true, user: localUser };
+        return { ok: false, error: error.message };
+      }
+    }
+  }
+
+  const localUser = authenticateDemoAccount(clean, password);
+  if (!localUser) {
+    return { ok: false, error: "Invalid email/username or password." };
+  }
+  return { ok: true, user: localUser };
+}
+
+export async function loadSupabaseUsers(): Promise<UserProfile[]> {
+  const local = getAllUsers();
+  const sb = getSupabaseClient();
+  if (!sb) return local;
+  try {
+    const { data, error } = await sb.from("users").select("*").limit(100);
+    if (error || !data) return local;
+    const remoteUsers = data.map((r) => mapSupabaseRowToUserProfile(r as Record<string, unknown>));
+    const byId = new Map<string, UserProfile>();
+    for (const u of local) byId.set(u.id, u);
+    for (const u of remoteUsers) byId.set(u.id, u);
+    return Array.from(byId.values());
+  } catch {
+    return local;
+  }
+}
+
+export async function sendFriendRequestByEmailAsync(
+  sender: UserProfile,
+  emailOrUsername: string,
+): Promise<{ ok: boolean; friendships?: Friendship[]; targetUser?: UserProfile; error?: string; autoAccepted?: boolean }> {
+  const localRes = sendFriendRequestByEmail(sender, emailOrUsername);
+  if (localRes.ok) return localRes;
+
+  const clean = emailOrUsername.trim().toLowerCase();
+  const sb = getSupabaseClient();
+  if (!sb || !clean) return localRes;
+
+  try {
+    const { data, error } = await sb
+      .from("users")
+      .select("*")
+      .or(`email.ilike.${clean},username.ilike.${clean}`)
+      .maybeSingle();
+
+    if (error || !data) {
+      return localRes;
+    }
+    const target = mapSupabaseRowToUserProfile(data as Record<string, unknown>);
+    return sendFriendRequestToTarget(sender, target);
+  } catch {
+    return localRes;
+  }
+}
+
+export async function signOutSupabase(): Promise<void> {
+  const sb = getSupabaseClient();
+  if (!sb) return;
+  try {
+    await sb.auth.signOut();
+  } catch {
+    // Ignore sign-out errors offline
+  }
+}
+
 export type { EventVisibility };

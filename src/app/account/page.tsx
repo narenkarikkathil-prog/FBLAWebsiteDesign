@@ -52,9 +52,9 @@ export default function AccountPage() {
     setBioInput(activeUser.bio ?? "");
   }, [activeUser.id, activeUser.name, activeUser.bio]);
 
-  function handleLoginSubmit(e: React.FormEvent) {
+  async function handleLoginSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const res = loginWithCredentials(identifier, password);
+    const res = await loginWithCredentials(identifier, password);
     if (!res.ok) {
       setLoginError(res.error ?? "Sign-in failed.");
       return;
@@ -65,9 +65,9 @@ export default function AccountPage() {
     router.push("/");
   }
 
-  function handleSignupSubmit(e: React.FormEvent) {
+  async function handleSignupSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const res = registerUser({
+    const res = await registerUser({
       name: signupName,
       email: signupEmail,
       password: signupPassword,

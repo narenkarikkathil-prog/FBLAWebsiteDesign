@@ -23,6 +23,7 @@ import { getTranslator, type TranslationKey } from "@/lib/i18n";
 import {
   acceptFriendRequest,
   addEventToBoard,
+  authenticateAccountAsync,
   authenticateDemoAccount,
   countVisibleFriendsGoing,
   createBoard,
@@ -46,13 +47,17 @@ import {
   getUserNotifications,
   isSessionLoggedOut,
   loadEvents,
+  loadSupabaseUsers,
   markNotificationRead,
   registerAccount,
+  registerAccountAsync,
   saveActiveUser,
   sendFriendRequestByEmail,
+  sendFriendRequestByEmailAsync,
   sendFriendRequestById,
   sendMessage,
   setSessionLoggedOut,
+  signOutSupabase,
   switchDemoUser,
   undismissAlert,
   unfriendUser,
@@ -81,14 +86,14 @@ interface SunroomContextValue {
   closeEventModal: () => void;
   updateProfile: (patch: Partial<UserProfile>) => void;
   selectDemoUser: (userId: string) => void;
-  loginWithCredentials: (identifier: string, password: string) => { ok: boolean; error?: string };
+  loginWithCredentials: (identifier: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   registerUser: (input: {
     name: string;
     email: string;
     password: string;
     age_range?: string;
     interests?: UserProfile["interests"];
-  }) => { ok: boolean; error?: string };
+  }) => Promise<{ ok: boolean; error?: string; needsEmailConfirm?: boolean }>;
   logout: () => void;
   toggleStar: (eventId: string) => void;
   toggleBookmark: (eventId: string) => void;
@@ -101,7 +106,7 @@ interface SunroomContextValue {
   getUserEventState: (eventId: string) => UserEventState | undefined;
   getFriendsGoingCount: (eventId: string) => number;
   addFriend: (targetUserId: string) => { ok: boolean; message?: string; error?: string };
-  sendFriendRequest: (email: string) => { ok: boolean; message?: string; error?: string };
+  sendFriendRequest: (email: string) => Promise<{ ok: boolean; message?: string; error?: string }>;
   acceptFriend: (friendshipId: string) => void;
   declineFriend: (friendshipId: string) => void;
   unfriend: (targetUserId: string) => void;
@@ -209,6 +214,9 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
       setEvents(res.events);
       setDataMode(res.mode);
       setSyncedAt(res.syncedAt);
+    });
+    void loadSupabaseUsers().then((users) => {
+      setDemoUsers(users);
     });
   }, []);
 
@@ -449,27 +457,28 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setUserNotifications(getUserNotifications(switched.id));
   }, []);
 
-  const loginWithCredentials = useCallback((identifier: string, password: string) => {
-    const user = authenticateDemoAccount(identifier, password);
-    if (!user) {
-      return { ok: false, error: "Invalid username/email or password. Check the demo credentials below." };
+  const loginWithCredentials = useCallback(async (identifier: string, password: string) => {
+    const res = await authenticateAccountAsync(identifier, password);
+    if (!res.ok || !res.user) {
+      return { ok: false, error: res.error ?? "Invalid email/username or password." };
     }
     setIsAuthenticated(true);
-    setActiveUser(user);
-    setDismissedAlerts(getDismissedAlerts(user.id));
-    setUserNotifications(getUserNotifications(user.id));
+    setActiveUser(res.user);
+    setDismissedAlerts(getDismissedAlerts(res.user.id));
+    setUserNotifications(getUserNotifications(res.user.id));
+    void loadSupabaseUsers().then((users) => setDemoUsers(users));
     return { ok: true };
   }, []);
 
   const registerUser = useCallback(
-    (input: {
+    async (input: {
       name: string;
       email: string;
       password: string;
       age_range?: string;
       interests?: UserProfile["interests"];
     }) => {
-      const res = registerAccount(input);
+      const res = await registerAccountAsync(input);
       if (!res.ok || !res.user) {
         return { ok: false, error: res.error ?? "Sign-up failed." };
       }
@@ -478,7 +487,8 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
       setActiveUser(res.user);
       setDismissedAlerts(getDismissedAlerts(res.user.id));
       setUserNotifications(getUserNotifications(res.user.id));
-      return { ok: true };
+      void loadSupabaseUsers().then((users) => setDemoUsers(users));
+      return { ok: true, needsEmailConfirm: res.needsEmailConfirm };
     },
     [],
   );
@@ -487,6 +497,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setSessionLoggedOut(true);
     setIsAuthenticated(false);
     setActiveUser(GUEST_PROFILE);
+    void signOutSupabase();
   }, []);
 
   const toggleStar = useCallback(
@@ -587,8 +598,8 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   );
 
   const sendFriendRequest = useCallback(
-    (email: string) => {
-      const res = sendFriendRequestByEmail(activeUser, email);
+    async (email: string) => {
+      const res = await sendFriendRequestByEmailAsync(activeUser, email);
       if (!res.ok || !res.friendships || !res.targetUser) {
         return { ok: false, error: res.error ?? "Could not send friend request." };
       }
@@ -597,7 +608,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
         ok: true,
         message: res.autoAccepted
           ? `${res.targetUser.name} also sent you a request — you are now friends!`
-          : `Friend request sent to ${res.targetUser.name} (${res.targetUser.email}). They received a notification!`,
+          : `Friend request sent to ${res.targetUser.name} (${res.targetUser.email ?? res.targetUser.username ?? "neighbor"}). They received a notification!`,
       };
     },
     [activeUser],

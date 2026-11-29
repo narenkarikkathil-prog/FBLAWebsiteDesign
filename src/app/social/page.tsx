@@ -86,9 +86,9 @@ export default function SocialPage() {
         (f.user_b === activeUser.id && f.user_a === peerId),
     );
 
-  function handleSendFriendEmail(e: React.FormEvent) {
+  async function handleSendFriendEmail(e: React.FormEvent) {
     e.preventDefault();
-    const res = sendFriendRequest(friendEmail);
+    const res = await sendFriendRequest(friendEmail);
     if (res.ok) {
       setFriendFeedback({ ok: true, text: res.message ?? "Friend request sent!" });
       setFriendEmail("");
