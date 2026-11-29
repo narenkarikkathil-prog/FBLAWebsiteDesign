@@ -834,16 +834,6 @@ export async function sendMessage(
   const next = [...current, msg];
   safeWrite(LS_KEYS.messages, next);
   postSocialSync({ action: "send_message", message: msg });
-
-  const sb = getSupabaseClient();
-  if (sb) {
-    await sb.from("messages").insert({
-      from_user: fromUser,
-      to_user: toUser,
-      text,
-      shared_event_id: sharedEventId ?? null,
-    });
-  }
   return next;
 }
 

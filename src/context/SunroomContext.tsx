@@ -23,6 +23,7 @@ import { getTranslator, type TranslationKey } from "@/lib/i18n";
 import {
   acceptFriendRequest,
   addEventToBoard,
+  addUserNotification,
   authenticateAccountAsync,
   authenticateDemoAccount,
   countVisibleFriendsGoing,
@@ -747,8 +748,20 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     async (toUser: string, text: string, sharedEventId?: string | null) => {
       const next = await sendMessage(activeUser.id, toUser, text, sharedEventId);
       setMessages(next);
+      const preview = text.length > 60 ? `${text.slice(0, 57)}...` : text;
+      addUserNotification({
+        recipient_user_id: toUser,
+        sender_user_id: activeUser.id,
+        sender_name: activeUser.name,
+        sender_email: activeUser.email,
+        type: "direct_message",
+        message: sharedEventId
+          ? `${activeUser.name} shared an event with you: "${preview}"`
+          : `${activeUser.name} sent you a message: "${preview}"`,
+        related_id: activeUser.id,
+      });
     },
-    [activeUser.id],
+    [activeUser.id, activeUser.name, activeUser.email],
   );
 
   const value: SunroomContextValue = {

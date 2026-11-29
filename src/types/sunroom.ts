@@ -112,7 +112,7 @@ export interface UserNotification {
   sender_user_id: string;
   sender_name: string;
   sender_email?: string;
-  type: "friend_request" | "friend_accepted" | "group_invite";
+  type: "friend_request" | "friend_accepted" | "group_invite" | "direct_message";
   message: string;
   related_id?: string;
   read: boolean;
