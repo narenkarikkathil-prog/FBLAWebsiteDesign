@@ -10,9 +10,15 @@
   --ink-primary: #1E0A3C;
   --ink-body: #3A3247;
   --ink-secondary: #585163;
-  --ink-muted: #716B7A;
+  --ink-muted: #6E6778;
   --cta-primary: #D1410C;
   --cta-primary-hover: #B8380A;
+  --color-primary: #D1410C;
+  --color-coral: #F05537;
+  --color-peach: #FFDE96;
+  --color-blush: #FFF0EB;
+  --color-sky: #62C4DA;
+  --color-honeydew: #F6FFEA;
   --accent-coral: #F05537;
   --banner-notice: #FFF8E6;
 }
@@ -45,10 +51,12 @@ body {
   overflow-x: clip;
 }
 
-h1, h2, h3, .font-display {
-  font-family: var(--font-display), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.02em;
-  color: var(--ink-primary);
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
 }
 
 /* Accessible focus outlines across all interactive controls */
@@ -74,20 +82,49 @@ h1, h2, h3, .font-display {
 .editorial-card {
   background-color: var(--surface-card);
   border: none;
-  border-radius: 12px;
-  box-shadow: 0px 2px 8px rgba(30, 10, 60, 0.06);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  border-radius: 16px;
+  box-shadow: 0px 2px 10px rgba(30, 10, 60, 0.06);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
 }
 
 .editorial-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0px 4px 12px rgba(30, 10, 60, 0.08), 0px 10px 24px rgba(30, 10, 60, 0.06);
+  box-shadow: 0px 6px 16px rgba(30, 10, 60, 0.08), 0px 12px 28px rgba(30, 10, 60, 0.06);
 }
 
 .editorial-panel {
-  background-color: var(--surface-subtle);
+  background-color: var(--color-blush);
   border: none;
-  border-radius: 12px;
+  border-radius: 16px;
+}
+
+/* True Pinterest-style CSS columns masonry */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .masonry-grid {
+    column-count: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
 }
 
 /* Native <dialog> scroll containment */

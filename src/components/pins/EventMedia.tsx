@@ -13,18 +13,13 @@ interface EventMediaProps {
   roundedClass?: string;
 }
 
-/**
- * Clean marketplace media container with fallback chain:
- * 1. Event image (or credited organizer/Wikimedia photo)
- * 2. Custom palette-harmonized SVG illustration
- */
 export function EventMedia({
   title,
   imageUrl,
   imageCredit,
   primaryCategory,
   heightClass = "aspect-[2/1]",
-  roundedClass = "rounded-t-xl",
+  roundedClass = "rounded-t-2xl",
 }: EventMediaProps) {
   const [failed, setFailed] = useState(false);
 
@@ -34,7 +29,7 @@ export function EventMedia({
 
   if (imageUrl && !failed) {
     return (
-      <div className={`relative w-full ${heightClass} overflow-hidden ${roundedClass} bg-[#F8F7FA]`}>
+      <div className={`relative w-full ${heightClass} overflow-hidden ${roundedClass} bg-[#FFF0EB]`}>
         <img
           src={imageUrl}
           alt={imageCredit ? `${title} — ${imageCredit}` : title}
@@ -47,7 +42,7 @@ export function EventMedia({
   }
 
   return (
-    <div className={`relative w-full ${heightClass} overflow-hidden ${roundedClass} bg-[#F8F7FA]`}>
+    <div className={`relative w-full ${heightClass} overflow-hidden ${roundedClass} bg-[#FFF0EB]`}>
       <CategoryIllustration category={primaryCategory} className="h-full w-full" />
     </div>
   );

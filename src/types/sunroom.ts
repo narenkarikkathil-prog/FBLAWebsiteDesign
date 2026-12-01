@@ -49,6 +49,8 @@ export interface UserProfile {
   role?: "user" | "admin";
   bio?: string;
   avatar_color: string;
+  avatar_preset?: string;
+  avatar_url?: string;
   age_range: string;
   interests: CategoryKey[];
   hobbies: string[];

@@ -19,6 +19,7 @@ import { EventMedia } from "@/components/pins/EventMedia";
 import { getCategoryLabel } from "@/lib/constants";
 import { trackMetric } from "@/lib/analytics";
 import { translateAccessTag, translateCardText, translatePriceLabel } from "@/lib/i18n";
+import { formatEventDateLong, formatEventTime } from "@/lib/time";
 import type { EventVisibility } from "@/types/sunroom";
 
 export function PinFlipModal() {
@@ -223,20 +224,16 @@ export function PinFlipModal() {
               <div className="mt-5 space-y-5">
                 <p className="text-base leading-relaxed text-[#1E0A3C]">{translateCardText(ev.description, locale)}</p>
 
-                <div className="grid gap-4 rounded-2xl border border-[#EEEDF2] bg-[#F8F7FA] p-4 sm:grid-cols-2">
+                <div className="grid gap-4 rounded-2xl bg-[#FFF0EB]/60 p-4 sm:grid-cols-2">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#585163]">
-                      {es ? "Cuándo y Costo" : "When & Cost"}
+                    <p className="text-xs font-semibold text-[#585163]">
+                      {es ? "Cuándo y costo" : "When & cost"}
                     </p>
                     <p className="mt-1 text-sm font-semibold text-[#1E0A3C]">
-                      {startDate?.toLocaleDateString(es ? "es-US" : "en-US", {
-                        weekday: "long",
-                        month: "long",
-                        day: "numeric",
-                      })}
+                      {formatEventDateLong(ev.start_time, locale)}
                     </p>
                     <p className="text-sm text-[#1E0A3C]">
-                      {startDate?.toLocaleTimeString(es ? "es-US" : "en-US", { hour: "numeric", minute: "2-digit" })} ·{" "}
+                      {formatEventTime(ev.start_time, locale)} ·{" "}
                       <span className="font-semibold text-[#D1410C]">
                         {translatePriceLabel(ev.price_label, ev.price, locale)}
                       </span>

@@ -17,6 +17,7 @@ import {
   Languages,
 } from "lucide-react";
 import { SunroomLogo } from "@/components/brand/SunroomLogo";
+import { UserAvatar } from "@/components/brand/UserAvatar";
 import { useSunroom } from "@/context/SunroomContext";
 import { trackMetric } from "@/lib/analytics";
 import type { TranslationKey } from "@/lib/i18n";
@@ -27,6 +28,7 @@ const NAV_ITEMS: { href: string; labelKey: TranslationKey }[] = [
   { href: "/my-stuff", labelKey: "navMyStuff" },
   { href: "/map", labelKey: "navMap" },
   { href: "/social", labelKey: "navSocial" },
+  { href: "/groups", labelKey: "navGroups" },
   { href: "/sources", labelKey: "navSources" },
   { href: "/about", labelKey: "navMetrics" },
 ];
@@ -628,32 +630,37 @@ export function SiteHeader() {
           </div>
 
           {/* Account Button (desktop) */}
-          <Link
-            href="/account"
-            aria-current={pathname === "/account" ? "page" : undefined}
-            className="hidden h-9 items-center gap-2 rounded-lg px-2.5 text-[13px] font-semibold text-[#1E0A3C] transition-colors hover:bg-[#F8F7FA] xl:inline-flex"
-          >
-            {isAuthenticated ? (
-              <>
-                <span
-                  className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold"
-                  style={{
-                    backgroundColor: activeUser.avatar_color,
-                    color: activeUser.avatar_color === "#C93638" || activeUser.avatar_color === "#D1410C" ? "#FFFFFF" : "#1E0A3C",
-                  }}
-                  aria-hidden="true"
-                >
-                  {activeUser.name[0]}
-                </span>
-                <span>{t("account")}</span>
-              </>
-            ) : (
-              <>
-                <LogIn className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
-                <span>{t("signIn")}</span>
-              </>
+          <div className="hidden items-center gap-1.5 xl:inline-flex">
+            {isAuthenticated && activeUser.username === "fbla_judge" && (
+              <span className="rounded-full bg-[#FFF0EB] px-2.5 py-0.5 text-[11px] font-semibold text-[#D1410C]">
+                {es ? "Modo juez" : "Judge mode"}
+              </span>
             )}
-          </Link>
+            <Link
+              href="/account"
+              aria-current={pathname === "/account" ? "page" : undefined}
+              className="inline-flex h-10 items-center gap-2 rounded-full px-2.5 text-[13px] font-semibold text-[#1E0A3C] transition-colors hover:bg-[#FFF0EB]"
+            >
+              {isAuthenticated ? (
+                <>
+                  <UserAvatar
+                    name={activeUser.name}
+                    userId={activeUser.id}
+                    username={activeUser.username}
+                    avatarPreset={activeUser.avatar_preset}
+                    avatarUrl={activeUser.avatar_url}
+                    size="xs"
+                  />
+                  <span>{t("account")}</span>
+                </>
+              ) : (
+                <>
+                  <LogIn className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
+                  <span>{t("signIn")}</span>
+                </>
+              )}
+            </Link>
+          </div>
 
           {/* Mobile / Tablet Menu Button */}
           <button

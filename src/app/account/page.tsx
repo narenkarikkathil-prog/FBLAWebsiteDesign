@@ -19,6 +19,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import { useSunroom } from "@/context/SunroomContext";
 import { SunroomLogo } from "@/components/brand/SunroomLogo";
+import { ABSTRACT_AVATAR_PRESETS, UserAvatar } from "@/components/brand/UserAvatar";
 import { AccessibilityControls } from "@/components/layout/AccessibilityControls";
 import { DEMO_ACCOUNTS } from "@/data/demo-seed";
 import {
@@ -71,6 +72,33 @@ export default function AccountPage() {
 
   const [nameInput, setNameInput] = useState(activeUser.name);
   const [bioInput, setBioInput] = useState(activeUser.bio ?? "");
+  const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
+
+  async function handleAvatarUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const size = 192;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        updateProfile({ avatar_url: dataUrl, avatar_preset: undefined });
+        setAvatarPickerOpen(false);
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
 
   useEffect(() => {
     setNameInput(activeUser.name);
@@ -423,41 +451,49 @@ export default function AccountPage() {
     );
   }
 
+  const isProfileDirty =
+    nameInput.trim() !== activeUser.name ||
+    bioInput.trim() !== (activeUser.bio ?? "").trim();
+
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Clean Minimal Profile Header Card */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-5 shadow-[0_2px_10px_rgba(30,10,60,0.03)] sm:p-6">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+      {/* Compact Profile Header (clickable PFP for 10 abstract art presets or custom upload) */}
+      <section className="relative flex flex-wrap items-center justify-between gap-4 border-b border-[#EEEDF2] pb-6">
         <div className="flex min-w-0 items-center gap-4">
-          <div
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-xl font-bold ring-2 ring-[#FFF0EB]"
-            style={{
-              backgroundColor: activeUser.avatar_color,
-              color:
-                activeUser.avatar_color === "#C93638" ||
-                activeUser.avatar_color === "#D1410C" ||
-                activeUser.avatar_color === "#D95D24"
-                  ? "#FFFFFF"
-                  : "#1E0A3C",
-            }}
-            aria-hidden="true"
+          <button
+            type="button"
+            onClick={() => setAvatarPickerOpen((p) => !p)}
+            aria-expanded={avatarPickerOpen}
+            aria-label={es ? "Cambiar foto de perfil" : "Change profile picture"}
+            title={es ? "Haz clic para cambiar tu avatar" : "Click to change your avatar"}
+            className="group relative shrink-0 cursor-pointer rounded-full focus-visible:outline-offset-2"
           >
-            {activeUser.name[0]}
-          </div>
+            <UserAvatar
+              name={activeUser.name}
+              userId={activeUser.id}
+              username={activeUser.username}
+              avatarPreset={activeUser.avatar_preset}
+              avatarUrl={activeUser.avatar_url}
+              size="lg"
+            />
+            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#1E0A3C] px-2 py-0.5 text-[10px] font-semibold text-white opacity-0 shadow-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              {es ? "Editar" : "Edit"}
+            </span>
+          </button>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-[#D1410C]">
+              <span className="text-xs font-semibold text-[#585163]">
                 @{activeUser.username ?? "neighbor"}
               </span>
-              {activeUser.email && (
-                <span className="truncate text-xs text-[#716B7A]">· {activeUser.email}</span>
+              {activeUser.username === "fbla_judge" && (
+                <span className="rounded-full bg-[#FFF0EB] px-2.5 py-0.5 text-[11px] font-semibold text-[#D1410C]">
+                  {es ? "Modo juez" : "Judge mode"}
+                </span>
               )}
             </div>
             <h1 className="font-display truncate text-2xl font-extrabold tracking-[-0.02em] text-[#1E0A3C] sm:text-3xl">
               {activeUser.name}
             </h1>
-            {activeUser.bio && (
-              <p className="mt-0.5 line-clamp-2 text-sm text-[#585163]">{activeUser.bio}</p>
-            )}
           </div>
         </div>
 
@@ -465,42 +501,131 @@ export default function AccountPage() {
           <button
             type="button"
             onClick={() => setOnboardingOpen(true)}
-            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-3.5 text-xs font-semibold text-[#1E0A3C] transition-colors hover:bg-[#F8F7FA]"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#FFF0EB] px-4 text-xs font-semibold text-[#D1410C] transition-colors hover:bg-[#FFDE96]/50"
           >
-            <Sliders className="h-3.5 w-3.5 text-[#D1410C]" aria-hidden="true" />
-            <span>{es ? "Ajustar Intereses" : "Tune Interests"}</span>
+            <Sliders className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{es ? "Ajustar intereses" : "Tune interests"}</span>
           </button>
           <button
             type="button"
             onClick={logout}
-            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#EEEDF2] bg-[#F8F7FA] px-3.5 text-xs font-semibold text-[#585163] transition-colors hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#C93638]"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#F8F7FA] px-4 text-xs font-semibold text-[#585163] transition-colors hover:bg-[#FEF2F2] hover:text-[#C93638]"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{es ? "Cerrar Sesión" : "Log Out"}</span>
+            <span>{es ? "Cerrar sesión" : "Log out"}</span>
           </button>
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Main Column: Two Clean Minimal Cards (Profile + Preferences) */}
-        <div className="space-y-6 lg:col-span-8">
-          {/* Card 1: Basic Profile */}
-          <section className="rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-5 sm:p-6">
-            <div className="flex items-center justify-between gap-3 border-b border-[#EEEDF2] pb-3.5">
+      {avatarPickerOpen && (
+        <div
+          role="dialog"
+          aria-label={es ? "Elegir avatar" : "Choose profile picture"}
+          className="rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-5 shadow-[0_12px_32px_rgba(30,10,60,0.12)]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+            <div>
+              <h2 className="font-display text-sm font-bold text-[#1E0A3C]">
+                {es ? "Elige tu avatar o sube una foto" : "Choose abstract art or upload a photo"}
+              </h2>
+              <p className="text-xs text-[#585163]">
+                {es ? "10 diseños geométricos o tu propia imagen." : "Pick from 10 geometric art styles or upload your own."}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAvatarPickerOpen(false)}
+              className="cursor-pointer rounded-full bg-[#F8F7FA] px-3 py-1 text-xs font-semibold text-[#585163] hover:text-[#1E0A3C]"
+            >
+              {es ? "Cerrar" : "Done"}
+            </button>
+          </div>
+
+          <div className="grid grid-cols-5 gap-3 sm:grid-cols-10">
+            {ABSTRACT_AVATAR_PRESETS.map((preset) => {
+              const selected = !activeUser.avatar_url && activeUser.avatar_preset === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  title={preset.label}
+                  aria-label={preset.label}
+                  aria-pressed={selected}
+                  onClick={() => {
+                    updateProfile({ avatar_preset: preset.id, avatar_url: undefined });
+                    setAvatarPickerOpen(false);
+                  }}
+                  className={`flex cursor-pointer items-center justify-center rounded-full p-0.5 transition-transform hover:scale-105 ${
+                    selected ? "ring-2 ring-[#D1410C] ring-offset-2" : ""
+                  }`}
+                >
+                  <UserAvatar name={activeUser.name} avatarPreset={preset.id} size="md" />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#EEEDF2] pt-3.5">
+            <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-full bg-[#FFF0EB] px-4 text-xs font-semibold text-[#D1410C] hover:bg-[#FFDE96]/50">
+              <span>{es ? "Subir foto propia" : "Upload your own photo"}</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarUpload}
+                className="sr-only"
+              />
+            </label>
+            {(activeUser.avatar_url || activeUser.avatar_preset) && (
+              <button
+                type="button"
+                onClick={() => {
+                  updateProfile({ avatar_url: undefined, avatar_preset: undefined });
+                  setAvatarPickerOpen(false);
+                }}
+                className="min-h-[38px] cursor-pointer rounded-full px-3 text-xs font-semibold text-[#585163] hover:bg-[#F8F7FA] hover:text-[#1E0A3C]"
+              >
+                {es ? "Restablecer predeterminado" : "Reset to default"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="grid gap-8 lg:grid-cols-[200px_1fr] lg:items-start">
+        {/* Sticky Section Nav on Desktop */}
+        <nav aria-label="Account settings sections" className="hidden space-y-1 lg:sticky lg:top-24 lg:block">
+          {[
+            { href: "#sec-profile", label: es ? "Perfil" : "Profile" },
+            { href: "#sec-interests", label: es ? "Intereses" : "Interests" },
+            { href: "#sec-accessibility", label: es ? "Accesibilidad" : "Accessibility" },
+            { href: "#sec-privacy", label: es ? "Privacidad" : "Privacy" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="block rounded-full px-3.5 py-2 text-sm font-semibold text-[#585163] transition-colors hover:bg-[#FFF0EB] hover:text-[#D1410C]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="space-y-8">
+          {/* Section 1: Profile */}
+          <section id="sec-profile" className="scroll-mt-24 space-y-4">
+            <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-base font-bold text-[#1E0A3C]">
-                  {es ? "Perfil Vecinal" : "Profile Details"}
+                <h2 className="font-display text-lg font-bold text-[#1E0A3C]">
+                  {es ? "Perfil" : "Profile"}
                 </h2>
                 <p className="text-xs text-[#585163]">
-                  {es
-                    ? "Cómo te ven tus amigos y grupos locales."
-                    : "How friends and neighborhood groups see you."}
+                  {es ? "Cómo te ven tus vecinos." : "How neighbors see you."}
                 </p>
               </div>
               {savedNotice && (
                 <span
                   role="status"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2.5 py-1 text-[11px] font-semibold text-[#0F766E]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#F6FFEA] px-3 py-1 text-xs font-semibold text-[#0F766E]"
                 >
                   <Check className="h-3 w-3" aria-hidden="true" />
                   <span>{es ? "Guardado" : "Saved"}</span>
@@ -508,28 +633,28 @@ export default function AccountPage() {
               )}
             </div>
 
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="acc-name" className="block text-xs font-semibold text-[#1E0A3C]">
-                  {es ? "Nombre" : "Display Name"}
+                  {es ? "Nombre" : "Display name"}
                 </label>
                 <input
                   id="acc-name"
                   type="text"
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-3.5 text-sm text-[#1E0A3C] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#D2D0D7] bg-[#FFFFFF] px-3.5 text-sm text-[#1E0A3C] focus:border-[#D1410C] focus:outline-none focus:ring-2 focus:ring-[#D1410C]/20"
                 />
               </div>
               <div>
                 <label htmlFor="acc-age" className="block text-xs font-semibold text-[#1E0A3C]">
-                  {es ? "Grupo de Edad (Opcional)" : "Age Range (Optional)"}
+                  {es ? "Grupo de edad (opcional)" : "Age range (optional)"}
                 </label>
                 <select
                   id="acc-age"
                   value={activeUser.age_range}
                   onChange={(e) => updateProfile({ age_range: e.target.value })}
-                  className="mt-1.5 h-11 w-full cursor-pointer rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-3 text-sm text-[#1E0A3C] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
+                  className="mt-1.5 h-11 w-full cursor-pointer rounded-xl border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-0 text-sm leading-none text-[#1E0A3C] focus:border-[#D1410C] focus:outline-none focus:ring-2 focus:ring-[#D1410C]/20"
                 >
                   {AGE_RANGES.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -540,81 +665,75 @@ export default function AccountPage() {
               </div>
             </div>
 
-            <div className="mt-4">
+            <div>
               <label htmlFor="acc-bio" className="block text-xs font-semibold text-[#1E0A3C]">
-                {es ? "Biografía Corta" : "Short Bio"}
+                {es ? "Biografía corta" : "Short bio"}
               </label>
               <input
                 id="acc-bio"
                 type="text"
                 value={bioInput}
                 onChange={(e) => setBioInput(e.target.value)}
-                placeholder={es ? "Cuéntale a tus vecinos qué te gusta..." : "Share a quick note with neighbors..."}
-                className="mt-1.5 h-11 w-full rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-3.5 text-sm text-[#1E0A3C] placeholder:text-[#716B7A] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
+                placeholder={es ? "Cuéntale a tus vecinos qué te gusta..." : "Share your town or what you enjoy..."}
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#D2D0D7] bg-[#FFFFFF] px-3.5 text-sm text-[#1E0A3C] placeholder:text-[#585163] focus:border-[#D1410C] focus:outline-none focus:ring-2 focus:ring-[#D1410C]/20"
               />
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#EEEDF2] pt-4">
-              <Link href="/" className="text-xs font-semibold text-[#D1410C] hover:underline">
-                {es ? "Ver inicio actualizado →" : "View updated feed →"}
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  updateProfile({ name: nameInput.trim() || activeUser.name, bio: bioInput.trim() });
-                  setSavedNotice(true);
-                  setTimeout(() => setSavedNotice(false), 2500);
-                }}
-                className="h-10 cursor-pointer rounded-[10px] bg-[#D1410C] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#B8380A]"
-              >
-                {es ? "Guardar Perfil" : "Save Profile"}
-              </button>
-            </div>
+            {isProfileDirty && (
+              <div className="flex items-center justify-end gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateProfile({ name: nameInput.trim() || activeUser.name, bio: bioInput.trim() });
+                    setSavedNotice(true);
+                    setTimeout(() => setSavedNotice(false), 2500);
+                  }}
+                  className="min-h-[40px] cursor-pointer rounded-full bg-[#D1410C] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#B8380A]"
+                >
+                  {es ? "Guardar cambios" : "Save changes"}
+                </button>
+              </div>
+            )}
           </section>
 
-          {/* Card 2: Feed & Accessibility Preferences */}
-          <section className="space-y-5 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-5 sm:p-6">
-            <div className="border-b border-[#EEEDF2] pb-3.5">
-              <h2 className="font-display text-base font-bold text-[#1E0A3C]">
-                {es ? "Preferencias de Feed y Accesibilidad" : "Feed & Accessibility Preferences"}
+          {/* Section 2: Interests */}
+          <section id="sec-interests" className="scroll-mt-24 space-y-4 border-t border-[#EEEDF2] pt-7">
+            <div>
+              <h2 className="font-display text-lg font-bold text-[#1E0A3C]">
+                {es ? "Intereses" : "Interests"}
               </h2>
               <p className="text-xs text-[#585163]">
                 {es
-                  ? "Los cambios se aplican al instante para ordenar tu feed."
-                  : "Updates apply immediately to rank your 6-county Discover feed."}
+                  ? "Los cambios ordenan tu tablero al instante."
+                  : "Updates rank your Discover board right away."}
               </p>
             </div>
 
-            <div>
-              <p className="text-xs font-semibold text-[#1E0A3C]">
-                {es ? "Intereses" : "Interests"}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {CATEGORIES.map((cat) => {
-                  const active = activeUser.interests.includes(cat.key);
-                  return (
-                    <button
-                      key={cat.key}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleCategory(cat.key)}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-                        active
-                          ? "bg-[#D1410C] text-white"
-                          : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
-                      }`}
-                    >
-                      {active && <Check className="h-3 w-3" aria-hidden="true" />}
-                      <span>{cat.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => {
+                const active = activeUser.interests.includes(cat.key);
+                return (
+                  <button
+                    key={cat.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleCategory(cat.key)}
+                    className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? "bg-[#D1410C] text-white"
+                        : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#FFF0EB]"
+                    }`}
+                  >
+                    {active && <Check className="h-3 w-3" aria-hidden="true" />}
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="border-t border-[#EEEDF2] pt-4">
+            <div className="pt-2">
               <p className="text-xs font-semibold text-[#1E0A3C]">
-                {es ? "Soy... (Opcional)" : "I am a... (Optional)"}
+                {es ? "Soy... (opcional)" : "I am a... (optional)"}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {AUDIENCE_CHIPS.map((chip) => {
@@ -625,37 +744,10 @@ export default function AccountPage() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => toggleAudience(chip.value)}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors ${
                         active
                           ? "bg-[#1E0A3C] text-white"
-                          : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
-                      }`}
-                    >
-                      {active && <Check className="h-3 w-3" aria-hidden="true" />}
-                      <span>{chip.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="border-t border-[#EEEDF2] pt-4">
-              <p className="text-xs font-semibold text-[#1E0A3C]">
-                {es ? "Necesidades de Accesibilidad (Opcional)" : "Accessibility Needs (Optional)"}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {ACCESS_NEEDS_CHIPS.map((chip) => {
-                  const active = activeUser.access_needs.includes(chip.value);
-                  return (
-                    <button
-                      key={chip.value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleAccess(chip.value)}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-                        active
-                          ? "bg-[#FFF0EB] text-[#D1410C] ring-1 ring-[#D1410C]/30"
-                          : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
+                          : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#FFF0EB]"
                       }`}
                     >
                       {active && <Check className="h-3 w-3" aria-hidden="true" />}
@@ -666,48 +758,69 @@ export default function AccountPage() {
               </div>
             </div>
           </section>
-        </div>
 
-        {/* Right Sidebar: Compact Privacy & Quick Links */}
-        <aside className="space-y-4 lg:col-span-4">
-          <div className="space-y-3 rounded-2xl border border-[#EEEDF2] bg-[#F8F7FA] p-5">
-            <h2 className="font-display flex items-center gap-2 text-base font-bold text-[#1E0A3C]">
-              <ShieldCheck className="h-4.5 w-4.5 text-[#0F766E]" aria-hidden="true" />
-              <span>{es ? "Privacidad por Defecto" : "Private by Default"}</span>
+          {/* Section 3: Accessibility */}
+          <section id="sec-accessibility" className="scroll-mt-24 space-y-3 border-t border-[#EEEDF2] pt-7">
+            <h2 className="font-display text-lg font-bold text-[#1E0A3C]">
+              {es ? "Accesibilidad" : "Accessibility"}
             </h2>
-            <p className="text-xs leading-relaxed text-[#585163]">
-              {es ? (
-                <>
-                  Tus eventos guardados son{" "}
-                  <strong className="font-semibold text-[#1E0A3C]">Privados</strong> por defecto.
-                  Compártelos con amigos o grupos desde{" "}
-                  <Link href="/my-stuff" className="font-semibold text-[#D1410C] hover:underline">
-                    Mis Guardados
-                  </Link>{" "}
-                  o{" "}
-                  <Link href="/social" className="font-semibold text-[#D1410C] hover:underline">
-                    Comunidad
-                  </Link>
-                  .
-                </>
-              ) : (
-                <>
-                  Your saved events and RSVPs default to{" "}
-                  <strong className="font-semibold text-[#1E0A3C]">Private</strong>. Share individual pins
-                  with friends or groups anytime from{" "}
-                  <Link href="/my-stuff" className="font-semibold text-[#D1410C] hover:underline">
-                    My Stuff
-                  </Link>{" "}
-                  or{" "}
-                  <Link href="/social" className="font-semibold text-[#D1410C] hover:underline">
-                    Social
-                  </Link>
-                  .
-                </>
-              )}
+            <p className="text-xs text-[#585163]">
+              {es
+                ? "Destaca eventos con estas opciones."
+                : "Highlight events that match these access needs."}
             </p>
-          </div>
-        </aside>
+            <div className="flex flex-wrap gap-2">
+              {ACCESS_NEEDS_CHIPS.map((chip) => {
+                const active = activeUser.access_needs.includes(chip.value);
+                return (
+                  <button
+                    key={chip.value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleAccess(chip.value)}
+                    className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? "bg-[#FFF0EB] text-[#D1410C] ring-1 ring-[#D1410C]/30"
+                        : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#FFF0EB]"
+                    }`}
+                  >
+                    {active && <Check className="h-3 w-3" aria-hidden="true" />}
+                    <span>{chip.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Section 4: Privacy (inline reassurance, no boxed card) */}
+          <section id="sec-privacy" className="scroll-mt-24 space-y-2 border-t border-[#EEEDF2] pt-7">
+            <h2 className="font-display text-lg font-bold text-[#1E0A3C]">
+              {es ? "Privacidad" : "Privacy"}
+            </h2>
+            <p className="flex flex-wrap items-center gap-1.5 text-sm text-[#585163]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <span>
+                {es ? (
+                  <>
+                    Private by default: tus eventos guardados son privados hasta que decidas compartirlos en{" "}
+                    <Link href="/my-stuff" className="font-semibold text-[#D1410C] hover:underline">
+                      Mis Guardados
+                    </Link>
+                    .
+                  </>
+                ) : (
+                  <>
+                    Private by default: your saved events and RSVPs stay private unless you share them in{" "}
+                    <Link href="/my-stuff" className="font-semibold text-[#D1410C] hover:underline">
+                      My Stuff
+                    </Link>
+                    .
+                  </>
+                )}
+              </span>
+            </p>
+          </section>
+        </div>
       </div>
     </div>
   );

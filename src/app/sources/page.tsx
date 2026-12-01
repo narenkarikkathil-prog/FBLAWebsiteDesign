@@ -5,6 +5,21 @@ import { ExternalLink, Search } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import type { SourceType } from "@/types/sunroom";
 import { CRISIS_HELPLINES } from "@/data/services.snapshot";
+import { TAMPA_BAY_TIMEZONE } from "@/lib/time";
+
+function getDomain(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+function formatSourceType(type: SourceType): string {
+  if (type === "hand_curated") return "hand curated";
+  if (type === "ical") return "ical";
+  return "ticketmaster";
+}
 
 export default function SourcesPage() {
   const { events, services, syncedAt, locale } = useSunroom();
@@ -48,72 +63,73 @@ export default function SourcesPage() {
     };
   }, [events]);
 
+  const totalCited = events.length + services.length + CRISIS_HELPLINES.length;
+
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Header & Stat Blocks */}
-      <section>
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#D1410C]">
-          {es ? "Citas FBLA y Atribución de Medios" : "FBLA Citations & Media Attribution"}
-        </p>
-        <h1 className="font-display mt-1 text-3xl font-extrabold tracking-[-0.02em] text-[#1E0A3C] sm:text-4xl">
-          {es ? "Fuentes Verificadas de Eventos y Arte" : "Verified Event & Art Sources"}
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-[#585163]">
-          {es
-            ? "Cada recurso enlaza directamente con un calendario oficial comunitario, iglesia, centro de adultos mayores, biblioteca o sede de Ticketmaster en 6 condados de Tampa Bay. Sincronizado: "
-            : "Every listing links directly to an official Tampa Bay & surrounding 6-county community calendar, church site, senior center, support organization, library cooperative, or Ticketmaster venue. Snapshot synced: "}
-          <strong className="font-semibold text-[#1E0A3C]">
-            {new Date(syncedAt).toLocaleDateString(es ? "es-US" : "en-US", {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-            })}
-          </strong>
-          .
-        </p>
+      {/* Header & Varied Compact Stats Row */}
+      <section className="space-y-6">
+        <div className="max-w-3xl">
+          <h1 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[#1E0A3C] sm:text-4xl">
+            {es ? "Fuentes verificadas y créditos" : "Event & art sources"}
+          </h1>
+          <p className="mt-2 text-sm text-[#585163]">
+            {es
+              ? "Cada listado enlaza con un calendario oficial en los 6 condados de Tampa Bay. Última sincronización: "
+              : "Every listing links back to an official calendar across 6 Tampa Bay counties. Last synced "}
+            <strong className="font-semibold text-[#1E0A3C]">
+              {new Date(syncedAt).toLocaleDateString(es ? "es-US" : "en-US", {
+                timeZone: TAMPA_BAY_TIMEZONE,
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </strong>
+            .
+          </p>
+        </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl bg-[#F8F7FA] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#585163]">
-              {es ? "Total de Recursos Citados" : "Total Cited Resources"}
-            </p>
-            <p className="font-display mt-1.5 text-3xl font-extrabold text-[#D1410C]">
-              {events.length + services.length + CRISIS_HELPLINES.length}
-            </p>
+        {/* One Compact Stats Row in Varied Sizes */}
+        <div className="flex flex-wrap items-stretch gap-3">
+          <div className="flex min-w-[180px] flex-1 items-baseline justify-between gap-3 rounded-2xl bg-[#FFF0EB] px-5 py-4">
+            <span className="text-xs font-semibold text-[#D1410C]">
+              {es ? "Total citados" : "Total cited listings"}
+            </span>
+            <span className="font-display text-3xl font-extrabold text-[#1E0A3C]">
+              {totalCited}
+            </span>
           </div>
-          <div className="rounded-xl bg-[#F8F7FA] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#585163]">
-              {es ? "Curados Localmente" : "Hand-Curated Local"}
-            </p>
-            <p className="font-display mt-1.5 text-3xl font-extrabold text-[#1E0A3C]">
+          <div className="flex items-baseline gap-2.5 rounded-2xl bg-[#FFFFFF] px-4 py-4 shadow-[0_2px_8px_rgba(30,10,60,0.05)]">
+            <span className="font-display text-xl font-extrabold text-[#1E0A3C]">
               {counts.hand_curated}
-            </p>
+            </span>
+            <span className="text-xs font-medium text-[#585163]">
+              {es ? "curados" : "hand curated"}
+            </span>
           </div>
-          <div className="rounded-xl bg-[#F8F7FA] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#585163]">
-              {es ? "Calendarios iCal de Bibliotecas" : "Library iCal Feeds"}
-            </p>
-            <p className="font-display mt-1.5 text-3xl font-extrabold text-[#1E0A3C]">
+          <div className="flex items-baseline gap-2.5 rounded-2xl bg-[#FFFFFF] px-4 py-4 shadow-[0_2px_8px_rgba(30,10,60,0.05)]">
+            <span className="font-display text-xl font-extrabold text-[#1E0A3C]">
               {counts.ical}
-            </p>
+            </span>
+            <span className="text-xs font-medium text-[#585163]">
+              {es ? "calendarios iCal" : "library iCal"}
+            </span>
           </div>
-          <div className="rounded-xl bg-[#F8F7FA] p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#585163]">
-              {es ? "Ilustraciones SVG Originales" : "Custom SVG Artwork"}
-            </p>
-            <p className="font-display mt-1.5 text-3xl font-extrabold text-[#1E0A3C]">
-              8 / 8 {es ? "Originales" : "Original"}
-            </p>
+          <div className="flex items-baseline gap-2.5 rounded-2xl bg-[#FFDE96]/35 px-4 py-4">
+            <span className="font-display text-xl font-extrabold text-[#1E0A3C]">8</span>
+            <span className="text-xs font-medium text-[#3A3247]">
+              {es ? "ilustraciones SVG de respaldo" : "original fallback SVGs (8 categories)"}
+            </span>
           </div>
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#EEEDF2] pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EEEDF2] pb-4">
           <div className="flex flex-wrap gap-5" role="group" aria-label="Filter by ingestion source">
             {(
               [
-                { key: "all", label: "All Sources" },
-                { key: "hand_curated", label: "Hand-Curated" },
+                { key: "all", label: "All sources" },
+                { key: "hand_curated", label: "Hand curated" },
                 { key: "ical", label: "Library iCal" },
                 { key: "ticketmaster", label: "Ticketmaster" },
               ] as const
@@ -137,12 +153,12 @@ export default function SourcesPage() {
             })}
           </div>
 
-          <div className="relative min-w-[240px] flex-1 sm:max-w-xs">
+          <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
             <label htmlFor="sources-search" className="visually-hidden">
               Search cited sources
             </label>
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#716B7A]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#585163]"
               aria-hidden="true"
             />
             <input
@@ -150,38 +166,70 @@ export default function SourcesPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter by org, event, or URL..."
-              className="h-10 w-full rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] pl-9 pr-3 text-xs text-[#1E0A3C] placeholder:text-[#716B7A]"
+              placeholder="Filter by org, event, or domain..."
+              className="h-10 w-full rounded-full border border-[#EEEDF2] bg-[#F8F7FA] pl-9 pr-3 text-xs text-[#1E0A3C] placeholder:text-[#585163] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#D1410C]"
             />
           </div>
         </div>
       </section>
 
-      {/* Hairline Events Citations Table */}
-      <div className="overflow-x-auto rounded-xl border border-[#EEEDF2] bg-[#FFFFFF]">
+      {/* Mobile & Tablet Cards (< lg) */}
+      <div className="space-y-3 lg:hidden">
+        {filtered.map((ev) => (
+          <div
+            key={ev.id}
+            className="rounded-2xl bg-[#FFFFFF] p-4 shadow-[0_2px_8px_rgba(30,10,60,0.05)]"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <h2 className="font-display text-sm font-bold text-[#1E0A3C]">{ev.title}</h2>
+              <span className="shrink-0 rounded-full bg-[#F8F7FA] px-2.5 py-0.5 text-[11px] font-medium text-[#585163]">
+                {formatSourceType(ev.source_type)}
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-[#585163]">
+              {ev.org} · {ev.county}
+            </p>
+            <p className="mt-1 text-[11px] text-[#585163]">
+              {ev.image_credit ?? "Original Sunroom SVG"}
+            </p>
+            <a
+              href={ev.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-[#D1410C] hover:underline"
+            >
+              <span>{getDomain(ev.source_url)}</span>
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop Table (lg+) */}
+      <div className="hidden overflow-x-auto rounded-2xl bg-[#FFFFFF] shadow-[0_2px_12px_rgba(30,10,60,0.05)] lg:block">
         <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             Complete list of cited community event sources and artwork attributions for Sunroom
           </caption>
           <thead>
-            <tr className="border-b border-[#EEEDF2] bg-[#F8F7FA] text-xs font-semibold uppercase tracking-wider text-[#585163]">
+            <tr className="border-b border-[#EEEDF2] bg-[#FFF0EB]/45 text-xs font-semibold text-[#585163]">
               <th scope="col" className="px-5 py-3.5">Event</th>
-              <th scope="col" className="px-5 py-3.5">Organizer &amp; County</th>
-              <th scope="col" className="px-5 py-3.5">Ingestion</th>
-              <th scope="col" className="px-5 py-3.5">Media Credit</th>
-              <th scope="col" className="px-5 py-3.5">Primary Source URL</th>
+              <th scope="col" className="px-5 py-3.5">Organizer &amp; county</th>
+              <th scope="col" className="px-5 py-3.5">Source type</th>
+              <th scope="col" className="px-5 py-3.5">Photo credit</th>
+              <th scope="col" className="px-5 py-3.5">Original link</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#EEEDF2]">
             {filtered.map((ev) => (
-              <tr key={ev.id} className="transition-colors hover:bg-[#F8F7FA]">
+              <tr key={ev.id} className="transition-colors hover:bg-[#FFF0EB]/25">
                 <td className="font-display px-5 py-3.5 font-semibold text-[#1E0A3C]">{ev.title}</td>
                 <td className="px-5 py-3.5 text-xs font-medium text-[#585163]">
                   {ev.org} ({ev.county})
                 </td>
                 <td className="px-5 py-3.5">
-                  <span className="inline-block whitespace-nowrap rounded-md bg-[#F8F7FA] px-2 py-0.5 text-xs font-semibold text-[#3A3247]">
-                    {ev.source_type.replace("_", " ")}
+                  <span className="inline-block whitespace-nowrap rounded-full bg-[#F8F7FA] px-2.5 py-0.5 text-xs font-medium text-[#3A3247]">
+                    {formatSourceType(ev.source_type)}
                   </span>
                 </td>
                 <td className="px-5 py-3.5 text-xs text-[#585163]">
@@ -194,7 +242,7 @@ export default function SourcesPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#D1410C] hover:underline"
                   >
-                    <span>Official Source</span>
+                    <span>{getDomain(ev.source_url)}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 </td>
@@ -207,28 +255,66 @@ export default function SourcesPage() {
       {/* Ongoing Community Services & 24/7 Helplines Citations */}
       <section aria-label="Ongoing Services and Helplines Citations">
         <h2 className="font-display text-2xl font-bold text-[#1E0A3C]">
-          Ongoing Community Services &amp; 24/7 Helpline Sources ({filteredServices.length + filteredHelplines.length})
+          Ongoing services &amp; 24/7 helplines ({filteredServices.length + filteredHelplines.length})
         </h2>
         <p className="mt-1 text-sm text-[#585163]">
-          Verified directory entries for food assistance, sliding-scale healthcare, senior care, legal aid, housing stabilization, and 24/7 crisis support.
+          Verified directory entries for food pantries, clinics, senior care, legal aid, housing help, and crisis lines.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-[#EEEDF2] bg-[#FFFFFF]">
+
+        {/* Mobile & Tablet cards */}
+        <div className="mt-4 space-y-3 lg:hidden">
+          {filteredHelplines.map((line) => (
+            <div key={line.id} className="rounded-2xl bg-[#FFFFFF] p-4 shadow-[0_2px_8px_rgba(30,10,60,0.05)]">
+              <p className="font-semibold text-[#1E0A3C]">{line.name}</p>
+              <p className="mt-1 text-xs text-[#585163]">Regional · {line.number} · 24/7 active</p>
+              <a
+                href={line.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#D1410C] hover:underline"
+              >
+                <span>{getDomain(line.source_url)}</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
+          ))}
+          {filteredServices.map((svc) => (
+            <div key={svc.id} className="rounded-2xl bg-[#FFFFFF] p-4 shadow-[0_2px_8px_rgba(30,10,60,0.05)]">
+              <p className="font-semibold text-[#1E0A3C]">{svc.name}</p>
+              <p className="mt-1 text-xs text-[#585163]">
+                {svc.org} · {svc.county} · Verified {svc.last_verified}
+              </p>
+              <a
+                href={svc.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#D1410C] hover:underline"
+              >
+                <span>{getDomain(svc.source_url)}</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop table */}
+        <div className="mt-4 hidden overflow-x-auto rounded-2xl bg-[#FFFFFF] shadow-[0_2px_12px_rgba(30,10,60,0.05)] lg:block">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm">
             <caption className="sr-only">Verified sources for ongoing community services and helplines</caption>
             <thead>
-              <tr className="border-b border-[#EEEDF2] bg-[#F8F7FA] text-xs font-semibold uppercase tracking-wider text-[#585163]">
-                <th scope="col" className="px-5 py-3.5">Resource / Helpline</th>
-                <th scope="col" className="px-5 py-3.5">Organization / County</th>
-                <th scope="col" className="px-5 py-3.5">Last Verified</th>
-                <th scope="col" className="px-5 py-3.5">Citation Link</th>
+              <tr className="border-b border-[#EEEDF2] bg-[#FFF0EB]/45 text-xs font-semibold text-[#585163]">
+                <th scope="col" className="px-5 py-3.5">Resource or helpline</th>
+                <th scope="col" className="px-5 py-3.5">Organization &amp; county</th>
+                <th scope="col" className="px-5 py-3.5">Last verified</th>
+                <th scope="col" className="px-5 py-3.5">Source link</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EEEDF2]">
               {filteredHelplines.map((line) => (
-                <tr key={line.id} className="transition-colors hover:bg-[#F8F7FA]">
+                <tr key={line.id} className="transition-colors hover:bg-[#FFF0EB]/25">
                   <td className="px-5 py-3.5 font-semibold text-[#1E0A3C]">{line.name}</td>
                   <td className="px-5 py-3.5 text-xs text-[#585163]">Statewide / Regional · {line.number}</td>
-                  <td className="px-5 py-3.5 text-xs text-[#0F766E] font-semibold">24/7 Active</td>
+                  <td className="px-5 py-3.5 text-xs font-semibold text-[#0F766E]">24/7 Active</td>
                   <td className="px-5 py-3.5">
                     <a
                       href={line.source_url}
@@ -236,14 +322,14 @@ export default function SourcesPage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#D1410C] hover:underline"
                     >
-                      <span>Official Source</span>
+                      <span>{getDomain(line.source_url)}</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </a>
                   </td>
                 </tr>
               ))}
               {filteredServices.map((svc) => (
-                <tr key={svc.id} className="transition-colors hover:bg-[#F8F7FA]">
+                <tr key={svc.id} className="transition-colors hover:bg-[#FFF0EB]/25">
                   <td className="px-5 py-3.5 font-semibold text-[#1E0A3C]">{svc.name}</td>
                   <td className="px-5 py-3.5 text-xs text-[#585163]">{svc.org} · {svc.county}</td>
                   <td className="px-5 py-3.5 text-xs text-[#585163]">{svc.last_verified}</td>
@@ -254,7 +340,7 @@ export default function SourcesPage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#D1410C] hover:underline"
                     >
-                      <span>Official Source</span>
+                      <span>{getDomain(svc.source_url)}</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </a>
                   </td>

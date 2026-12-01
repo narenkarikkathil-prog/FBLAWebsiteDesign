@@ -1,0 +1,5 @@
+# Sources, About & Account — Page Overrides
+
+- **Sources (`/sources`):** One compact stats row in varied sizes instead of 4 identical cards. Clarify `"Custom SVG artwork"` stat so it doesn't contradict Wikimedia photo credits. Table uses sentence-case headers, actual domain links (e.g. `pascolibraries.org`) with external-link icon, and quiet ingestion chips (`hand curated`, `ical`). Collapses to cards on mobile.
+- **About (`/about`):** Readable story: why Sunroom exists & who it's for -> community survey callout (exact stats) -> how it works (nightly sync flow + scoring weights visual) -> accessibility & WCAG table (green/neutral passing badges + foreground/background swatch pairs, exact ratios preserved) -> competition readiness.
+- **Account (`/account`):** Settings layout with compact profile header (no duplicated bio), sticky section nav on desktop (`Profile`, `Interests`, `Accessibility`, `Privacy`), inline `"Private by default"` reassurance near saves, single `"Judge mode"` chip for judge account, and `"Save changes"` shown only when dirty.
