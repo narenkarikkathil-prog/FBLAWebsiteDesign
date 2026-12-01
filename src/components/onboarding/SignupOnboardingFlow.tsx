@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
   Check,
   Eye,
   EyeOff,
@@ -16,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { SunroomLogo } from "@/components/brand/SunroomLogo";
+import { AccessibilityControls } from "@/components/layout/AccessibilityControls";
 import { useSunroom } from "@/context/SunroomContext";
 import {
   checkEmailExists,
@@ -40,7 +42,8 @@ type UsernameStatus = "idle" | "checking" | "available" | "taken" | "invalid";
 export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowProps) {
   const router = useRouter();
   const reducedMotion = useReducedMotion();
-  const { registerUser, triggerWelcomeWipe, setSignupFlowActive } = useSunroom();
+  const { registerUser, loginWithCredentials, triggerWelcomeWipe, setSignupFlowActive, locale } = useSunroom();
+  const es = locale === "es";
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -235,13 +238,30 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={onSwitchToSignIn}
-            className="cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold text-[#172623] transition-colors hover:bg-[#F7F8F7] hover:text-[#D95D24]"
-          >
-            Sign In
-          </button>
+          <div className="flex items-center gap-2">
+            <AccessibilityControls />
+            <button
+              type="button"
+              onClick={async () => {
+                const res = await loginWithCredentials("fbla_judge", "SunroomJudge2026!");
+                if (res.ok) {
+                  setSignupFlowActive(false);
+                  router.push("/");
+                }
+              }}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#EEEDF2] bg-[#F8F7FA] px-2.5 py-1.5 text-xs font-semibold text-[#1E0A3C] transition-colors hover:border-[#D95D24]/40 hover:bg-[#FFF8F4] hover:text-[#D95D24]"
+            >
+              <Award className="h-3.5 w-3.5 text-[#D95D24]" aria-hidden="true" />
+              <span>{es ? "Juez FBLA" : "Sign in as FBLA Judge"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onSwitchToSignIn}
+              className="cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold text-[#172623] transition-colors hover:bg-[#F7F8F7] hover:text-[#D95D24]"
+            >
+              {es ? "Iniciar Sesión" : "Sign In"}
+            </button>
+          </div>
         </div>
 
         {/* Thin 2px Animated Progress Bar */}

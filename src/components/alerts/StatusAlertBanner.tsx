@@ -5,7 +5,8 @@ import { AlertCircle, X } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 
 export function StatusAlertBanner() {
-  const { events, activeUser, userEvents, dismissedAlerts, dismissStatusAlert, openEventModal, signupFlowActive } = useSunroom();
+  const { events, activeUser, userEvents, dismissedAlerts, dismissStatusAlert, openEventModal, signupFlowActive, locale } = useSunroom();
+  const es = locale === "es";
 
   if (signupFlowActive) return null;
 
@@ -34,10 +35,16 @@ export function StatusAlertBanner() {
   const isSaved = savedSet.has(topAlert.id);
   const statusLabel =
     topAlert.status === "cancelled"
-      ? "Cancelled"
+      ? es
+        ? "Cancelado"
+        : "Cancelled"
       : topAlert.status === "postponed"
-        ? "Postponed"
-        : "Time Changed";
+        ? es
+          ? "Pospuesto"
+          : "Postponed"
+        : es
+          ? "Cambio de Hora"
+          : "Time Changed";
 
   return (
     <div
@@ -51,7 +58,7 @@ export function StatusAlertBanner() {
           <p className="truncate text-xs font-medium text-[#1E0A3C] sm:text-[13px]">
             {isSaved && (
               <span className="mr-1.5 inline-block rounded bg-[#D1410C] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                Saved
+                {es ? "Guardado" : "Saved"}
               </span>
             )}
             <span className="font-semibold">{statusLabel}:</span>{" "}
@@ -67,7 +74,7 @@ export function StatusAlertBanner() {
             ) : null}
             {activeAlerts.length > 1 && (
               <span className="ml-2 text-xs text-[#716B7A]">
-                (+{activeAlerts.length - 1} more)
+                (+{activeAlerts.length - 1} {es ? "más" : "more"})
               </span>
             )}
           </p>

@@ -64,6 +64,8 @@ export function SiteHeader() {
     acceptFriend,
     declineFriend,
     dismissUserNotification,
+    undismissUserNotification,
+    clearAllNotifications,
     openEventModal,
     locale,
     setLocale,
@@ -73,6 +75,8 @@ export function SiteHeader() {
     setHighContrast,
     dyslexiaSpacing,
     setDyslexiaSpacing,
+    limitMotion,
+    setLimitMotion,
     resetA11ySettings,
     globalSearchQuery,
     setGlobalSearchQuery,
@@ -127,15 +131,27 @@ export function SiteHeader() {
     dismissedKeys.has(`${ev.id}|${ev.status_updated_at}`),
   );
 
-  const unreadUserNotifs = userNotifications.filter((n) => !n.read);
+  const activeUserNotifs = userNotifications.filter((n) => !n.dismissed);
+  const dismissedUserNotifs = userNotifications.filter((n) => Boolean(n.dismissed));
+  const unreadUserNotifs = activeUserNotifs.filter((n) => !n.read);
   const totalUnreadCount = unreadAlerts.length + unreadUserNotifs.length;
+  const totalDismissedCount = dismissedNotifications.length + dismissedUserNotifs.length;
+  const hasAnyActiveNotifications = unreadAlerts.length > 0 || activeUserNotifs.length > 0;
+
+  const es = locale === "es";
 
   const formatStatus = (status: string) =>
     status === "cancelled"
-      ? "Cancelled"
+      ? es
+        ? "Cancelado"
+        : "Cancelled"
       : status === "postponed"
-        ? "Postponed"
-        : "Time Changed";
+        ? es
+          ? "Pospuesto"
+          : "Postponed"
+        : es
+          ? "Cambio de Hora"
+          : "Time Changed";
 
   const statusPillClass = (status: string) => {
     if (status === "cancelled") {
@@ -361,6 +377,20 @@ export function SiteHeader() {
                         <span className="pointer-events-none absolute left-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform peer-checked:translate-x-4" />
                       </span>
                     </label>
+
+                    <label className="flex min-h-[36px] cursor-pointer items-center justify-between gap-3">
+                      <span className="font-medium text-[#3A3247]">{t("limitMotionLabel")}</span>
+                      <span className="relative inline-flex items-center">
+                        <input
+                          type="checkbox"
+                          checked={limitMotion}
+                          onChange={(e) => setLimitMotion(e.target.checked)}
+                          className="peer sr-only"
+                        />
+                        <span className="h-5 w-9 rounded-full bg-[#D2D0D7] transition-colors peer-checked:bg-[#D1410C] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D1410C] peer-focus-visible:ring-offset-2" />
+                        <span className="pointer-events-none absolute left-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform peer-checked:translate-x-4" />
+                      </span>
+                    </label>
                   </div>
 
                   <button
@@ -385,7 +415,7 @@ export function SiteHeader() {
                 setNotifOpen((prev) => !prev);
               }}
               aria-expanded={notifOpen}
-              aria-label={`${t("notifications")} (${totalUnreadCount} active, ${dismissedNotifications.length} dismissed)`}
+              aria-label={`${t("notifications")} (${totalUnreadCount} active, ${totalDismissedCount} dismissed)`}
               className="relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#3A3247] transition-colors hover:bg-[#F8F7FA] hover:text-[#1E0A3C]"
             >
               <Bell className="h-4.5 w-4.5" aria-hidden="true" />
@@ -393,7 +423,7 @@ export function SiteHeader() {
                 <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D1410C] px-1 text-[10px] font-bold text-white">
                   {totalUnreadCount}
                 </span>
-              ) : dismissedNotifications.length > 0 ? (
+              ) : totalDismissedCount > 0 ? (
                 <span
                   className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#F05537]"
                   aria-hidden="true"
@@ -407,31 +437,42 @@ export function SiteHeader() {
                 aria-label="Schedule notifications and dismissed alerts"
                 className="fixed left-4 right-4 top-16 z-[1150] max-h-[75dvh] overflow-y-auto rounded-xl border border-[#EEEDF2] bg-[#FFFFFF] p-4 text-[#3A3247] shadow-[0_12px_32px_rgba(30,10,60,0.12)] sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-96"
               >
-                <div className="flex items-center justify-between border-b border-[#EEEDF2] pb-2.5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#EEEDF2] pb-2.5">
                   <h2 className="font-display text-sm font-bold text-[#1E0A3C]">
-                    Notifications
+                    {t("notifications")}
                   </h2>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNotifOpen(false);
-                      notifBellRef.current?.focus();
-                    }}
-                    aria-label="Close notifications"
-                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#585163] hover:bg-[#F8F7FA]"
-                  >
-                    <X className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {hasAnyActiveNotifications && (
+                      <button
+                        type="button"
+                        onClick={clearAllNotifications}
+                        className="cursor-pointer rounded-md bg-[#F8F7FA] px-2.5 py-1 text-[11px] font-semibold text-[#D1410C] transition-colors hover:bg-[#FFF0EB]"
+                      >
+                        {es ? "Borrar Todo" : "Clear All"}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNotifOpen(false);
+                        notifBellRef.current?.focus();
+                      }}
+                      aria-label={es ? "Cerrar notificaciones" : "Close notifications"}
+                      className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#585163] hover:bg-[#F8F7FA]"
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Friend Requests & Circle Notifications */}
-                {userNotifications.length > 0 && (
+                {activeUserNotifs.length > 0 && (
                   <div className="mt-3 border-b border-[#EEEDF2] pb-3">
                     <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#D1410C]">
-                      Friend &amp; Circle Activity ({userNotifications.length})
+                      {es ? "Actividad de Amigos y Círculos" : "Friend & Circle Activity"} ({activeUserNotifs.length})
                     </p>
                     <div className="divide-y divide-[#EEEDF2]">
-                      {userNotifications.map((notif) => (
+                      {activeUserNotifs.map((notif) => (
                         <div key={notif.id} className="py-2.5 first:pt-1 last:pb-1">
                           <p className="text-xs font-medium text-[#1E0A3C]">{notif.message}</p>
                           <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -442,14 +483,14 @@ export function SiteHeader() {
                                   onClick={() => acceptFriend(notif.related_id!)}
                                   className="cursor-pointer rounded-md bg-[#D1410C] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#B8380A]"
                                 >
-                                  Accept
+                                  {es ? "Aceptar" : "Accept"}
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => declineFriend(notif.related_id!)}
                                   className="cursor-pointer rounded-md border border-[#D2D0D7] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-[#3A3247] hover:bg-[#F8F7FA]"
                                 >
-                                  Decline
+                                  {es ? "Rechazar" : "Decline"}
                                 </button>
                               </>
                             ) : (
@@ -459,7 +500,7 @@ export function SiteHeader() {
                                 className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#585163] hover:text-[#1E0A3C]"
                               >
                                 <Check className="h-3 w-3" aria-hidden="true" />
-                                <span>Dismiss</span>
+                                <span>{es ? "Descartar" : "Dismiss"}</span>
                               </button>
                             )}
                           </div>
@@ -472,11 +513,13 @@ export function SiteHeader() {
                 {/* Unread / Active Schedule Alerts */}
                 <div className="mt-3">
                   <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#716B7A]">
-                    Active Updates ({unreadAlerts.length})
+                    {es ? "Avisos Activos" : "Active Updates"} ({unreadAlerts.length})
                   </p>
                   {unreadAlerts.length === 0 ? (
                     <p className="rounded-lg bg-[#F8F7FA] p-3 text-xs text-[#585163]">
-                      All current schedule notices have been reviewed.
+                      {es
+                        ? "Todos los avisos de horario actuales han sido revisados."
+                        : "All current schedule notices have been reviewed."}
                     </p>
                   ) : (
                     <div className="divide-y divide-[#EEEDF2]">
@@ -494,7 +537,7 @@ export function SiteHeader() {
                               className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-[#716B7A] hover:text-[#1E0A3C]"
                             >
                               <Check className="h-3 w-3" aria-hidden="true" />
-                              <span>Dismiss</span>
+                              <span>{es ? "Descartar" : "Dismiss"}</span>
                             </button>
                           </div>
                           <button
@@ -519,14 +562,34 @@ export function SiteHeader() {
                 {/* Dismissed Notifications History */}
                 <div className="mt-3 border-t border-[#EEEDF2] pt-3">
                   <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#716B7A]">
-                    Dismissed Updates ({dismissedNotifications.length})
+                    {es ? "Descartadas" : "Dismissed"} ({totalDismissedCount})
                   </p>
-                  {dismissedNotifications.length === 0 ? (
+                  {totalDismissedCount === 0 ? (
                     <p className="rounded-lg bg-[#F8F7FA] p-3 text-xs text-[#585163]">
-                      No dismissed timing or postponement alerts yet.
+                      {es
+                        ? "Aún no hay notificaciones ni avisos descartados."
+                        : "No dismissed notifications or schedule alerts yet."}
                     </p>
                   ) : (
                     <div className="divide-y divide-[#EEEDF2]">
+                      {dismissedUserNotifs.map((notif) => (
+                        <div key={notif.id} className="py-2.5 first:pt-1 last:pb-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-block rounded-full bg-[#F8F7FA] px-2 py-0.5 text-[10px] font-semibold text-[#585163]">
+                              {es ? "Actividad" : "Circle Activity"}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => undismissUserNotification(notif.id)}
+                              className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#585163] hover:text-[#D1410C]"
+                            >
+                              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                              <span>{es ? "Restaurar" : "Undismiss"}</span>
+                            </button>
+                          </div>
+                          <p className="mt-1 text-xs font-medium text-[#585163]">{notif.message}</p>
+                        </div>
+                      ))}
                       {dismissedNotifications.map((ev) => (
                         <div key={ev.id} className="py-2.5 first:pt-1 last:pb-1">
                           <div className="flex items-center justify-between gap-2">
@@ -539,7 +602,7 @@ export function SiteHeader() {
                               className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#585163] hover:text-[#D1410C]"
                             >
                               <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                              <span>Restore</span>
+                              <span>{es ? "Restaurar" : "Undismiss"}</span>
                             </button>
                           </div>
                           <button

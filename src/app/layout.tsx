@@ -4,7 +4,6 @@ import "./globals.css";
 import { SunroomProvider } from "@/context/SunroomContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { StatusAlertBanner } from "@/components/alerts/StatusAlertBanner";
 import { PinFlipModal } from "@/components/pins/PinFlipModal";
 import { OnboardingModal } from "@/components/onboarding/OnboardingModal";
 import { SuggestResourceModal } from "@/components/services/SuggestResourceModal";
@@ -39,7 +38,6 @@ export default function RootLayout({
     <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col bg-[#FFFFFF] text-[#3A3247] antialiased">
         <SunroomProvider>
-          <StatusAlertBanner />
           <SiteHeader />
           <main id="main-content" className="flex-1">
             {children}

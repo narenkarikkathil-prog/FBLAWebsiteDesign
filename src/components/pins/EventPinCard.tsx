@@ -5,6 +5,7 @@ import { Bookmark, Star, Users } from "lucide-react";
 import type { ScoredEvent } from "@/lib/scoring";
 import { useSunroom } from "@/context/SunroomContext";
 import { EventMedia } from "@/components/pins/EventMedia";
+import { translateCardText, translatePriceLabel } from "@/lib/i18n";
 
 interface EventPinCardProps {
   scored: ScoredEvent;
@@ -23,15 +24,19 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
   const isTopMatch = score >= 0.72 || (rank !== undefined && rank < 3);
 
   const startDate = new Date(event.start_time);
-  const dateSticker = startDate.toLocaleDateString("en-US", {
+  const dateLocale = es ? "es-US" : "en-US";
+  const dateSticker = startDate.toLocaleDateString(dateLocale, {
     weekday: "short",
     month: "short",
     day: "numeric",
   });
-  const timeSticker = startDate.toLocaleTimeString("en-US", {
+  const timeSticker = startDate.toLocaleTimeString(dateLocale, {
     hour: "numeric",
     minute: "2-digit",
   });
+  const displayTitle = translateCardText(event.title, locale);
+  const displayOrg = translateCardText(event.org, locale);
+  const displayPrice = translatePriceLabel(event.price_label, event.price, locale);
 
   return (
     <article
@@ -61,10 +66,16 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
           {event.status !== "active" && (
             <span className="rounded-md bg-[#C93638] px-2 py-0.5 text-[11px] font-bold text-white shadow-xs">
               {event.status === "cancelled"
-                ? "Cancelled"
+                ? es
+                  ? "Cancelado"
+                  : "Cancelled"
                 : event.status === "postponed"
-                  ? "Postponed"
-                  : "Time Changed"}
+                  ? es
+                    ? "Pospuesto"
+                    : "Postponed"
+                  : es
+                    ? "Cambio de Hora"
+                    : "Time Changed"}
             </span>
           )}
           {isSignedUp && (
@@ -125,13 +136,13 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
       >
         <div>
           <h2 className="font-display line-clamp-2 text-[16px] font-bold leading-snug text-[#1E0A3C] transition-colors group-hover:text-[#D1410C]">
-            {event.title}
+            {displayTitle}
           </h2>
           <p className="mt-1.5 text-[13px] font-semibold text-[#D1410C]">
             {dateSticker} · {timeSticker}
           </p>
           <p className="mt-1 truncate text-[13px] text-[#585163]">
-            {event.org} · {event.county} County
+            {displayOrg} · {es ? `Condado de ${event.county}` : `${event.county} County`}
           </p>
         </div>
 
@@ -141,7 +152,7 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
               event.price === 0 ? "text-[#0F766E]" : "text-[#3A3247]"
             }`}
           >
-            {event.price_label}
+            {displayPrice}
           </span>
           {friendsGoing > 0 && (
             <span className="inline-flex items-center gap-1 text-xs font-medium text-[#585163]">

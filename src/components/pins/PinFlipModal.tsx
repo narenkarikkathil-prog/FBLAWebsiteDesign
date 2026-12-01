@@ -18,6 +18,7 @@ import { useSunroom } from "@/context/SunroomContext";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { getCategoryLabel } from "@/lib/constants";
 import { trackMetric } from "@/lib/analytics";
+import { translateAccessTag, translateCardText, translatePriceLabel } from "@/lib/i18n";
 import type { EventVisibility } from "@/types/sunroom";
 
 export function PinFlipModal() {
@@ -39,7 +40,9 @@ export function PinFlipModal() {
     activeUser,
     isAuthenticated,
     sendDirectMessage,
+    locale,
   } = useSunroom();
+  const es = locale === "es";
 
   const acceptedFriends = useMemo(
     () =>
@@ -186,14 +189,14 @@ export function PinFlipModal() {
                       </span>
                     ))}
                     <span className="rounded-full bg-[#62C4DA]/30 px-2.5 py-0.5 text-xs font-semibold text-[#1E0A3C]">
-                      {ev.county} County
+                      {es ? `Condado de ${ev.county}` : `${ev.county} County`}
                     </span>
                   </div>
                   <h1 id="pin-modal-title" className="mt-2 font-display text-2xl font-semibold leading-tight text-[#1E0A3C] sm:text-3xl">
-                    {ev.title}
+                    {translateCardText(ev.title, locale)}
                   </h1>
                   <p className="mt-1 text-sm font-medium text-[#585163]">
-                    Hosted by {ev.org}
+                    {es ? `Organizado por ${translateCardText(ev.org, locale)}` : `Hosted by ${ev.org}`}
                   </p>
                 </div>
 
@@ -201,7 +204,7 @@ export function PinFlipModal() {
                   type="button"
                   onClick={closeEventModal}
                   autoFocus
-                  aria-label="Close event details"
+                  aria-label={es ? "Cerrar detalles del evento" : "Close event details"}
                   className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D2D0D7] bg-[#F8F7FA] text-[#1E0A3C] hover:bg-[#EEEDF2]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -210,32 +213,40 @@ export function PinFlipModal() {
 
               {ev.status !== "active" && (
                 <div className="mt-4 rounded-xl border border-[#FFDE96] bg-[#FFDE96]/35 p-3 text-sm font-medium text-[#1E0A3C]">
-                  <strong className="text-[#D1410C]">Schedule Update ({ev.status.replace("_", " ")}):</strong>{" "}
-                  {ev.status_note ?? "Check organizer page for updated timing."}
+                  <strong className="text-[#D1410C]">
+                    {es ? "Actualización de Horario" : `Schedule Update (${ev.status.replace("_", " ")})`}:
+                  </strong>{" "}
+                  {ev.status_note ?? (es ? "Consulta la página del organizador." : "Check organizer page for updated timing.")}
                 </div>
               )}
 
               <div className="mt-5 space-y-5">
-                <p className="text-base leading-relaxed text-[#1E0A3C]">{ev.description}</p>
+                <p className="text-base leading-relaxed text-[#1E0A3C]">{translateCardText(ev.description, locale)}</p>
 
                 <div className="grid gap-4 rounded-2xl border border-[#EEEDF2] bg-[#F8F7FA] p-4 sm:grid-cols-2">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#585163]">When &amp; Cost</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#585163]">
+                      {es ? "Cuándo y Costo" : "When & Cost"}
+                    </p>
                     <p className="mt-1 text-sm font-semibold text-[#1E0A3C]">
-                      {startDate?.toLocaleDateString("en-US", {
+                      {startDate?.toLocaleDateString(es ? "es-US" : "en-US", {
                         weekday: "long",
                         month: "long",
                         day: "numeric",
                       })}
                     </p>
                     <p className="text-sm text-[#1E0A3C]">
-                      {startDate?.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} ·{" "}
-                      <span className="font-semibold text-[#D1410C]">{ev.price_label}</span>
+                      {startDate?.toLocaleTimeString(es ? "es-US" : "en-US", { hour: "numeric", minute: "2-digit" })} ·{" "}
+                      <span className="font-semibold text-[#D1410C]">
+                        {translatePriceLabel(ev.price_label, ev.price, locale)}
+                      </span>
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#585163]">Where</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#585163]">
+                      {es ? "Dónde" : "Where"}
+                    </p>
                     <p className="mt-1 flex items-start gap-1.5 text-sm font-semibold text-[#1E0A3C]">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D1410C]" aria-hidden="true" />
                       <span>{ev.location}</span>
@@ -246,13 +257,15 @@ export function PinFlipModal() {
 
                 {ev.access_needs.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-[#585163]">Accessibility:</span>
+                    <span className="text-xs font-semibold text-[#585163]">
+                      {es ? "Accesibilidad:" : "Accessibility:"}
+                    </span>
                     {ev.access_needs.map((tag) => (
                       <span
                         key={tag}
                         className="rounded-full border border-[#EEEDF2] bg-[#F8F7FA] px-2.5 py-0.5 text-xs font-medium text-[#1E0A3C]"
                       >
-                        {tag.replace(/_/g, " ")}
+                        {translateAccessTag(tag, locale)}
                       </span>
                     ))}
                   </div>

@@ -21,6 +21,7 @@ import {
   DEMO_FRIENDSHIPS,
   DEMO_GROUPS,
   DEMO_MESSAGES,
+  DEMO_NOTIFICATIONS,
   DEMO_USER_EVENTS,
   DEMO_USERS,
   GUEST_PROFILE,
@@ -31,13 +32,47 @@ const LS_KEYS = {
   loggedOut: "sunroom_logged_out_v1",
   registeredAccounts: "sunroom_registered_accounts_v1",
   notifications: "sunroom_user_notifications_v1",
+  dismissedNotifIds: "sunroom_dismissed_notif_ids_v1",
   userEvents: "sunroom_user_events_v1",
   dismissedAlerts: "sunroom_dismissed_alerts_v1",
   boards: "sunroom_boards_v1",
   groups: "sunroom_groups_v1",
   messages: "sunroom_messages_v1",
   friendships: "sunroom_friendships_v1",
+  demoSeedHydrated: "sunroom_demo_seed_hydrated_v2",
 };
+
+function mergeById<T extends { id: string }>(existing: T[], seeded: T[]): T[] {
+  const seen = new Set(existing.map((item) => item.id));
+  return [...existing, ...seeded.filter((item) => !seen.has(item.id))];
+}
+
+export function ensureDemoSeedHydrated(): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (window.localStorage.getItem(LS_KEYS.demoSeedHydrated) === "true") return;
+    const friendships = safeRead<Friendship[]>(LS_KEYS.friendships, []);
+    const groups = safeRead<CommunityGroup[]>(LS_KEYS.groups, []);
+    const boards = safeRead<EventBoard[]>(LS_KEYS.boards, []);
+    const messages = safeRead<DirectMessage[]>(LS_KEYS.messages, []);
+    const userEvents = safeRead<UserEventState[]>(LS_KEYS.userEvents, []);
+
+    safeWrite(LS_KEYS.friendships, mergeById(friendships, DEMO_FRIENDSHIPS));
+    safeWrite(LS_KEYS.groups, mergeById(groups, DEMO_GROUPS));
+    safeWrite(LS_KEYS.boards, mergeById(boards, DEMO_BOARDS));
+    safeWrite(LS_KEYS.messages, mergeById(messages, DEMO_MESSAGES));
+
+    const ueSeen = new Set(userEvents.map((ue) => `${ue.user_id}|${ue.event_id}`));
+    safeWrite(LS_KEYS.userEvents, [
+      ...userEvents,
+      ...DEMO_USER_EVENTS.filter((ue) => !ueSeen.has(`${ue.user_id}|${ue.event_id}`)),
+    ]);
+
+    window.localStorage.setItem(LS_KEYS.demoSeedHydrated, "true");
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 interface StoredAccountRecord {
   username: string;
@@ -469,10 +504,45 @@ export function undismissAlert(userId: string, eventId: string, statusVersion: s
   return next.filter((d) => d.user_id === userId);
 }
 
+export function dismissAllAlerts(
+  userId: string,
+  events: { id: string; status_updated_at: string }[],
+): DismissedAlert[] {
+  const all = safeRead<DismissedAlert[]>(LS_KEYS.dismissedAlerts, []);
+  const next = [...all];
+  for (const ev of events) {
+    const exists = next.some(
+      (d) => d.user_id === userId && d.event_id === ev.id && d.status_version === ev.status_updated_at,
+    );
+    if (!exists) {
+      next.push({ user_id: userId, event_id: ev.id, status_version: ev.status_updated_at });
+    }
+  }
+  safeWrite(LS_KEYS.dismissedAlerts, next);
+  return next.filter((d) => d.user_id === userId);
+}
+
+interface DismissedNotifEntry {
+  userId: string;
+  notifId: string;
+}
+
+function getDismissedNotifIdSet(userId: string): Set<string> {
+  const entries = safeRead<DismissedNotifEntry[]>(LS_KEYS.dismissedNotifIds, []);
+  return new Set(entries.filter((e) => e.userId === userId).map((e) => e.notifId));
+}
+
 export function getUserNotifications(userId: string): UserNotification[] {
-  return safeRead<UserNotification[]>(LS_KEYS.notifications, []).filter(
-    (n) => n.recipient_user_id === userId,
-  );
+  const stored = safeRead<UserNotification[]>(LS_KEYS.notifications, DEMO_NOTIFICATIONS);
+  const storedIds = new Set(stored.map((n) => n.id));
+  const merged = [
+    ...stored,
+    ...DEMO_NOTIFICATIONS.filter((n) => n.recipient_user_id === userId && !storedIds.has(n.id)),
+  ];
+  const dismissedIds = getDismissedNotifIdSet(userId);
+  return merged
+    .filter((n) => n.recipient_user_id === userId)
+    .map((n) => (dismissedIds.has(n.id) ? { ...n, dismissed: true, read: true } : n));
 }
 
 export function addUserNotification(notif: Omit<UserNotification, "id" | "read" | "created_at">): UserNotification[] {
@@ -525,9 +595,21 @@ export function markNotificationRead(userId: string, notifId: string): UserNotif
 }
 
 export function dismissUserNotification(userId: string, notifId: string): UserNotification[] {
-  const all = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
-  const next = all.filter((n) => !(n.id === notifId && n.recipient_user_id === userId));
+  const all = safeRead<UserNotification[]>(LS_KEYS.notifications, DEMO_NOTIFICATIONS);
+  const existsInAll = all.some((n) => n.id === notifId && n.recipient_user_id === userId);
+  const base = existsInAll
+    ? all
+    : [...all, ...DEMO_NOTIFICATIONS.filter((n) => n.id === notifId && n.recipient_user_id === userId)];
+
+  const next = base.map((n) =>
+    n.id === notifId && n.recipient_user_id === userId ? { ...n, dismissed: true, read: true } : n,
+  );
   safeWrite(LS_KEYS.notifications, next);
+
+  const dismissedEntries = safeRead<DismissedNotifEntry[]>(LS_KEYS.dismissedNotifIds, []);
+  if (!dismissedEntries.some((e) => e.userId === userId && e.notifId === notifId)) {
+    safeWrite(LS_KEYS.dismissedNotifIds, [...dismissedEntries, { userId, notifId }]);
+  }
 
   const sb = getSupabaseClient();
   if (sb && isUuid(notifId)) {
@@ -540,7 +622,43 @@ export function dismissUserNotification(userId: string, notifId: string): UserNo
       body: JSON.stringify({ action: "dismiss_notification", notificationId: notifId }),
     }).catch(() => {});
   }
-  return next.filter((n) => n.recipient_user_id === userId);
+  return getUserNotifications(userId);
+}
+
+export function undismissUserNotification(userId: string, notifId: string): UserNotification[] {
+  const all = safeRead<UserNotification[]>(LS_KEYS.notifications, DEMO_NOTIFICATIONS);
+  const next = all.map((n) =>
+    n.id === notifId && n.recipient_user_id === userId ? { ...n, dismissed: false } : n,
+  );
+  safeWrite(LS_KEYS.notifications, next);
+
+  const dismissedEntries = safeRead<DismissedNotifEntry[]>(LS_KEYS.dismissedNotifIds, []);
+  safeWrite(
+    LS_KEYS.dismissedNotifIds,
+    dismissedEntries.filter((e) => !(e.userId === userId && e.notifId === notifId)),
+  );
+  return getUserNotifications(userId);
+}
+
+export function dismissAllUserNotifications(userId: string): UserNotification[] {
+  const current = getUserNotifications(userId);
+  const all = safeRead<UserNotification[]>(LS_KEYS.notifications, DEMO_NOTIFICATIONS);
+  const currentIds = new Set(current.map((n) => n.id));
+  const merged = [
+    ...all.filter((n) => n.recipient_user_id !== userId || !currentIds.has(n.id)),
+    ...current.map((n) => ({ ...n, dismissed: true, read: true })),
+  ];
+  safeWrite(LS_KEYS.notifications, merged);
+
+  const dismissedEntries = safeRead<DismissedNotifEntry[]>(LS_KEYS.dismissedNotifIds, []);
+  const nextEntries = [...dismissedEntries];
+  for (const n of current) {
+    if (!nextEntries.some((e) => e.userId === userId && e.notifId === n.id)) {
+      nextEntries.push({ userId, notifId: n.id });
+    }
+  }
+  safeWrite(LS_KEYS.dismissedNotifIds, nextEntries);
+  return getUserNotifications(userId);
 }
 
 export function getFriendships(): Friendship[] {
@@ -1274,11 +1392,17 @@ export async function loadSupabaseUsers(): Promise<UserProfile[]> {
   }
 
   if (remoteSynced) {
-    // Prune localStorage registeredAccounts of users deleted from Supabase
+    // Prune localStorage registeredAccounts of users deleted from Supabase, while preserving DEMO_USERS
     const remoteIds = new Set(remoteUsers.map((u) => u.id));
     const prunedLocal = getRegisteredAccounts().filter((acc) => remoteIds.has(acc.user.id));
     safeWrite(LS_KEYS.registeredAccounts, prunedLocal);
-    return remoteUsers;
+
+    const byKey = new Map<string, UserProfile>();
+    for (const u of [...DEMO_USERS, ...remoteUsers]) {
+      const key = u.email ? `email:${u.email.toLowerCase()}` : `id:${u.id}`;
+      byKey.set(key, u);
+    }
+    return Array.from(byKey.values());
   }
 
   // Offline fallback: return local accounts
@@ -1400,9 +1524,10 @@ export async function loadRemoteSocialState(
     safeWrite(LS_KEYS.friendships, mergedFriendships);
 
     // Trust remote notifications from Supabase so dismissed/accepted notifications don't reappear on refresh
-    const remoteNotifs = (data.notifications ?? []).sort(
-      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-    );
+    const dismissedIds = getDismissedNotifIdSet(userId);
+    const remoteNotifs = (data.notifications ?? [])
+      .map((n) => (dismissedIds.has(n.id) ? { ...n, dismissed: true, read: true } : n))
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
     const allStoredNotifs = safeRead<UserNotification[]>(LS_KEYS.notifications, []);
     const otherNotifs = allStoredNotifs.filter((n) => n.recipient_user_id !== userId);
     safeWrite(LS_KEYS.notifications, [...remoteNotifs, ...otherNotifs]);

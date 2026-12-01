@@ -6,6 +6,8 @@ import {
   Bell,
   Calendar,
   Check,
+  ChevronDown,
+  ChevronUp,
   Lock,
   LogIn,
   Mail,
@@ -53,6 +55,7 @@ export default function SocialPage() {
   const es = locale === "es";
 
   const [refreshing, setRefreshing] = useState(false);
+  const [friendsCollapsed, setFriendsCollapsed] = useState(false);
   const dmScrollRef = useRef<HTMLDivElement>(null);
   const prevThreadCountRef = useRef(0);
 
@@ -181,7 +184,7 @@ export default function SocialPage() {
   );
 
   const friendAcceptedNotifs = useMemo(
-    () => userNotifications.filter((n) => n.type === "friend_accepted"),
+    () => userNotifications.filter((n) => n.type === "friend_accepted" && !n.dismissed),
     [userNotifications],
   );
 
@@ -328,10 +331,26 @@ export default function SocialPage() {
           {/* Neighbors & Friends */}
           <section className={mobileSection === "groups" ? "hidden lg:block" : ""}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display flex items-center gap-2 text-xl font-bold text-[#1E0A3C]">
+              <button
+                type="button"
+                onClick={() => setFriendsCollapsed((prev) => !prev)}
+                aria-expanded={!friendsCollapsed}
+                aria-controls="friends-list-panel"
+                className="group flex cursor-pointer items-center gap-2 text-left"
+              >
                 <Users className="h-5 w-5 text-[#D1410C]" aria-hidden="true" />
-                <span>{es ? "Vecinos y Amigos" : "Neighbors & Friends"}</span>
-              </h2>
+                <h2 className="font-display text-xl font-bold text-[#1E0A3C] group-hover:text-[#D1410C]">
+                  {es ? "Vecinos y Amigos" : "Neighbors & Friends"}
+                </h2>
+                <span className="rounded-full bg-[#F8F7FA] px-2 py-0.5 text-xs font-semibold text-[#585163]">
+                  {acceptedFriends.length}/{otherNeighbors.length}
+                </span>
+                {friendsCollapsed ? (
+                  <ChevronDown className="h-4 w-4 text-[#585163]" aria-hidden="true" />
+                ) : (
+                  <ChevronUp className="h-4 w-4 text-[#585163]" aria-hidden="true" />
+                )}
+              </button>
               <div className="flex items-center gap-2">
                 {incomingFriendRequests.length > 0 && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#D1410C] px-2.5 py-0.5 text-xs font-semibold text-white">
@@ -351,6 +370,15 @@ export default function SocialPage() {
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
                   <span>{es ? "Actualizar" : "Refresh"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFriendsCollapsed((prev) => !prev)}
+                  aria-expanded={!friendsCollapsed}
+                  aria-controls="friends-list-panel"
+                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[#EEEDF2] bg-[#F8F7FA] px-2.5 text-xs font-semibold text-[#585163] hover:text-[#1E0A3C]"
+                >
+                  <span>{friendsCollapsed ? (es ? "Mostrar" : "Expand") : es ? "Ocultar" : "Collapse"}</span>
                 </button>
               </div>
             </div>
@@ -414,6 +442,8 @@ export default function SocialPage() {
               </div>
             )}
 
+            {!friendsCollapsed && (
+              <div id="friends-list-panel">
             {/* Clean Search / Invite Input with Inline Primary Button */}
             <form onSubmit={handleSendFriendEmail} className="mt-4 flex flex-wrap gap-2">
               <label htmlFor="friend-email-input" className="visually-hidden">
@@ -455,8 +485,8 @@ export default function SocialPage() {
               </p>
             )}
 
-            {/* Compact Borderless Friend Rows */}
-            <div className="mt-4 divide-y divide-[#EEEDF2]">
+            {/* Compact Borderless Friend Rows (folds at 4 entries, scrollable for more) */}
+            <div className="mt-4 max-h-[248px] divide-y divide-[#EEEDF2] overflow-y-auto pr-1">
               {otherNeighbors.map((neighbor) => {
                 const rel = getFriendship(neighbor.id);
                 const connected = rel?.status === "accepted";
@@ -545,6 +575,15 @@ export default function SocialPage() {
                 );
               })}
             </div>
+            {otherNeighbors.length > 4 && (
+              <p className="mt-1.5 text-[11px] font-medium text-[#716B7A]">
+                {es
+                  ? `Mostrando hasta 4 de ${otherNeighbors.length} vecinos · desplázate para ver o agregar más`
+                  : `Showing 4 of ${otherNeighbors.length} neighbors · scroll to add or manage more`}
+              </p>
+            )}
+              </div>
+            )}
 
             {/* What Friends Shared With You */}
             <div className="mt-8 border-t border-[#EEEDF2] pt-6">

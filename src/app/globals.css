@@ -200,6 +200,22 @@ html[data-contrast="high"] [class*="border-[#D2D0D7]"] {
   border-color: #1E0A3C !important;
 }
 
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="reduced"] .editorial-card:hover {
+  transform: none;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
 /* Validate-input-after-interaction (:user-invalid) */
 input:user-invalid,
 textarea:user-invalid,

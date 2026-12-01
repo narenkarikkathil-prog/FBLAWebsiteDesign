@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  Award,
   Building2,
   Compass,
   Languages,
@@ -20,7 +21,16 @@ import { TampaBayPulseHero } from "@/components/intro/TampaBayPulseHero";
 
 export function SunroomIntroPage() {
   const shouldReduceMotion = useReducedMotion();
-  const { events, services, locale, setGuestBrowsing, globalCountyFilter, setGlobalCountyFilter } = useSunroom();
+  const [signingInJudge, setSigningInJudge] = React.useState(false);
+  const {
+    events,
+    services,
+    locale,
+    setGuestBrowsing,
+    loginWithCredentials,
+    globalCountyFilter,
+    setGlobalCountyFilter,
+  } = useSunroom();
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -82,7 +92,7 @@ export function SunroomIntroPage() {
         animate="visible"
         className="relative overflow-hidden"
       >
-        <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid items-stretch gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div className="max-w-3xl">
             <motion.div
               variants={itemVariants}
@@ -114,11 +124,11 @@ export function SunroomIntroPage() {
                 : "Sunroom brings together neighborhood events, food pantries, free clinics, senior (60+) programs, volunteer shifts, and 24/7 crisis helplines in one clean, accessible marketplace."}
             </motion.p>
 
-            <motion.div variants={itemVariants} className="mt-8 flex flex-wrap items-center gap-3.5">
+            <motion.div variants={itemVariants} className="mt-8 flex flex-wrap items-center gap-3">
               <motion.div whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}>
                 <Link
                   href="/account?mode=signup"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#D1410C] px-7 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#B8380A]"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#D1410C] px-6 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#B8380A]"
                 >
                   <UserPlus className="h-4 w-4" aria-hidden="true" />
                   <span>{locale === "es" ? "Crear Cuenta" : "Sign Up"}</span>
@@ -129,7 +139,7 @@ export function SunroomIntroPage() {
               <motion.div whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}>
                 <Link
                   href="/account?mode=signin"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-7 text-sm font-semibold text-[#1E0A3C] transition-colors hover:bg-[#F8F7FA]"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#1E0A3C] transition-colors hover:bg-[#F8F7FA]"
                 >
                   <LogIn className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
                   <span>{locale === "es" ? "Iniciar Sesión" : "Sign In"}</span>
@@ -138,12 +148,33 @@ export function SunroomIntroPage() {
 
               <button
                 type="button"
-                onClick={() => setGuestBrowsing(true)}
-                className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-lg border border-[#D2D0D7] bg-[#F8F7FA] px-5 text-sm font-semibold text-[#1E0A3C] shadow-2xs transition-all hover:border-[#D1410C] hover:bg-[#FFF0EB] hover:text-[#D1410C]"
+                disabled={signingInJudge}
+                onClick={async () => {
+                  setSigningInJudge(true);
+                  await loginWithCredentials("fbla_judge", "SunroomJudge2026!");
+                  setSigningInJudge(false);
+                }}
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#1E0A3C]/15 bg-[#1E0A3C] px-4 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-[#31155B] disabled:opacity-60"
               >
-                <Compass className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
-                <span>{locale === "es" ? "Explorar sin cuenta" : "Browse Events & Resources without an account"}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <Award className="h-3.5 w-3.5 text-[#FFDE96]" aria-hidden="true" />
+                <span>
+                  {signingInJudge
+                    ? locale === "es"
+                      ? "Iniciando..."
+                      : "Signing in..."
+                    : locale === "es"
+                      ? "Entrar como Juez FBLA"
+                      : "Sign in as FBLA Judge"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setGuestBrowsing(true)}
+                className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-[#EEEDF2] bg-[#F8F7FA] px-3.5 text-xs font-semibold text-[#585163] transition-colors hover:border-[#D2D0D7] hover:text-[#1E0A3C]"
+              >
+                <Compass className="h-3.5 w-3.5 text-[#D1410C]" aria-hidden="true" />
+                <span>{locale === "es" ? "Explorar sin cuenta" : "Browse without account"}</span>
               </button>
             </motion.div>
 

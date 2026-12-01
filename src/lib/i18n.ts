@@ -68,6 +68,7 @@ const DICT = {
     textSizeXL: "XL",
     highContrastLabel: "High Contrast Mode",
     dyslexiaSpacingLabel: "Dyslexia-Friendly Spacing",
+    limitMotionLabel: "Limit Motion",
     resetA11y: "Reset Accessibility Settings",
     heroWelcomePrefix: "Welcome back,",
     heroGuestTitle: "Your neighborhood community hub",
@@ -127,6 +128,7 @@ const DICT = {
     textSizeXL: "Extra Grande",
     highContrastLabel: "Modo Alto Contraste",
     dyslexiaSpacingLabel: "Espaciado para Dislexia",
+    limitMotionLabel: "Limitar Movimiento",
     resetA11y: "Restablecer Accesibilidad",
     heroWelcomePrefix: "Bienvenido de nuevo,",
     heroGuestTitle: "Tu centro comunitario local",
@@ -171,4 +173,91 @@ export type TranslationKey = keyof typeof DICT.en;
 
 export function getTranslator(locale: LocaleCode) {
   return (key: TranslationKey): string => DICT[locale][key] ?? DICT.en[key];
+}
+
+const ACCESS_TAG_ES: Record<string, string> = {
+  wheelchair: "Accesible en silla de ruedas",
+  "wheelchair accessible": "Accesible en silla de ruedas",
+  sensory_friendly: "Sensorialmente amigable",
+  "sensory-friendly": "Sensorialmente amigable",
+  asl_captions: "ASL / Subtítulos",
+  "asl / captions": "ASL / Subtítulos",
+  large_print: "Letra grande / Baja visión",
+  "large print": "Letra grande",
+  free_transit: "Cerca de transporte / Estacionamiento fácil",
+};
+
+export function translateAccessTag(tag: string, locale: LocaleCode): string {
+  if (locale !== "es") return tag;
+  const key = tag.trim().toLowerCase();
+  return ACCESS_TAG_ES[key] ?? translateCardText(tag, locale);
+}
+
+export function translatePriceLabel(priceLabel: string, price: number, locale: LocaleCode): string {
+  if (locale !== "es") return priceLabel;
+  if (price === 0 || priceLabel.trim().toLowerCase() === "free") return "Gratis";
+  return translateCardText(priceLabel, locale);
+}
+
+const PHRASE_REPLACEMENTS_ES: [RegExp, string][] = [
+  [/\bCommunity Food Pantry\b/gi, "Despensa Comunitaria de Alimentos"],
+  [/\bFood Pantry\b/gi, "Despensa de Alimentos"],
+  [/\bFood Distribution\b/gi, "Distribución de Alimentos"],
+  [/\bSenior Center\b/gi, "Centro de Adultos Mayores"],
+  [/\bSocial Bingo & Hot Lunch\b/gi, "Bingo Social y Almuerzo Caliente"],
+  [/\bChair Yoga & Afternoon Card Club\b/gi, "Yoga en Silla y Club de Cartas"],
+  [/\bAfternoon Bridge & Gardening Chat\b/gi, "Bridge de la Tarde y Charla de Jardinería"],
+  [/\bKitchen Prep & Community Meal Service\b/gi, "Preparación de Cocina y Comidas Comunitarias"],
+  [/\bTeen Robotics & Python Coding Workshop\b/gi, "Taller Juvenil de Robótica y Python"],
+  [/\bTactile Storytime & ASL Signing Hour\b/gi, "Hora de Cuentos Táctiles y Lenguaje de Señas ASL"],
+  [/\bHigh School Web & Design Study Jam\b/gi, "Sesión de Diseño Web y Programación Escolar"],
+  [/\bWaterfront Sunset Community Yoga\b/gi, "Yoga Comunitario al Atardecer Frente al Agua"],
+  [/\bDrop-In Pickleball Social\b/gi, "Pickleball Social Abierto"],
+  [/\bPeer Recovery Support Group\b/gi, "Grupo de Apoyo entre Pares"],
+  [/\bFarmers Market\b/gi, "Mercado Agrícola"],
+  [/\bCommunity Garden\b/gi, "Huerto Comunitario"],
+  [/\bCommunity Clinic\b/gi, "Clínica Comunitaria"],
+  [/\bFree Legal Aid\b/gi, "Ayuda Legal Gratuita"],
+  [/\bLegal Aid\b/gi, "Ayuda Legal"],
+  [/\bMental Health\b/gi, "Salud Mental"],
+  [/\bSupport Group\b/gi, "Grupo de Apoyo"],
+  [/\bVolunteer Shift\b/gi, "Turno de Voluntariado"],
+  [/\bVolunteering\b/gi, "Voluntariado"],
+  [/\bWorkshop\b/gi, "Taller"],
+  [/\bStorytime\b/gi, "Hora de Cuentos"],
+  [/\bConcert\b/gi, "Concierto"],
+  [/\bFestival\b/gi, "Festival"],
+  [/\bCounty\b/gi, "Condado"],
+  [/\bOpen Now\b/gi, "Abierto Ahora"],
+  [/\bWalk-ins welcome\b/gi, "Se atiende sin cita"],
+  [/\bWalk-In\b/gi, "Sin Cita"],
+  [/\bAll residents\b/gi, "Todos los residentes"],
+  [/\bAdults 60\+\b/gi, "Adultos 60+"],
+  [/\bSeniors \(60\+\)\b/gi, "Adultos Mayores (60+)"],
+  [/\bSeniors\b/gi, "Adultos Mayores"],
+  [/\bFamilies\b/gi, "Familias"],
+  [/\bTeens\b/gi, "Jóvenes"],
+  [/\bYouth\b/gi, "Juventud"],
+  [/\bFree\b/gi, "Gratis"],
+  [/\bMon–Fri\b/gi, "Lun–Vie"],
+  [/\bMon-Fri\b/gi, "Lun–Vie"],
+  [/\bTue & Thu\b/gi, "Mar y Jue"],
+  [/\bSaturday\b/gi, "Sábado"],
+  [/\bSunday\b/gi, "Domingo"],
+  [/\bMonday\b/gi, "Lunes"],
+  [/\bTuesday\b/gi, "Martes"],
+  [/\bWednesday\b/gi, "Miércoles"],
+  [/\bThursday\b/gi, "Jueves"],
+  [/\bFriday\b/gi, "Viernes"],
+  [/\bEnglish\b/gi, "Inglés"],
+  [/\bSpanish\b/gi, "Español"],
+];
+
+export function translateCardText(text: string, locale: LocaleCode): string {
+  if (locale !== "es" || !text) return text;
+  let result = text;
+  for (const [pattern, replacement] of PHRASE_REPLACEMENTS_ES) {
+    result = result.replace(pattern, replacement);
+  }
+  return result;
 }

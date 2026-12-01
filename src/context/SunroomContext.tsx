@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { MotionConfig } from "framer-motion";
 import type {
   CommunityEvent,
   CommunityGroup,
@@ -34,7 +35,10 @@ import {
   deleteBoard,
   deleteGroup,
   dismissAlert,
+  dismissAllAlerts,
+  dismissAllUserNotifications,
   dismissUserNotification as dismissUserNotifStore,
+  ensureDemoSeedHydrated,
   getActiveUser,
   getAllUserEvents,
   getAllUsers,
@@ -64,6 +68,7 @@ import {
   signOutSupabase,
   switchDemoUser,
   undismissAlert,
+  undismissUserNotification as undismissUserNotifStore,
   unfriendUser,
   upsertUserEvent,
 } from "@/lib/data-client";
@@ -116,6 +121,8 @@ interface SunroomContextValue {
   restoreStatusAlert: (event: CommunityEvent) => void;
   markUserNotificationRead: (notifId: string) => void;
   dismissUserNotification: (notifId: string) => void;
+  undismissUserNotification: (notifId: string) => void;
+  clearAllNotifications: () => void;
   getUserEventState: (eventId: string) => UserEventState | undefined;
   getFriendsGoingCount: (eventId: string) => number;
   addFriend: (targetUserId: string) => { ok: boolean; message?: string; error?: string };
@@ -151,6 +158,8 @@ interface SunroomContextValue {
   setHighContrast: (enabled: boolean) => void;
   dyslexiaSpacing: boolean;
   setDyslexiaSpacing: (enabled: boolean) => void;
+  limitMotion: boolean;
+  setLimitMotion: (enabled: boolean) => void;
   resetA11ySettings: () => void;
   globalSearchQuery: string;
   setGlobalSearchQuery: (q: string) => void;
@@ -189,6 +198,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   const [textSize, setTextSizeState] = useState<TextScaleOption>("default");
   const [highContrast, setHighContrastState] = useState(false);
   const [dyslexiaSpacing, setDyslexiaSpacingState] = useState(false);
+  const [limitMotion, setLimitMotionState] = useState(false);
   const [globalSearchQuery, setGlobalSearchQuery] = useState("");
   const [globalCountyFilter, setGlobalCountyFilter] = useState<"all" | CountyRegion>("all");
   const [guestBrowsing, setGuestBrowsing] = useState(false);
@@ -199,6 +209,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   // Hydrate client local state & Supabase live feed if configured
   useEffect(() => {
     initSessionTimer();
+    ensureDemoSeedHydrated();
     const loggedOut = isSessionLoggedOut();
     const user = loggedOut ? GUEST_PROFILE : getActiveUser();
     setDemoUsers(getAllUsers());
@@ -224,6 +235,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
           textSize: TextScaleOption;
           highContrast: boolean;
           dyslexiaSpacing: boolean;
+          limitMotion: boolean;
         }>;
         if (parsed.locale === "en" || parsed.locale === "es") setLocaleState(parsed.locale);
         if (parsed.textSize === "default" || parsed.textSize === "large" || parsed.textSize === "xl") {
@@ -231,6 +243,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
         }
         if (typeof parsed.highContrast === "boolean") setHighContrastState(parsed.highContrast);
         if (typeof parsed.dyslexiaSpacing === "boolean") setDyslexiaSpacingState(parsed.dyslexiaSpacing);
+        if (typeof parsed.limitMotion === "boolean") setLimitMotionState(parsed.limitMotion);
       }
     } catch {
       // Ignore malformed local storage
@@ -323,18 +336,27 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     root.dataset.textScale = textSize;
     root.dataset.contrast = highContrast ? "high" : "default";
     root.dataset.spacing = dyslexiaSpacing ? "dyslexia" : "default";
-  }, [locale, textSize, highContrast, dyslexiaSpacing]);
+    root.dataset.motion = limitMotion ? "reduced" : "default";
+  }, [locale, textSize, highContrast, dyslexiaSpacing, limitMotion]);
 
   const persistA11y = useCallback(
-    (patch: Partial<{ locale: LocaleCode; textSize: TextScaleOption; highContrast: boolean; dyslexiaSpacing: boolean }>) => {
+    (
+      patch: Partial<{
+        locale: LocaleCode;
+        textSize: TextScaleOption;
+        highContrast: boolean;
+        dyslexiaSpacing: boolean;
+        limitMotion: boolean;
+      }>,
+    ) => {
       try {
-        const next = { locale, textSize, highContrast, dyslexiaSpacing, ...patch };
+        const next = { locale, textSize, highContrast, dyslexiaSpacing, limitMotion, ...patch };
         window.localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(next));
       } catch {
         // Ignore storage errors
       }
     },
-    [locale, textSize, highContrast, dyslexiaSpacing],
+    [locale, textSize, highContrast, dyslexiaSpacing, limitMotion],
   );
 
   const setLocale = useCallback(
@@ -365,11 +387,19 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     },
     [persistA11y],
   );
+  const setLimitMotion = useCallback(
+    (next: boolean) => {
+      setLimitMotionState(next);
+      persistA11y({ limitMotion: next });
+    },
+    [persistA11y],
+  );
   const resetA11ySettings = useCallback(() => {
     setLocaleState("en");
     setTextSizeState("default");
     setHighContrastState(false);
     setDyslexiaSpacingState(false);
+    setLimitMotionState(false);
     try {
       window.localStorage.setItem(
         A11Y_STORAGE_KEY,
@@ -677,6 +707,19 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     [activeUser.id],
   );
 
+  const undismissUserNotification = useCallback(
+    (notifId: string) => {
+      setUserNotifications(undismissUserNotifStore(activeUser.id, notifId));
+    },
+    [activeUser.id],
+  );
+
+  const clearAllNotifications = useCallback(() => {
+    const scheduleEvents = events.filter((ev) => ev.status !== "active");
+    setDismissedAlerts(dismissAllAlerts(activeUser.id, scheduleEvents));
+    setUserNotifications(dismissAllUserNotifications(activeUser.id));
+  }, [activeUser.id, events]);
+
   const getUserEventState = useCallback(
     (eventId: string) =>
       userEvents.find((it) => it.user_id === activeUser.id && it.event_id === eventId),
@@ -919,6 +962,8 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     userNotifications,
     markUserNotificationRead,
     dismissUserNotification,
+    undismissUserNotification,
+    clearAllNotifications,
     getUserEventState,
     getFriendsGoingCount,
     addFriend,
@@ -956,6 +1001,8 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setHighContrast,
     dyslexiaSpacing,
     setDyslexiaSpacing,
+    limitMotion,
+    setLimitMotion,
     resetA11ySettings,
     globalSearchQuery,
     setGlobalSearchQuery,
@@ -964,7 +1011,11 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     t,
   };
 
-  return <SunroomContext.Provider value={value}>{children}</SunroomContext.Provider>;
+  return (
+    <MotionConfig reducedMotion={limitMotion ? "always" : "user"}>
+      <SunroomContext.Provider value={value}>{children}</SunroomContext.Provider>
+    </MotionConfig>
+  );
 }
 
 export function useSunroom() {

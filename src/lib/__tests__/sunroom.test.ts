@@ -175,8 +175,10 @@ describe("Ingestion Pipeline & Offline Snapshot", () => {
       configurable: true,
     });
 
-    expect(DEMO_ACCOUNTS).toHaveLength(0);
+    expect(DEMO_ACCOUNTS).toHaveLength(5);
+    expect(DEMO_ACCOUNTS[0].username).toBe("fbla_judge");
     expect(isSessionLoggedOut()).toBe(true);
+    expect(authenticateDemoAccount("fbla_judge", "SunroomJudge2026!")?.name).toBe("FBLA Judge");
 
     const reg = registerAccount({
       name: "Alex Rivera",
@@ -239,19 +241,22 @@ describe("Board Ownership & Friend Request System", () => {
 
     const req = sendFriendRequestById(sender, recipient.id);
     expect(req.ok).toBe(true);
-    expect(req.friendships).toHaveLength(1);
-    expect(req.friendships![0].status).toBe("pending");
+    const pendingReq = req.friendships!.find(
+      (f) => f.user_a === sender.id && f.user_b === recipient.id,
+    )!;
+    expect(pendingReq).toBeDefined();
+    expect(pendingReq.status).toBe("pending");
 
     const notifs = getUserNotifications(recipient.id);
     expect(notifs).toHaveLength(1);
     expect(notifs[0].type).toBe("friend_request");
 
-    const accepted = acceptFriendRequest(req.friendships![0].id, recipient);
-    expect(accepted[0].status).toBe("accepted");
+    const accepted = acceptFriendRequest(pendingReq.id, recipient);
+    expect(accepted.find((f) => f.id === pendingReq.id)?.status).toBe("accepted");
     expect(getUserNotifications(sender.id)[0].type).toBe("friend_accepted");
 
-    const declined = declineFriendRequest(req.friendships![0].id);
-    expect(declined).toHaveLength(0);
+    const declined = declineFriendRequest(pendingReq.id);
+    expect(declined.some((f) => f.id === pendingReq.id)).toBe(false);
 
     // Also supports knownUsers loaded remotely from Supabase (not in localStorage)
     const remoteUser = {

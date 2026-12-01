@@ -117,6 +117,7 @@ export interface UserNotification {
   message: string;
   related_id?: string;
   read: boolean;
+  dismissed?: boolean;
   created_at: string;
 }
 
