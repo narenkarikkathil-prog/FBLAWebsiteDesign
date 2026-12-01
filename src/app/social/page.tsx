@@ -442,9 +442,7 @@ export default function SocialPage() {
               </div>
             )}
 
-            {!friendsCollapsed && (
-              <div id="friends-list-panel">
-            {/* Clean Search / Invite Input with Inline Primary Button */}
+            {/* Clean Search / Invite Input with Inline Primary Button (always visible even when collapsed) */}
             <form onSubmit={handleSendFriendEmail} className="mt-4 flex flex-wrap gap-2">
               <label htmlFor="friend-email-input" className="visually-hidden">
                 Friend email address
@@ -486,6 +484,8 @@ export default function SocialPage() {
             )}
 
             {/* Compact Borderless Friend Rows (folds at 4 entries, scrollable for more) */}
+            {!friendsCollapsed && (
+              <div id="friends-list-panel">
             <div className="mt-4 max-h-[248px] divide-y divide-[#EEEDF2] overflow-y-auto pr-1">
               {otherNeighbors.map((neighbor) => {
                 const rel = getFriendship(neighbor.id);
@@ -584,40 +584,6 @@ export default function SocialPage() {
             )}
               </div>
             )}
-
-            {/* What Friends Shared With You */}
-            <div className="mt-8 border-t border-[#EEEDF2] pt-6">
-              <h3 className="font-display text-base font-bold text-[#1E0A3C]">
-                What Friends Shared With You
-              </h3>
-              {visibleFriendActivity.length === 0 ? (
-                <p className="mt-2.5 rounded-xl bg-[#F8F7FA] p-4 text-xs text-[#585163]">
-                  No friend-visible pins yet. Switch visibility to Friends on any saved event in My Stuff to share.
-                </p>
-              ) : (
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  {visibleFriendActivity.map((ue) => {
-                    const ev = eventMap.get(ue.event_id);
-                    const who = userMap.get(ue.user_id);
-                    if (!ev || !who) return null;
-                    return (
-                      <button
-                        key={`${ue.user_id}-${ue.event_id}`}
-                        type="button"
-                        onClick={() => openEventModal(ev)}
-                        className="editorial-card cursor-pointer p-3.5 text-left"
-                      >
-                        <p className="text-[11px] font-semibold text-[#D1410C]">
-                          {who.name} · {ue.signed_up ? "Signed Up" : ue.starred ? "Starred" : "Bookmarked"}
-                        </p>
-                        <p className="font-display mt-0.5 text-sm font-bold text-[#1E0A3C]">{ev.title}</p>
-                        <p className="text-xs text-[#585163]">{ev.location}</p>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
           </section>
 
           {/* Event Groups (replaces separate boards; any member can add/delete events) */}
@@ -837,6 +803,42 @@ export default function SocialPage() {
                 );
               })}
             </div>
+          </section>
+
+          {/* What Friends Shared With You */}
+          <section className={`border-t border-[#EEEDF2] pt-8 ${mobileSection === "groups" ? "hidden lg:block" : ""}`}>
+            <h2 className="font-display text-xl font-bold text-[#1E0A3C]">
+              {es ? "Lo que Compartieron tus Amigos" : "What Friends Shared With You"}
+            </h2>
+            {visibleFriendActivity.length === 0 ? (
+              <p className="mt-2.5 rounded-xl bg-[#F8F7FA] p-4 text-xs text-[#585163]">
+                {es
+                  ? "Aún no hay pines compartidos. Cambia la visibilidad a Amigos en Mis Guardados para compartir."
+                  : "No friend-visible pins yet. Switch visibility to Friends on any saved event in My Stuff to share."}
+              </p>
+            ) : (
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {visibleFriendActivity.map((ue) => {
+                  const ev = eventMap.get(ue.event_id);
+                  const who = userMap.get(ue.user_id);
+                  if (!ev || !who) return null;
+                  return (
+                    <button
+                      key={`${ue.user_id}-${ue.event_id}`}
+                      type="button"
+                      onClick={() => openEventModal(ev)}
+                      className="editorial-card cursor-pointer p-3.5 text-left"
+                    >
+                      <p className="text-[11px] font-semibold text-[#D1410C]">
+                        {who.name} · {ue.signed_up ? "Signed Up" : ue.starred ? "Starred" : "Bookmarked"}
+                      </p>
+                      <p className="font-display mt-0.5 text-sm font-bold text-[#1E0A3C]">{ev.title}</p>
+                      <p className="text-xs text-[#585163]">{ev.location}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </section>
         </div>
 
