@@ -24,6 +24,7 @@ import { useSunroom } from "@/context/SunroomContext";
 import { filterVisibleUserEventsForViewer } from "@/lib/data-client";
 import { UserAvatar } from "@/components/brand/UserAvatar";
 import { EventMedia } from "@/components/pins/EventMedia";
+import { EventChooserModal } from "@/components/pins/EventChooserModal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { formatEventDate, formatEventTime } from "@/lib/time";
 
@@ -59,7 +60,9 @@ export default function SocialPage() {
   const [refreshing, setRefreshing] = useState(false);
   const [showAllNeighbors, setShowAllNeighbors] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [mobileSocialTab, setMobileSocialTab] = useState<"messages" | "shared">("messages");
   const [mobileChatThreadOpen, setMobileChatThreadOpen] = useState(false);
+  const [dmChooserOpen, setDmChooserOpen] = useState(false);
   const dmScrollRef = useRef<HTMLDivElement>(null);
   const prevThreadCountRef = useRef(0);
 
@@ -322,8 +325,45 @@ export default function SocialPage() {
         </div>
       </div>
 
+      {/* Phone-mode 2-tab switcher: Conversations vs Shared with you */}
+      <div
+        role="tablist"
+        aria-label={es ? "Secciones de comunidad" : "Social views"}
+        className="flex items-center gap-2 rounded-full bg-[#F8F7FA] p-1 lg:hidden"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileSocialTab === "messages"}
+          onClick={() => setMobileSocialTab("messages")}
+          className={`min-h-[38px] flex-1 cursor-pointer rounded-full px-3 text-xs font-semibold transition-colors ${
+            mobileSocialTab === "messages"
+              ? "bg-[#FFFFFF] text-[#1E0A3C] shadow-xs"
+              : "text-[#585163]"
+          }`}
+        >
+          {es ? "Conversaciones" : "Conversations"}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileSocialTab === "shared"}
+          onClick={() => setMobileSocialTab("shared")}
+          className={`min-h-[38px] flex-1 cursor-pointer rounded-full px-3 text-xs font-semibold transition-colors ${
+            mobileSocialTab === "shared"
+              ? "bg-[#FFFFFF] text-[#1E0A3C] shadow-xs"
+              : "text-[#585163]"
+          }`}
+        >
+          {es ? "Compartido contigo" : "Shared with you"}
+        </button>
+      </div>
+
       {/* Elevated: What Friends Shared With You (Pin Row/Grid) */}
-      <section aria-label={es ? "Lo que compartieron tus amigos" : "What friends shared with you"}>
+      <section
+        aria-label={es ? "Lo que compartieron tus amigos" : "What friends shared with you"}
+        className={mobileSocialTab === "shared" ? "block" : "hidden lg:block"}
+      >
         <div className="mb-3 flex items-baseline justify-between gap-2">
           <h2 className="font-display text-xl font-bold text-[#1E0A3C]">
             {es ? "Lo que compartieron tus amigos" : "What friends shared with you"}
@@ -379,7 +419,10 @@ export default function SocialPage() {
       </section>
 
       {/* Real Two-Pane Chat Layout */}
-      <section aria-label={es ? "Mensajes" : "Messages"}>
+      <section
+        aria-label={es ? "Mensajes" : "Messages"}
+        className={mobileSocialTab === "messages" ? "block" : "hidden lg:block"}
+      >
         <h2 className="font-display mb-3 text-xl font-bold text-[#1E0A3C]">
           {es ? "Mensajes" : "Messages"}
         </h2>
@@ -560,24 +603,30 @@ export default function SocialPage() {
                 onSubmit={handleSendDM}
                 className="border-t border-[#EEEDF2] bg-[#FFFFFF] p-3"
               >
-                <div className="mb-2 flex items-center gap-2">
-                  <Calendar className="h-3.5 w-3.5 shrink-0 text-[#585163]" aria-hidden="true" />
-                  <label htmlFor="dm-attach-event" className="visually-hidden">
-                    Attach an event
-                  </label>
-                  <select
-                    id="dm-attach-event"
-                    value={sharedEventId}
-                    onChange={(e) => setSharedEventId(e.target.value)}
-                    className="w-full cursor-pointer bg-transparent text-xs font-medium text-[#585163] focus:outline-none"
-                  >
-                    <option value="">{es ? "Adjuntar un evento..." : "Attach a local event..."}</option>
-                    {events.slice(0, 20).map((ev) => (
-                      <option key={ev.id} value={ev.id}>
-                        {ev.title} ({ev.county})
-                      </option>
-                    ))}
-                  </select>
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  {sharedEventId && eventMap.get(sharedEventId) ? (
+                    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#FFF0EB] px-3 py-1 text-xs font-semibold text-[#D1410C]">
+                      <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{eventMap.get(sharedEventId)!.title}</span>
+                      <button
+                        type="button"
+                        onClick={() => setSharedEventId("")}
+                        aria-label="Remove attached event"
+                        className="ml-0.5 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full hover:bg-[#D1410C]/15"
+                      >
+                        <X className="h-3 w-3" aria-hidden="true" />
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setDmChooserOpen(true)}
+                      className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-full bg-[#F8F7FA] px-3 text-xs font-semibold text-[#585163] transition-colors hover:bg-[#FFF0EB] hover:text-[#D1410C]"
+                    >
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{es ? "Adjuntar un evento..." : "Attach an event..."}</span>
+                    </button>
+                  )}
                 </div>
                 <div className="flex gap-2">
                   <label htmlFor="dm-message-input" className="visually-hidden">
@@ -855,6 +904,12 @@ export default function SocialPage() {
           </form>
         </aside>
       </div>
+      <EventChooserModal
+        open={dmChooserOpen}
+        onClose={() => setDmChooserOpen(false)}
+        onSelect={(ev) => setSharedEventId(ev.id)}
+        title={es ? "Adjuntar un evento al mensaje" : "Attach an event to your message"}
+      />
     </div>
   );
 }

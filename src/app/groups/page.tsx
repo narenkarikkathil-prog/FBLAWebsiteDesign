@@ -7,7 +7,6 @@ import {
   Lock,
   LogIn,
   Plus,
-  Search,
   Trash2,
   Users,
   X,
@@ -15,6 +14,7 @@ import {
 import { useSunroom } from "@/context/SunroomContext";
 import { UserAvatar } from "@/components/brand/UserAvatar";
 import { EventMedia } from "@/components/pins/EventMedia";
+import { EventChooserModal } from "@/components/pins/EventChooserModal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { formatEventDate, formatEventTime } from "@/lib/time";
 
@@ -89,8 +89,8 @@ export default function GroupsPage() {
   const [newGroupName, setNewGroupName] = useState("");
   const [newGroupDesc, setNewGroupDesc] = useState("");
   const [groupInviteIds, setGroupInviteIds] = useState<string[]>([]);
-  const [eventQuery, setEventQuery] = useState("");
-  const [selectedEventToAdd, setSelectedEventToAdd] = useState<string>(events[0]?.id ?? "");
+  const [selectedEventToAdd, setSelectedEventToAdd] = useState<string>("");
+  const [chooserOpen, setChooserOpen] = useState(false);
   const [pinNote, setPinNote] = useState("");
 
   const activeGroup = useMemo(
@@ -98,19 +98,7 @@ export default function GroupsPage() {
     [groups, selectedGroupId],
   );
 
-  const searchableEvents = useMemo(() => {
-    const q = eventQuery.trim().toLowerCase();
-    const list = q
-      ? events.filter((e) =>
-          `${e.title} ${e.org} ${e.county} ${e.location}`.toLowerCase().includes(q),
-        )
-      : events;
-    return list.slice(0, 25);
-  }, [events, eventQuery]);
-
-  const effectiveEventToAdd = searchableEvents.some((e) => e.id === selectedEventToAdd)
-    ? selectedEventToAdd
-    : (searchableEvents[0]?.id ?? "");
+  const chosenEvent = selectedEventToAdd ? eventMap.get(selectedEventToAdd) ?? null : null;
 
   function toggleInviteMember(userId: string) {
     setGroupInviteIds((prev) =>
@@ -403,47 +391,42 @@ export default function GroupsPage() {
                 )}
               </div>
 
-              {/* Pin an Event Bar */}
+              {/* Pin an Event Bar (uses EventChooserModal) */}
               {isMember && (
                 <div className="rounded-2xl bg-[#F8F7FA] p-4">
-                  <p className="text-xs font-semibold text-[#1E0A3C]">
-                    {es ? "Agregar un evento al grupo" : "Pin an event to this group"}
-                  </p>
-                  <div className="mt-2.5 grid gap-2 sm:grid-cols-[1fr_1.4fr_auto]">
-                    <div className="relative">
-                      <Search
-                        className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#585163]"
-                        aria-hidden="true"
-                      />
-                      <input
-                        type="search"
-                        value={eventQuery}
-                        onChange={(e) => setEventQuery(e.target.value)}
-                        placeholder={es ? "Filtrar eventos..." : "Filter events..."}
-                        className="h-10 w-full rounded-full bg-[#FFFFFF] pl-8 pr-3 text-xs text-[#1E0A3C] placeholder:text-[#585163] focus:outline-none focus:ring-1 focus:ring-[#D1410C]"
-                      />
-                    </div>
-                    <select
-                      aria-label="Choose event to pin"
-                      value={effectiveEventToAdd}
-                      onChange={(e) => setSelectedEventToAdd(e.target.value)}
-                      className="h-10 w-full cursor-pointer rounded-full bg-[#FFFFFF] px-3.5 py-0 text-xs font-medium text-[#1E0A3C]"
-                    >
-                      {searchableEvents.map((ev) => (
-                        <option key={ev.id} value={ev.id}>
-                          {ev.title} ({ev.county})
-                        </option>
-                      ))}
-                    </select>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-[#1E0A3C]">
+                      {es ? "Agregar un evento al grupo" : "Pin an event to this group"}
+                    </p>
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
+                      onClick={() => setChooserOpen(true)}
+                      className="inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-between gap-2 rounded-full bg-[#FFFFFF] px-4 text-left text-xs font-medium text-[#1E0A3C] ring-1 ring-[#EEEDF2] hover:ring-[#D1410C]"
+                    >
+                      <span className="truncate">
+                        {chosenEvent
+                          ? `${chosenEvent.title} (${chosenEvent.county})`
+                          : es
+                            ? "Elegir un evento..."
+                            : "Choose an event..."}
+                      </span>
+                      <span className="shrink-0 font-semibold text-[#D1410C]">
+                        {chosenEvent ? (es ? "Cambiar" : "Change") : (es ? "Buscar" : "Browse")}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!chosenEvent}
                       onClick={() => {
-                        if (effectiveEventToAdd) {
-                          addEventToGroup(activeGroup.id, effectiveEventToAdd, pinNote.trim() || undefined);
+                        if (chosenEvent) {
+                          addEventToGroup(activeGroup.id, chosenEvent.id, pinNote.trim() || undefined);
                           setPinNote("");
+                          setSelectedEventToAdd("");
                         }
                       }}
-                      className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#D1410C] px-4 text-xs font-semibold text-white hover:bg-[#B8380A]"
+                      className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#D1410C] px-4 text-xs font-semibold text-white hover:bg-[#B8380A] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{es ? "Agregar" : "Pin event"}</span>
@@ -549,6 +532,12 @@ export default function GroupsPage() {
           )}
         </div>
       )}
+      <EventChooserModal
+        open={chooserOpen}
+        onClose={() => setChooserOpen(false)}
+        onSelect={(ev) => setSelectedEventToAdd(ev.id)}
+        title={es ? "Elegir evento para el grupo" : "Choose an event to pin"}
+      />
     </div>
   );
 }

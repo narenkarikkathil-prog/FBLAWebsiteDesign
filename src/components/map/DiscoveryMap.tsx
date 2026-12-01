@@ -70,11 +70,6 @@ export function DiscoveryMap({
       tileLayer.on("tileload", () => setTileError(false));
       tileLayer.addTo(map);
 
-      const tilePane = map.getPane("tilePane");
-      if (tilePane) {
-        tilePane.style.filter = "grayscale(0.35) brightness(1.06) contrast(0.92) sepia(0.16)";
-      }
-
       const emitVisible = () => {
         if (!onVisibleRef.current || !mapRef.current) return;
         const bounds = mapRef.current.getBounds();
