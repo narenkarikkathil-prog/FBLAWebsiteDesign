@@ -141,6 +141,7 @@ export default function SocialPage() {
   }, [acceptedFriends, messages, activeUser.id, dmSearchQuery]);
 
   const [selectedFriendId, setSelectedFriendId] = useState<string>("");
+  const [mobileSection, setMobileSection] = useState<"friends" | "groups" | "messages">("friends");
   const [dmText, setDmText] = useState("");
   const [sharedEventId, setSharedEventId] = useState("");
   const [friendEmail, setFriendEmail] = useState("");
@@ -289,12 +290,43 @@ export default function SocialPage() {
         </p>
       </div>
 
+      {/* Mobile Section Tabs (< lg) so phone mode stays clean & uncluttered */}
+      <div className="mt-4 border-b border-[#EEEDF2] lg:hidden">
+        <div className="-mb-px flex gap-6" role="tablist" aria-label="Social sections">
+          {(
+            [
+              { id: "friends", label: es ? "Amigos" : `Friends (${acceptedFriends.length})` },
+              { id: "groups", label: es ? "Grupos" : `Groups (${groups.length})` },
+              { id: "messages", label: es ? "Mensajes" : "Messages" },
+            ] as const
+          ).map((tab) => {
+            const active = mobileSection === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setMobileSection(tab.id)}
+                className={`cursor-pointer border-b-2 pb-2.5 text-sm transition-colors ${
+                  active
+                    ? "border-[#D1410C] font-bold text-[#1E0A3C]"
+                    : "border-transparent font-medium text-[#585163]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Two-Column Workspace Layout */}
-      <div className="mt-8 grid gap-10 lg:grid-cols-12">
+      <div className="mt-6 grid gap-10 lg:mt-8 lg:grid-cols-12">
         {/* Left Column: Neighbors, Friends & Event Groups */}
-        <div className="min-w-0 space-y-10 lg:col-span-7">
+        <div className={`min-w-0 space-y-10 lg:col-span-7 ${mobileSection === "messages" ? "hidden lg:block" : ""}`}>
           {/* Neighbors & Friends */}
-          <section>
+          <section className={mobileSection === "groups" ? "hidden lg:block" : ""}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display flex items-center gap-2 text-xl font-bold text-[#1E0A3C]">
                 <Users className="h-5 w-5 text-[#D1410C]" aria-hidden="true" />
@@ -550,7 +582,7 @@ export default function SocialPage() {
           </section>
 
           {/* Event Groups (replaces separate boards; any member can add/delete events) */}
-          <section className="border-t border-[#EEEDF2] pt-8">
+          <section className={`border-t border-[#EEEDF2] pt-8 lg:border-t lg:pt-8 ${mobileSection === "friends" ? "hidden lg:block" : "border-t-0 pt-0"}`}>
             <h2 className="font-display text-xl font-bold text-[#1E0A3C]">
               {es ? "Grupos de Eventos" : "Event Groups"}
             </h2>
@@ -770,7 +802,7 @@ export default function SocialPage() {
         </div>
 
         {/* Right Column: Crisp Split-Pane Direct Messages (Friends Only, Sorted by Recent, Searchable) */}
-        <section className="flex min-w-0 flex-col border-t border-[#EEEDF2] pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <section className={`flex min-w-0 flex-col border-t border-[#EEEDF2] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 ${mobileSection !== "messages" ? "hidden lg:flex" : "border-t-0 pt-0"}`}>
           <div>
             <h2 className="font-display flex items-center gap-2 text-xl font-bold text-[#1E0A3C]">
               <MessageCircle className="h-5 w-5 text-[#D1410C]" aria-hidden="true" />

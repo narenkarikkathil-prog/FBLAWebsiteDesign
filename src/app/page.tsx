@@ -42,6 +42,7 @@ export default function HomePage() {
   const [selectedServiceCategory, setSelectedServiceCategory] = useState<ServiceCategory | "all">("all");
   const [freeOnly, setFreeOnly] = useState(false);
   const [accessibleOnly, setAccessibleOnly] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const starredCategories = useMemo(() => {
     const set = new Set<CategoryKey>();
@@ -200,8 +201,62 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Compact Category & Utility Filter Strip */}
-      <section aria-label="Filter community pins" className="no-print flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      {/* Compact Category & Utility Filter Strip (Collapsible on Phone) */}
+      <section aria-label="Filter community pins" className="no-print space-y-3">
+        {/* Mobile Compact Filter Bar (< 640px) */}
+        <div className="flex items-center justify-between gap-2 sm:hidden">
+          <button
+            type="button"
+            aria-expanded={mobileFiltersOpen}
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#1E0A3C]"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#D1410C]" aria-hidden="true" />
+            <span>{es ? "Filtros" : "Filters"}</span>
+            {(selectedCategory !== "all" ||
+              selectedServiceCategory !== "all" ||
+              globalCountyFilter !== "all" ||
+              freeOnly ||
+              accessibleOnly) && (
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D1410C] px-1 text-[10px] font-bold text-white">
+                {(selectedCategory !== "all" || selectedServiceCategory !== "all" ? 1 : 0) +
+                  (globalCountyFilter !== "all" ? 1 : 0) +
+                  (freeOnly ? 1 : 0) +
+                  (accessibleOnly ? 1 : 0)}
+              </span>
+            )}
+          </button>
+
+          <div
+            className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 ${
+              globalCountyFilter !== "all"
+                ? "border-[#D1410C] bg-[#FFF0EB] text-[#D1410C]"
+                : "border-[#D2D0D7] bg-[#FFFFFF] text-[#3A3247]"
+            }`}
+          >
+            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <select
+              aria-label="Filter by county on mobile"
+              value={globalCountyFilter}
+              onChange={(e) => setGlobalCountyFilter(e.target.value as "all" | CountyRegion)}
+              className="max-w-[140px] cursor-pointer truncate bg-transparent text-xs font-semibold focus:outline-none"
+            >
+              <option value="all">{t("allRegions")}</option>
+              <option value="Pasco">Pasco</option>
+              <option value="Hillsborough">Hillsborough</option>
+              <option value="Pinellas">Pinellas</option>
+              <option value="Hernando">Hernando</option>
+              <option value="Polk">Polk</option>
+              <option value="Manatee">Manatee</option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          className={`${
+            mobileFiltersOpen ? "flex" : "hidden"
+          } flex-col gap-3 rounded-xl bg-[#F8F7FA] p-3 sm:flex sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:rounded-none sm:bg-transparent sm:p-0`}
+        >
         {feedMode === "events" ? (
           <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0" role="group" aria-label="Filter pins by category">
             <button
@@ -332,6 +387,7 @@ export default function HomePage() {
           >
             {t("accessibilityInfo")}
           </button>
+        </div>
         </div>
       </section>
 

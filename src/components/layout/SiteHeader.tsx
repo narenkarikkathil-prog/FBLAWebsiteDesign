@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Menu,
   X,
@@ -42,6 +43,7 @@ const COUNTIES: CountyRegion[] = [
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
+  const reducedMotion = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [a11yOpen, setA11yOpen] = useState(false);
@@ -608,60 +610,113 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile / Tablet Drawer */}
-      {mobileOpen && (
-        <div
-          id="mobile-nav-drawer"
-          className="border-t border-[#EEEDF2] bg-[#FFFFFF] px-4 py-4 xl:hidden"
-        >
-          {/* Mobile Search Bar */}
-          <form
-            onSubmit={(e) => {
-              handleSearchSubmit(e);
-              setMobileOpen(false);
-            }}
-            className="mb-3 flex h-10 items-center rounded-lg border border-[#D2D0D7] bg-[#F8F7FA] px-3 md:hidden"
-          >
-            <Search className="mr-2 h-4 w-4 shrink-0 text-[#716B7A]" aria-hidden="true" />
-            <input
-              type="search"
-              value={globalSearchQuery}
-              onChange={(e) => setGlobalSearchQuery(e.target.value)}
-              placeholder={locale === "es" ? "Buscar eventos y recursos" : "Search events & resources"}
-              className="min-w-0 flex-1 bg-transparent text-xs font-medium text-[#1E0A3C] placeholder:text-[#716B7A] focus:outline-none"
-            />
-          </form>
-
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {NAV_ITEMS.map(({ href, labelKey }) => {
-              const active = pathname === href;
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex min-h-[42px] items-center rounded-lg px-3 py-2 text-sm ${
-                    active
-                      ? "bg-[#FFF0EB] font-semibold text-[#D1410C]"
-                      : "font-medium text-[#3A3247] hover:bg-[#F8F7FA]"
-                  }`}
-                >
-                  <span>{t(labelKey)}</span>
-                </Link>
-              );
-            })}
-            <Link
-              href="/account"
+      {/* Right Slide-Out Mobile / Tablet Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              key="mobile-drawer-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reducedMotion ? 0.1 : 0.2 }}
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex min-h-[42px] items-center gap-2 rounded-lg bg-[#F8F7FA] px-3 py-2 text-sm font-semibold text-[#1E0A3C]"
+              className="fixed inset-0 z-[1200] bg-[#1E0A3C]/40 backdrop-blur-[2px] xl:hidden"
+              aria-hidden="true"
+            />
+            <motion.aside
+              key="mobile-drawer-panel"
+              id="mobile-nav-drawer"
+              aria-label="Mobile navigation"
+              initial={reducedMotion ? { opacity: 0 } : { x: "100%" }}
+              animate={reducedMotion ? { opacity: 1 } : { x: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { x: "100%" }}
+              transition={{
+                duration: reducedMotion ? 0.12 : 0.24,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="fixed inset-y-0 right-0 z-[1250] flex w-[82vw] max-w-[320px] flex-col bg-[#FFFFFF] shadow-2xl xl:hidden"
             >
-              <UserCircle2 className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
-              <span>{isAuthenticated ? `${t("account")} (${activeUser.name})` : t("signIn")}</span>
-            </Link>
-          </nav>
-        </div>
-      )}
+              <div className="flex h-16 items-center justify-between border-b border-[#EEEDF2] px-5">
+                <SunroomLogo size="sm" />
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#585163] hover:bg-[#F8F7FA] hover:text-[#1E0A3C]"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-4 py-4">
+                <form
+                  onSubmit={(e) => {
+                    handleSearchSubmit(e);
+                    setMobileOpen(false);
+                  }}
+                  className="mb-4 flex h-10 items-center rounded-lg border border-[#D2D0D7] bg-[#F8F7FA] px-3 md:hidden"
+                >
+                  <Search className="mr-2 h-4 w-4 shrink-0 text-[#716B7A]" aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={globalSearchQuery}
+                    onChange={(e) => setGlobalSearchQuery(e.target.value)}
+                    placeholder={locale === "es" ? "Buscar eventos y recursos" : "Search events & resources"}
+                    className="min-w-0 flex-1 bg-transparent text-xs font-medium text-[#1E0A3C] placeholder:text-[#716B7A] focus:outline-none"
+                  />
+                </form>
+
+                <nav aria-label="Mobile" className="flex flex-col gap-1">
+                  {NAV_ITEMS.map(({ href, labelKey }) => {
+                    const active = pathname === href;
+                    return (
+                      <Link
+                        key={href}
+                        href={href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 text-sm ${
+                          active
+                            ? "bg-[#FFF0EB] font-semibold text-[#D1410C]"
+                            : "font-medium text-[#3A3247] hover:bg-[#F8F7FA]"
+                        }`}
+                      >
+                        <span>{t(labelKey)}</span>
+                      </Link>
+                    );
+                  })}
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={pathname === "/admin" ? "page" : undefined}
+                      className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2.5 text-sm ${
+                        pathname === "/admin"
+                          ? "bg-[#1E0A3C] font-semibold text-white"
+                          : "font-semibold text-[#D1410C] hover:bg-[#FFF0EB]"
+                      }`}
+                    >
+                      <span>Admin Portal</span>
+                    </Link>
+                  )}
+                </nav>
+              </div>
+
+              <div className="border-t border-[#EEEDF2] p-4">
+                <Link
+                  href="/account"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#F8F7FA] px-3.5 py-2.5 text-sm font-semibold text-[#1E0A3C] hover:bg-[#EEEDF2]"
+                >
+                  <UserCircle2 className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
+                  <span>{isAuthenticated ? `${t("account")} (${activeUser.name})` : t("signIn")}</span>
+                </Link>
+              </div>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
