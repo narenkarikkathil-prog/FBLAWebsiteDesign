@@ -946,6 +946,7 @@ export function removeEventFromBoard(boardId: string, eventId: string): EventBoa
   if (sb && isUuid(boardId)) {
     void sb.from("board_items").delete().eq("board_id", boardId).eq("event_id", eventId);
   }
+  postSocialSync({ action: "unpin_from_board", boardId, eventId });
   return next;
 }
 

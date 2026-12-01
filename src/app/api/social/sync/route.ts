@@ -238,6 +238,7 @@ export async function POST(req: NextRequest) {
         | "create_board"
         | "delete_board"
         | "pin_to_board"
+        | "unpin_from_board"
         | "send_message"
         | "upsert_user_event";
       friendship?: { id: string; user_a: string; user_b: string; status: string };
@@ -262,6 +263,7 @@ export async function POST(req: NextRequest) {
       board?: { id: string; group_id: string; name: string; description: string; created_by?: string };
       boardId?: string;
       boardItem?: { board_id: string; event_id: string; added_by: string; note?: string; created_at?: string };
+      eventId?: string;
       message?: {
         id: string;
         from_user: string;
@@ -386,6 +388,17 @@ export async function POST(req: NextRequest) {
           { onConflict: "board_id,event_id" },
         );
       }
+    } else if (
+      body.action === "unpin_from_board" &&
+      body.boardId &&
+      body.eventId &&
+      UUID_REGEX.test(body.boardId)
+    ) {
+      await admin
+        .from("board_items")
+        .delete()
+        .eq("board_id", body.boardId)
+        .eq("event_id", body.eventId);
     } else if (body.action === "send_message" && body.message) {
       const m = body.message;
       if (UUID_REGEX.test(m.from_user) && UUID_REGEX.test(m.to_user)) {
