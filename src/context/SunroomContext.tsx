@@ -405,10 +405,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     [activeUser.name],
   );
 
-  const isAdmin =
-    isAuthenticated &&
-    (activeUser.role === "admin" ||
-      activeUser.email?.toLowerCase() === "naren.karikkathil@gmail.com");
+  const isAdmin = isAuthenticated && activeUser.role === "admin";
 
   const toggleSubmissionStatus = useCallback(
     (submissionId: string) => {

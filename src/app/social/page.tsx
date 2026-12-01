@@ -634,6 +634,11 @@ export default function SocialPage() {
               {groups.map((grp) => {
                 const isMember = grp.member_ids.includes(activeUser.id) || grp.created_by === activeUser.id;
                 const isGroupOwner = grp.created_by === activeUser.id;
+                const activeMembers = grp.member_ids.filter(
+                  (id) => id === activeUser.id || userMap.has(id),
+                );
+                const otherActiveMembers = activeMembers.filter((id) => id !== grp.created_by);
+                const isEmptyGroup = isGroupOwner && otherActiveMembers.length === 0;
                 const groupEvents = eventsByGroupId.get(grp.id) ?? [];
 
                 return (
@@ -643,7 +648,7 @@ export default function SocialPage() {
                         <div className="flex items-center gap-2">
                           <h3 className="font-display text-base font-bold text-[#1E0A3C]">{grp.name}</h3>
                           <span className="rounded-md bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#585163]">
-                            {grp.member_ids.length} {grp.member_ids.length === 1 ? "member" : "members"}
+                            {activeMembers.length} {activeMembers.length === 1 ? "member" : "members"}
                           </span>
                         </div>
                         <p className="mt-0.5 text-xs text-[#585163]">{grp.description}</p>
@@ -692,6 +697,25 @@ export default function SocialPage() {
                         )}
                       </div>
                     </div>
+
+                    {isEmptyGroup && (
+                      <div
+                        role="status"
+                        className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#F3E5B8] bg-[#FFF8E6] px-3.5 py-2.5 text-xs text-[#1E0A3C]"
+                      >
+                        <span className="font-medium">
+                          No other members are currently in this group. You can delete it anytime.
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => removeGroup(grp.id)}
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-md bg-[#C93638] px-3 py-1 text-xs font-semibold text-white hover:opacity-90"
+                        >
+                          <Trash2 className="h-3 w-3" aria-hidden="true" />
+                          <span>Delete Group</span>
+                        </button>
+                      </div>
+                    )}
 
                     {groupEvents.length === 0 ? (
                       <p className="mt-3 rounded-lg bg-[#FFFFFF] px-3 py-2.5 text-xs text-[#716B7A]">

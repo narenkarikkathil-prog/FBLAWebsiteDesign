@@ -200,6 +200,56 @@ export async function checkUsernameAvailability(
   return { available: true, normalized };
 }
 
+export async function checkEmailExists(rawEmail: string): Promise<boolean> {
+  const clean = rawEmail.trim().toLowerCase();
+  if (!clean || !clean.includes("@")) return false;
+
+  const allLocal = [...DEMO_ACCOUNTS, ...getRegisteredAccounts()];
+  if (allLocal.some((acc) => (acc.user.email ?? "").toLowerCase() === clean)) {
+    return true;
+  }
+
+  try {
+    const res = await fetch(`/api/users/lookup?q=${encodeURIComponent(clean)}`);
+    if (res.ok) {
+      const json = (await res.json()) as { user?: { id?: string } | null };
+      if (json.user) return true;
+    }
+  } catch {
+    // Offline fallback uses local check
+  }
+
+  return false;
+}
+
+export async function requestPasswordReset(
+  rawEmail: string,
+): Promise<{ ok: boolean; message: string }> {
+  const clean = rawEmail.trim().toLowerCase();
+  if (!clean || !clean.includes("@")) {
+    return { ok: false, message: "Please enter a valid email address first." };
+  }
+
+  const sb = getSupabaseClient();
+  if (!sb) {
+    return {
+      ok: false,
+      message: "Password reset emails are unavailable in offline snapshot mode.",
+    };
+  }
+
+  const redirectTo =
+    typeof window !== "undefined" ? `${window.location.origin}/account?mode=signin` : undefined;
+  const { error } = await sb.auth.resetPasswordForEmail(clean, { redirectTo });
+  if (error) {
+    return { ok: false, message: error.message };
+  }
+  return {
+    ok: true,
+    message: `Password reset link sent to ${clean}. Please check your inbox.`,
+  };
+}
+
 export function registerAccount(input: {
   name: string;
   email: string;
@@ -1115,8 +1165,7 @@ export async function authenticateAccountAsync(
   }
 
   if (
-    (clean === ADMIN_ACCOUNT.username.toLowerCase() ||
-      clean === (ADMIN_ACCOUNT.user.email ?? "").toLowerCase()) &&
+    clean === ADMIN_ACCOUNT.username.toLowerCase() &&
     password === ADMIN_ACCOUNT.password
   ) {
     safeWrite(LS_KEYS.loggedOut, false);
@@ -1191,26 +1240,16 @@ export async function authenticateAccountAsync(
 export async function loadSupabaseUsers(): Promise<UserProfile[]> {
   const local = getAllUsers();
   let remoteUsers: UserProfile[] = [];
+  let remoteSynced = false;
 
-  const sb = getSupabaseClient();
-  if (sb) {
-    try {
-      const { data, error } = await sb.from("users").select("*").limit(100);
-      if (!error && data && data.length > 0) {
-        remoteUsers = data.map((r) => mapSupabaseRowToUserProfile(r as Record<string, unknown>));
-      }
-    } catch {
-      // Fall back to /api/social/sync
-    }
-  }
-
-  if (remoteUsers.length === 0 && typeof window !== "undefined") {
+  if (typeof window !== "undefined") {
     try {
       const resp = await fetch("/api/social/sync");
       if (resp.ok) {
         const payload = (await resp.json()) as { users?: Record<string, unknown>[] };
         if (Array.isArray(payload.users)) {
           remoteUsers = payload.users.map((r) => mapSupabaseRowToUserProfile(r));
+          remoteSynced = true;
         }
       }
     } catch {
@@ -1218,13 +1257,32 @@ export async function loadSupabaseUsers(): Promise<UserProfile[]> {
     }
   }
 
-  // Deduplicate by email (preferring UUID records from Supabase over legacy local IDs)
+  if (!remoteSynced) {
+    const sb = getSupabaseClient();
+    if (sb) {
+      try {
+        const { data, error } = await sb.from("users").select("*").limit(100);
+        if (!error && data) {
+          remoteUsers = data.map((r) => mapSupabaseRowToUserProfile(r as Record<string, unknown>));
+          remoteSynced = true;
+        }
+      } catch {
+        // Offline fallback
+      }
+    }
+  }
+
+  if (remoteSynced) {
+    // Prune localStorage registeredAccounts of users deleted from Supabase
+    const remoteIds = new Set(remoteUsers.map((u) => u.id));
+    const prunedLocal = getRegisteredAccounts().filter((acc) => remoteIds.has(acc.user.id));
+    safeWrite(LS_KEYS.registeredAccounts, prunedLocal);
+    return remoteUsers;
+  }
+
+  // Offline fallback: return local accounts
   const byKey = new Map<string, UserProfile>();
   for (const u of local) {
-    const key = u.email ? `email:${u.email.toLowerCase()}` : `id:${u.id}`;
-    byKey.set(key, u);
-  }
-  for (const u of remoteUsers) {
     const key = u.email ? `email:${u.email.toLowerCase()}` : `id:${u.id}`;
     byKey.set(key, u);
   }

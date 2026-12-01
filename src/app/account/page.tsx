@@ -13,6 +13,7 @@ import {
 } from "@/lib/constants";
 import type { CategoryKey } from "@/types/sunroom";
 import { SignupOnboardingFlow } from "@/components/onboarding/SignupOnboardingFlow";
+import { requestPasswordReset } from "@/lib/data-client";
 
 export default function AccountPage() {
   const router = useRouter();
@@ -46,6 +47,7 @@ export default function AccountPage() {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
+  const [resetMessage, setResetMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
 
   const [nameInput, setNameInput] = useState(activeUser.name);
@@ -67,7 +69,7 @@ export default function AccountPage() {
     const cleanId = identifier.trim().toLowerCase();
     setIdentifier("");
     setPassword("");
-    if (cleanId === "sunroom_admin" || cleanId === "naren.karikkathil@gmail.com") {
+    if (cleanId === "sunroom_admin") {
       router.push("/admin");
     } else {
       router.push("/");
@@ -198,6 +200,30 @@ export default function AccountPage() {
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 <span>Sign In</span>
               </button>
+
+              <div className="flex items-center justify-between pt-1 text-xs">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const res = await requestPasswordReset(identifier);
+                    setResetMessage({ ok: res.ok, text: res.message });
+                  }}
+                  className="cursor-pointer font-semibold text-[#585163] underline underline-offset-2 hover:text-[#D1410C]"
+                >
+                  Forgot password? Send reset link
+                </button>
+              </div>
+
+              {resetMessage && (
+                <p
+                  role="status"
+                  className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+                    resetMessage.ok ? "bg-[#ECFDF5] text-[#0F766E]" : "bg-[#FEF2F2] text-[#C93638]"
+                  }`}
+                >
+                  {resetMessage.text}
+                </p>
+              )}
             </form>
           </section>
 

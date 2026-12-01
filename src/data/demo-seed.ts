@@ -37,7 +37,6 @@ export const ADMIN_ACCOUNT: DemoAccountCredential = {
     id: "admin-sunroom-mod",
     name: "Sunroom Moderator",
     username: "sunroom_admin",
-    email: "naren.karikkathil@gmail.com",
     role: "admin",
     bio: "Official Sunroom resource moderator & community verifier.",
     avatar_color: "#1E0A3C",

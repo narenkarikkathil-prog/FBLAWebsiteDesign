@@ -17,7 +17,12 @@ import {
 } from "lucide-react";
 import { SunroomLogo } from "@/components/brand/SunroomLogo";
 import { useSunroom } from "@/context/SunroomContext";
-import { checkUsernameAvailability, normalizeUsername } from "@/lib/data-client";
+import {
+  checkEmailExists,
+  checkUsernameAvailability,
+  normalizeUsername,
+  requestPasswordReset,
+} from "@/lib/data-client";
 import {
   ACCESS_NEEDS_CHIPS,
   AGE_RANGES,
@@ -63,6 +68,9 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
 
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [checkingEmail, setCheckingEmail] = useState(false);
+  const [emailAlreadyExists, setEmailAlreadyExists] = useState(false);
+  const [resetStatus, setResetStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
   // Auto-expand bio textarea
   useEffect(() => {
@@ -117,8 +125,12 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
     setStep(next);
   };
 
-  const handleStep1Continue = (e: React.FormEvent) => {
+  const handleStep1Continue = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
+    setEmailAlreadyExists(false);
+    setResetStatus(null);
+
     if (!email.trim() || !email.includes("@")) {
       setSubmitError("Please enter a valid email address.");
       return;
@@ -127,7 +139,23 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
       setSubmitError("Password must be at least 6 characters.");
       return;
     }
+
+    setCheckingEmail(true);
+    const exists = await checkEmailExists(email);
+    setCheckingEmail(false);
+
+    if (exists) {
+      setEmailAlreadyExists(true);
+      setSubmitError("An account with this email already exists.");
+      return;
+    }
+
     goToStep(2);
+  };
+
+  const handleSendPasswordReset = async () => {
+    const res = await requestPasswordReset(email);
+    setResetStatus({ ok: res.ok, text: res.message });
   };
 
   const handleStep2Continue = (e: React.FormEvent) => {
@@ -275,7 +303,12 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                       required
                       autoComplete="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setEmailAlreadyExists(false);
+                        setResetStatus(null);
+                        setSubmitError(null);
+                      }}
                       placeholder="you@example.com"
                       className="mt-1.5 h-12 w-full rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-4 text-sm text-[#172623] placeholder:text-[#716B7A] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
                     />
@@ -343,17 +376,57 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                 </div>
 
                 {submitError && (
-                  <p role="alert" className="rounded-[10px] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-semibold text-[#C93B2B]">
-                    {submitError}
-                  </p>
+                  <div
+                    role="alert"
+                    className="space-y-2 rounded-[10px] bg-[#FEF2F2] px-3.5 py-3 text-xs font-semibold text-[#C93B2B]"
+                  >
+                    <p>{submitError}</p>
+                    {emailAlreadyExists && (
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => void handleSendPasswordReset()}
+                          className="cursor-pointer rounded-md bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#172623] shadow-2xs hover:bg-[#F7F8F7]"
+                        >
+                          Send password reset link
+                        </button>
+                        <button
+                          type="button"
+                          onClick={onSwitchToSignIn}
+                          className="cursor-pointer text-xs font-semibold text-[#D95D24] underline underline-offset-2"
+                        >
+                          Sign in instead
+                        </button>
+                      </div>
+                    )}
+                    {resetStatus && (
+                      <p
+                        className={`pt-1 text-xs font-semibold ${
+                          resetStatus.ok ? "text-[#2E6F5E]" : "text-[#C93B2B]"
+                        }`}
+                      >
+                        {resetStatus.text}
+                      </p>
+                    )}
+                  </div>
                 )}
 
                 <button
                   type="submit"
-                  className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-[#D95D24] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#C24E1A]"
+                  disabled={checkingEmail}
+                  className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-[#D95D24] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#C24E1A] disabled:opacity-60"
                 >
-                  <span>Continue</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  {checkingEmail ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Checking email...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Continue</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  )}
                 </button>
               </form>
             )}

@@ -27,18 +27,43 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  const { data: users } = await admin
+  // Fetch active auth users so accounts deleted from Supabase Dashboard are immediately excluded
+  let activeAuthIds: Set<string> | null = null;
+  try {
+    const { data: authList } = await admin.auth.admin.listUsers({ perPage: 500 });
+    if (authList?.users) {
+      activeAuthIds = new Set(authList.users.map((u) => u.id));
+    }
+  } catch {
+    activeAuthIds = null;
+  }
+
+  const { data: rawUsers } = await admin
     .from("users")
     .select(
       "id, name, username, email, bio, avatar_color, age_range, interests, hobbies, audience_tags, access_needs, onboarding_completed",
     )
     .limit(100);
 
+  const users = (rawUsers ?? []).filter(
+    (u) => !activeAuthIds || activeAuthIds.has(String(u.id)),
+  );
+
+  // Best-effort cleanup of stale public.users rows whose auth user was deleted
+  if (activeAuthIds && rawUsers) {
+    const staleIds = rawUsers
+      .map((u) => String(u.id))
+      .filter((id) => !activeAuthIds!.has(id));
+    if (staleIds.length > 0) {
+      void admin.from("users").delete().in("id", staleIds);
+    }
+  }
+
   if (!UUID_REGEX.test(userId)) {
     return NextResponse.json({
       friendships: [],
       notifications: [],
-      users: users ?? [],
+      users,
       groups: [],
       boards: [],
       messages: [],
@@ -105,24 +130,30 @@ export async function GET(req: NextRequest) {
 
     const membersByGroup = new Map<string, string[]>();
     for (const m of allMembers ?? []) {
+      const uid = String(m.user_id);
+      if (activeAuthIds && !activeAuthIds.has(uid)) continue;
       const gid = String(m.group_id);
       const list = membersByGroup.get(gid) ?? [];
-      list.push(String(m.user_id));
+      list.push(uid);
       membersByGroup.set(gid, list);
     }
 
-    groups = (groupRows ?? []).map((g) => {
-      const gid = String(g.id);
-      const memberSet = new Set<string>(membersByGroup.get(gid) ?? []);
-      if (g.created_by) memberSet.add(String(g.created_by));
-      return {
-        id: gid,
-        name: String(g.name),
-        description: String(g.description ?? ""),
-        created_by: String(g.created_by),
-        member_ids: Array.from(memberSet),
-      };
-    });
+    groups = (groupRows ?? [])
+      .filter((g) => !activeAuthIds || activeAuthIds.has(String(g.created_by)))
+      .map((g) => {
+        const gid = String(g.id);
+        const memberSet = new Set<string>(membersByGroup.get(gid) ?? []);
+        if (g.created_by && (!activeAuthIds || activeAuthIds.has(String(g.created_by)))) {
+          memberSet.add(String(g.created_by));
+        }
+        return {
+          id: gid,
+          name: String(g.name),
+          description: String(g.description ?? ""),
+          created_by: String(g.created_by),
+          member_ids: Array.from(memberSet),
+        };
+      });
 
     const boardIds = (boardRows ?? []).map((b) => String(b.id));
     let itemsByBoard = new Map<
@@ -165,13 +196,24 @@ export async function GET(req: NextRequest) {
   for (const ue of sharedEvents ?? []) eventMap.set(`${ue.user_id}|${ue.event_id}`, ue);
   for (const ue of ownEvents ?? []) eventMap.set(`${ue.user_id}|${ue.event_id}`, ue);
 
+  const filteredFriendships = (friendships ?? []).filter(
+    (f) =>
+      !activeAuthIds ||
+      (activeAuthIds.has(String(f.user_a)) && activeAuthIds.has(String(f.user_b))),
+  );
+  const filteredMessages = (messages ?? []).filter(
+    (m) =>
+      !activeAuthIds ||
+      (activeAuthIds.has(String(m.from_user)) && activeAuthIds.has(String(m.to_user))),
+  );
+
   return NextResponse.json({
-    friendships: friendships ?? [],
+    friendships: filteredFriendships,
     notifications: notifications ?? [],
-    users: users ?? [],
+    users,
     groups,
     boards,
-    messages: messages ?? [],
+    messages: filteredMessages,
     userEvents: Array.from(eventMap.values()),
   });
 }

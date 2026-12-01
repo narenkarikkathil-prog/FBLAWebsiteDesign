@@ -104,8 +104,8 @@ export default function AdminPortalPage() {
             Resource &amp; Event Verification Queue
           </h1>
           <p className="mt-1 text-sm text-[#585163]">
-            Signed in as <strong className="font-semibold text-[#1E0A3C]">{activeUser.email}</strong>{" "}
-            (@{activeUser.username}). Approved items publish immediately to the 6-county Discover feed.
+            Signed in as <strong className="font-semibold text-[#1E0A3C]">@{activeUser.username}</strong>.
+            Approved items publish immediately to the 6-county Discover feed.
           </p>
         </div>
 
