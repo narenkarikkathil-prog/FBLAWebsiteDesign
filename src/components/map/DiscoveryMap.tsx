@@ -219,11 +219,11 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
         <div
           ref={containerRef}
           aria-label="Interactive map of Tampa Bay and nearby community events and services"
-          className="relative z-0 isolate h-[540px] w-full bg-[#F8F7FA]"
+          className="relative z-0 isolate h-[400px] w-full bg-[#F8F7FA] sm:h-[480px] lg:h-[540px]"
         />
 
         {/* Floating Map Legend Pill Overlaid at Bottom */}
-        <div className="pointer-events-auto absolute bottom-3 left-1/2 z-[400] flex max-w-[94%] -translate-x-1/2 flex-wrap items-center justify-center gap-x-4 gap-y-1.5 rounded-full border border-[#EEEDF2] bg-[#FFFFFF]/95 px-4 py-2 text-[11px] font-medium text-[#3A3247] shadow-[0_4px_16px_rgba(30,10,60,0.14)] backdrop-blur-xs">
+        <div className="pointer-events-auto absolute bottom-3 left-1/2 z-[400] hidden max-w-[94%] -translate-x-1/2 flex-wrap items-center justify-center gap-x-4 gap-y-1.5 rounded-full border border-[#EEEDF2] bg-[#FFFFFF]/95 px-4 py-2 text-[11px] font-medium text-[#3A3247] shadow-[0_4px_16px_rgba(30,10,60,0.14)] backdrop-blur-xs sm:flex">
           {(Object.entries(COUNTY_COLORS) as [CountyRegion, string][]).map(([county, color]) => (
             <span key={county} className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />

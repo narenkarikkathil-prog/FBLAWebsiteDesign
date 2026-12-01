@@ -176,7 +176,7 @@ export default function HomePage() {
         <div
           role="tablist"
           aria-label={es ? "Explorar categorías" : "Discover views"}
-          className="-mb-px flex items-center gap-6 overflow-x-auto"
+          className="-mb-px flex items-center gap-4 overflow-x-auto sm:gap-6"
         >
           {TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -201,14 +201,14 @@ export default function HomePage() {
       </div>
 
       {/* Compact Category & Utility Filter Strip */}
-      <section aria-label="Filter community pins" className="no-print flex flex-wrap items-center justify-between gap-3">
+      <section aria-label="Filter community pins" className="no-print flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {feedMode === "events" ? (
-          <div className="flex flex-1 flex-wrap items-center gap-1.5" role="group" aria-label="Filter pins by category">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0" role="group" aria-label="Filter pins by category">
             <button
               type="button"
               aria-pressed={selectedCategory === "all"}
               onClick={() => setSelectedCategory("all")}
-              className={`h-8 cursor-pointer rounded-lg px-3 text-xs font-semibold transition-colors ${
+              className={`h-8 shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${
                 selectedCategory === "all"
                   ? "bg-[#1E0A3C] text-white"
                   : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
@@ -224,7 +224,7 @@ export default function HomePage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`h-8 cursor-pointer rounded-lg px-3 text-xs font-semibold transition-colors ${
+                  className={`h-8 shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${
                     active
                       ? "bg-[#FFF0EB] text-[#D1410C]"
                       : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
@@ -236,7 +236,7 @@ export default function HomePage() {
             })}
           </div>
         ) : (
-          <div className="flex flex-1 flex-wrap items-center gap-1.5" role="group" aria-label="Filter services by category">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0" role="group" aria-label="Filter services by category">
             <button
               type="button"
               aria-pressed={selectedServiceCategory === "all"}

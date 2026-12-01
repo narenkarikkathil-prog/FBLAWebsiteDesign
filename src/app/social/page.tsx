@@ -292,7 +292,7 @@ export default function SocialPage() {
       {/* Two-Column Workspace Layout */}
       <div className="mt-8 grid gap-10 lg:grid-cols-12">
         {/* Left Column: Neighbors, Friends & Event Groups */}
-        <div className="space-y-10 lg:col-span-7">
+        <div className="min-w-0 space-y-10 lg:col-span-7">
           {/* Neighbors & Friends */}
           <section>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -770,7 +770,7 @@ export default function SocialPage() {
         </div>
 
         {/* Right Column: Crisp Split-Pane Direct Messages (Friends Only, Sorted by Recent, Searchable) */}
-        <section className="flex flex-col border-t border-[#EEEDF2] pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <section className="flex min-w-0 flex-col border-t border-[#EEEDF2] pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <div>
             <h2 className="font-display flex items-center gap-2 text-xl font-bold text-[#1E0A3C]">
               <MessageCircle className="h-5 w-5 text-[#D1410C]" aria-hidden="true" />

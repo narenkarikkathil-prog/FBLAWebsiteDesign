@@ -95,7 +95,7 @@ export function TampaBayPulseHero({
 
   return (
     <div
-      className="relative min-h-[340px] overflow-hidden rounded-[24px] p-5 sm:min-h-[380px] sm:p-6"
+      className="relative overflow-hidden rounded-[24px] p-4 sm:min-h-[380px] sm:p-6"
       style={{
         background: "radial-gradient(circle at 70% 30%, #FFF1E6 0%, #F8F7FA 65%, #FFFFFF 100%)",
       }}
@@ -119,7 +119,7 @@ export function TampaBayPulseHero({
       </svg>
 
       {/* Stylized 6-County Tampa Bay Vector Map */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[380px] items-center justify-center">
+      <div className="relative z-10 mx-auto flex max-w-[300px] items-center justify-center sm:h-full sm:max-w-[380px]">
         <svg
           viewBox="0 0 380 350"
           className="h-auto w-full drop-shadow-[0_4px_16px_rgba(30,10,60,0.05)]"
@@ -204,122 +204,125 @@ export function TampaBayPulseHero({
         </svg>
       </div>
 
-      {/* Floating Card 1: Walk-In Service · Pasco County */}
-      <motion.button
-        type="button"
-        onMouseEnter={() => setHoveredCounty("Pasco")}
-        onMouseLeave={() => setHoveredCounty(null)}
-        onClick={() => onSelectCard({ county: "Pasco", tab: "services" })}
-        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
-        animate={
-          reducedMotion
-            ? { opacity: 1 }
-            : {
-                opacity: 1,
-                scale: 1,
-                y: [0, -5, 0],
-              }
-        }
-        transition={
-          reducedMotion
-            ? { duration: 0.15 }
-            : {
-                opacity: { duration: 0.4, delay: 0.05 },
-                scale: { type: "spring", stiffness: 240, damping: 22, delay: 0.05 },
-                y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0 },
-              }
-        }
-        className="absolute left-3 top-3 z-20 max-w-[205px] cursor-pointer rounded-[14px] border border-[#EEEDF2] bg-[#FFFFFF] p-2.5 text-left shadow-[0_8px_24px_rgba(30,10,60,0.08)] transition-transform hover:scale-[1.02] sm:left-4 sm:top-4"
-      >
-        <span className="inline-block rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-bold text-[#2E6F5E]">
-          Walk-In Service
-        </span>
-        <p className="font-display mt-1 text-xs font-bold leading-snug text-[#1E0A3C]">
-          Community Food Pantry · Pasco County
-        </p>
-        <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[#585163]">
-          <MapPin className="h-3 w-3 text-[#2E6F5E]" aria-hidden="true" />
-          <span>Open Now · Free</span>
-        </p>
-      </motion.button>
+      {/* Floating Live Resource Cards: stacked cleanly on mobile (<640px), floating near hubs on iPad/Desktop (sm+) */}
+      <div className="relative z-20 mt-3 grid gap-2.5 sm:static sm:mt-0 sm:block">
+        {/* Card 1: Walk-In Service · Pasco County */}
+        <motion.button
+          type="button"
+          onMouseEnter={() => setHoveredCounty("Pasco")}
+          onMouseLeave={() => setHoveredCounty(null)}
+          onClick={() => onSelectCard({ county: "Pasco", tab: "services" })}
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
+          animate={
+            reducedMotion
+              ? { opacity: 1 }
+              : {
+                  opacity: 1,
+                  scale: 1,
+                  y: [0, -5, 0],
+                }
+          }
+          transition={
+            reducedMotion
+              ? { duration: 0.15 }
+              : {
+                  opacity: { duration: 0.4, delay: 0.05 },
+                  scale: { type: "spring", stiffness: 240, damping: 22, delay: 0.05 },
+                  y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0 },
+                }
+          }
+          className="w-full cursor-pointer rounded-[14px] border border-[#EEEDF2] bg-[#FFFFFF] p-2.5 text-left shadow-[0_8px_24px_rgba(30,10,60,0.08)] transition-transform hover:scale-[1.02] sm:absolute sm:left-4 sm:top-4 sm:max-w-[205px]"
+        >
+          <span className="inline-block rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-bold text-[#2E6F5E]">
+            Walk-In Service
+          </span>
+          <p className="font-display mt-1 text-xs font-bold leading-snug text-[#1E0A3C]">
+            Community Food Pantry · Pasco County
+          </p>
+          <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[#585163]">
+            <MapPin className="h-3 w-3 text-[#2E6F5E]" aria-hidden="true" />
+            <span>Open Now · Free</span>
+          </p>
+        </motion.button>
 
-      {/* Floating Card 2: Upcoming Event · Hillsborough */}
-      <motion.button
-        type="button"
-        onMouseEnter={() => setHoveredCounty("Hillsborough")}
-        onMouseLeave={() => setHoveredCounty(null)}
-        onClick={() => onSelectCard({ county: "Hillsborough", tab: "all" })}
-        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
-        animate={
-          reducedMotion
-            ? { opacity: 1 }
-            : {
-                opacity: 1,
-                scale: 1,
-                y: [0, -6, 0],
-              }
-        }
-        transition={
-          reducedMotion
-            ? { duration: 0.15 }
-            : {
-                opacity: { duration: 0.4, delay: 0.15 },
-                scale: { type: "spring", stiffness: 240, damping: 22, delay: 0.15 },
-                y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 },
-              }
-        }
-        className="absolute right-3 top-24 z-20 max-w-[210px] cursor-pointer rounded-[14px] border border-[#EEEDF2] bg-[#FFFFFF] p-2.5 text-left shadow-[0_8px_24px_rgba(30,10,60,0.08)] transition-transform hover:scale-[1.02] sm:right-4 sm:top-28"
-      >
-        <span className="inline-block rounded-full bg-[#FFF0EB] px-2 py-0.5 text-[10px] font-bold text-[#D1410C]">
-          Upcoming Event
-        </span>
-        <p className="font-display mt-1 text-xs font-bold leading-snug text-[#1E0A3C]">
-          Waterfront Sunset Yoga · Hillsborough
-        </p>
-        <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[#585163]">
-          <Calendar className="h-3 w-3 text-[#D1410C]" aria-hidden="true" />
-          <span>Tue · 6:00 PM</span>
-        </p>
-      </motion.button>
+        {/* Card 2: Upcoming Event · Hillsborough */}
+        <motion.button
+          type="button"
+          onMouseEnter={() => setHoveredCounty("Hillsborough")}
+          onMouseLeave={() => setHoveredCounty(null)}
+          onClick={() => onSelectCard({ county: "Hillsborough", tab: "all" })}
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
+          animate={
+            reducedMotion
+              ? { opacity: 1 }
+              : {
+                  opacity: 1,
+                  scale: 1,
+                  y: [0, -6, 0],
+                }
+          }
+          transition={
+            reducedMotion
+              ? { duration: 0.15 }
+              : {
+                  opacity: { duration: 0.4, delay: 0.15 },
+                  scale: { type: "spring", stiffness: 240, damping: 22, delay: 0.15 },
+                  y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 },
+                }
+          }
+          className="w-full cursor-pointer rounded-[14px] border border-[#EEEDF2] bg-[#FFFFFF] p-2.5 text-left shadow-[0_8px_24px_rgba(30,10,60,0.08)] transition-transform hover:scale-[1.02] sm:absolute sm:right-4 sm:top-28 sm:max-w-[210px]"
+        >
+          <span className="inline-block rounded-full bg-[#FFF0EB] px-2 py-0.5 text-[10px] font-bold text-[#D1410C]">
+            Upcoming Event
+          </span>
+          <p className="font-display mt-1 text-xs font-bold leading-snug text-[#1E0A3C]">
+            Waterfront Sunset Yoga · Hillsborough
+          </p>
+          <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[#585163]">
+            <Calendar className="h-3 w-3 text-[#D1410C]" aria-hidden="true" />
+            <span>Tue · 6:00 PM</span>
+          </p>
+        </motion.button>
 
-      {/* Floating Card 3: Senior (60+) · Hudson (Pasco) */}
-      <motion.button
-        type="button"
-        onMouseEnter={() => setHoveredCounty("Pasco")}
-        onMouseLeave={() => setHoveredCounty(null)}
-        onClick={() => onSelectCard({ county: "Pasco", tab: "all", accessibleOnly: true })}
-        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
-        animate={
-          reducedMotion
-            ? { opacity: 1 }
-            : {
-                opacity: 1,
-                scale: 1,
-                y: [0, -5, 0],
-              }
-        }
-        transition={
-          reducedMotion
-            ? { duration: 0.15 }
-            : {
-                opacity: { duration: 0.4, delay: 0.25 },
-                scale: { type: "spring", stiffness: 240, damping: 22, delay: 0.25 },
-                y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 3 },
-              }
-        }
-        className="absolute bottom-3 left-3 z-20 max-w-[215px] cursor-pointer rounded-[14px] border border-[#EEEDF2] bg-[#FFFFFF] p-2.5 text-left shadow-[0_8px_24px_rgba(30,10,60,0.08)] transition-transform hover:scale-[1.02] sm:bottom-4 sm:left-5"
-      >
-        <span className="inline-block rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-bold text-[#1D4ED8]">
-          Senior (60+)
-        </span>
-        <p className="font-display mt-1 text-xs font-bold leading-snug text-[#1E0A3C]">
-          CARES Enrichment &amp; Card Club · Hudson
-        </p>
-        <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[#585163]">
-          <Accessibility className="h-3 w-3 text-[#1D4ED8]" aria-hidden="true" />
-          <span>Wheelchair Accessible</span>
-        </p>
-      </motion.button>
+        {/* Card 3: Senior (60+) · Hudson (Pasco) */}
+        <motion.button
+          type="button"
+          onMouseEnter={() => setHoveredCounty("Pasco")}
+          onMouseLeave={() => setHoveredCounty(null)}
+          onClick={() => onSelectCard({ county: "Pasco", tab: "all", accessibleOnly: true })}
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
+          animate={
+            reducedMotion
+              ? { opacity: 1 }
+              : {
+                  opacity: 1,
+                  scale: 1,
+                  y: [0, -5, 0],
+                }
+          }
+          transition={
+            reducedMotion
+              ? { duration: 0.15 }
+              : {
+                  opacity: { duration: 0.4, delay: 0.25 },
+                  scale: { type: "spring", stiffness: 240, damping: 22, delay: 0.25 },
+                  y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 3 },
+                }
+          }
+          className="w-full cursor-pointer rounded-[14px] border border-[#EEEDF2] bg-[#FFFFFF] p-2.5 text-left shadow-[0_8px_24px_rgba(30,10,60,0.08)] transition-transform hover:scale-[1.02] sm:absolute sm:bottom-4 sm:left-5 sm:max-w-[215px]"
+        >
+          <span className="inline-block rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-bold text-[#1D4ED8]">
+            Senior (60+)
+          </span>
+          <p className="font-display mt-1 text-xs font-bold leading-snug text-[#1E0A3C]">
+            CARES Enrichment &amp; Card Club · Hudson
+          </p>
+          <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[#585163]">
+            <Accessibility className="h-3 w-3 text-[#1D4ED8]" aria-hidden="true" />
+            <span>Wheelchair Accessible</span>
+          </p>
+        </motion.button>
+      </div>
     </div>
   );
 }
