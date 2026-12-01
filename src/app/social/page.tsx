@@ -803,17 +803,10 @@ export default function SocialPage() {
 
         {/* Right Column: Crisp Split-Pane Direct Messages (Friends Only, Sorted by Recent, Searchable) */}
         <section className={`flex min-w-0 flex-col border-t border-[#EEEDF2] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 ${mobileSection !== "messages" ? "hidden lg:flex" : "border-t-0 pt-0"}`}>
-          <div>
-            <h2 className="font-display flex items-center gap-2 text-xl font-bold text-[#1E0A3C]">
-              <MessageCircle className="h-5 w-5 text-[#D1410C]" aria-hidden="true" />
-              <span>{es ? "Conversaciones" : "Conversations"}</span>
-            </h2>
-            <p className="mt-0.5 text-xs text-[#585163]">
-              {es
-                ? "Solo amigos confirmados, ordenados por mensaje más reciente."
-                : "Friends only, sorted by most recent message."}
-            </p>
-          </div>
+          <h2 className="font-display flex items-center gap-2 text-xl font-bold text-[#1E0A3C]">
+            <MessageCircle className="h-5 w-5 text-[#D1410C]" aria-hidden="true" />
+            <span>{es ? "Conversaciones" : "Conversations"}</span>
+          </h2>
 
           {/* Search Bar for Friended Conversations */}
           <div className="relative mt-3">
