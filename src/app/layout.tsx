@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, DM_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { SunroomProvider } from "@/context/SunroomContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -8,16 +8,19 @@ import { StatusAlertBanner } from "@/components/alerts/StatusAlertBanner";
 import { PinFlipModal } from "@/components/pins/PinFlipModal";
 import { OnboardingModal } from "@/components/onboarding/OnboardingModal";
 import { SuggestResourceModal } from "@/components/services/SuggestResourceModal";
+import { WelcomeWipeOverlay } from "@/components/onboarding/WelcomeWipeOverlay";
 
-const fraunces = Fraunces({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -33,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
-      <body className="flex min-h-dvh flex-col bg-[#FAF7F2] text-[#2A1512] antialiased">
+    <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`}>
+      <body className="flex min-h-dvh flex-col bg-[#FFFFFF] text-[#3A3247] antialiased">
         <SunroomProvider>
           <StatusAlertBanner />
           <SiteHeader />
@@ -45,6 +48,7 @@ export default function RootLayout({
           <PinFlipModal />
           <OnboardingModal />
           <SuggestResourceModal />
+          <WelcomeWipeOverlay />
         </SunroomProvider>
       </body>
     </html>

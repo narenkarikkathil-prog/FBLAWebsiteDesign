@@ -6,12 +6,12 @@ import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 
 const COUNTY_COLORS: Record<CountyRegion, string> = {
-  Pasco: "#C93638",
-  Hillsborough: "#FA855A",
-  Pinellas: "#62C4DA",
-  Hernando: "#2A1512",
+  Pasco: "#D1410C",
+  Hillsborough: "#F05537",
+  Pinellas: "#0284C7",
+  Hernando: "#1E0A3C",
   Polk: "#7C4D25",
-  Manatee: "#3B6E52",
+  Manatee: "#0F766E",
 };
 
 interface DiscoveryMapProps {
@@ -89,7 +89,7 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
         iconCreateFunction: (c) => {
           const count = c.getChildCount();
           return L.divIcon({
-            html: `<div style="width:34px;height:34px;border-radius:9999px;background:#FFFFFF;color:#2A1512;border:2px solid #C93638;box-shadow:0 2px 8px rgba(42,21,18,0.18);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">${count}</div>`,
+            html: `<div style="width:34px;height:34px;border-radius:9999px;background:#FFFFFF;color:#1E0A3C;border:2px solid #D1410C;box-shadow:0 2px 8px rgba(30,10,60,0.18);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">${count}</div>`,
             className: "sunroom-cluster-icon",
             iconSize: [34, 34],
           });
@@ -97,10 +97,10 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
       });
 
       for (const ev of events) {
-        const markerColor = COUNTY_COLORS[ev.county] ?? "#2A1512";
+        const markerColor = COUNTY_COLORS[ev.county] ?? "#1E0A3C";
         const icon = L.divIcon({
           className: "sunroom-map-marker",
-          html: `<div style="width:24px;height:24px;border-radius:9999px;background:${markerColor};border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(42,21,18,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:7px;height:7px;border-radius:9999px;background:#FFDE96;"></span></div>`,
+          html: `<div style="width:24px;height:24px;border-radius:9999px;background:${markerColor};border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(30,10,60,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:6px;height:6px;border-radius:9999px;background:#FFFFFF;"></span></div>`,
           iconSize: [24, 24],
           iconAnchor: [12, 24],
         });
@@ -112,8 +112,8 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
         });
 
         const popupNode = document.createElement("div");
-        popupNode.style.fontFamily = "var(--font-dm-sans), sans-serif";
-        popupNode.style.color = "#2A1512";
+        popupNode.style.fontFamily = "var(--font-sans), Inter, sans-serif";
+        popupNode.style.color = "#1E0A3C";
         popupNode.style.minWidth = "210px";
 
         const titleEl = document.createElement("strong");
@@ -125,17 +125,17 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
         const metaEl = document.createElement("div");
         metaEl.textContent = `${ev.location} • ${d} • ${ev.price_label}`;
         metaEl.style.fontSize = "12px";
-        metaEl.style.color = "#5E433D";
+        metaEl.style.color = "#585163";
         metaEl.style.marginBottom = "10px";
 
         const btnEl = document.createElement("button");
         btnEl.type = "button";
         btnEl.textContent = "View Details";
-        btnEl.style.background = "#C93638";
-        btnEl.style.color = "#FAF7F2";
+        btnEl.style.background = "#D1410C";
+        btnEl.style.color = "#FFFFFF";
         btnEl.style.border = "none";
-        btnEl.style.borderRadius = "9999px";
-        btnEl.style.padding = "5px 14px";
+        btnEl.style.borderRadius = "8px";
+        btnEl.style.padding = "6px 12px";
         btnEl.style.fontWeight = "600";
         btnEl.style.fontSize = "12px";
         btnEl.style.cursor = "pointer";
@@ -150,18 +150,18 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
       }
 
       for (const svc of services) {
-        const markerColor = COUNTY_COLORS[svc.county] ?? "#2A1512";
+        const markerColor = COUNTY_COLORS[svc.county] ?? "#1E0A3C";
         const icon = L.divIcon({
           className: "sunroom-service-marker",
-          html: `<div style="width:24px;height:24px;border-radius:6px;background:${markerColor};border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(42,21,18,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:8px;height:8px;border-radius:2px;background:#F6FFEA;"></span></div>`,
+          html: `<div style="width:24px;height:24px;border-radius:6px;background:${markerColor};border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(30,10,60,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:7px;height:7px;border-radius:2px;background:#ECFDF5;"></span></div>`,
           iconSize: [24, 24],
           iconAnchor: [12, 24],
         });
 
         const marker = L.marker([svc.lat, svc.lng], { icon });
         const popupNode = document.createElement("div");
-        popupNode.style.fontFamily = "var(--font-dm-sans), sans-serif";
-        popupNode.style.color = "#2A1512";
+        popupNode.style.fontFamily = "var(--font-sans), Inter, sans-serif";
+        popupNode.style.color = "#1E0A3C";
         popupNode.style.minWidth = "220px";
 
         const badgeEl = document.createElement("span");
@@ -169,9 +169,10 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
         badgeEl.style.display = "inline-block";
         badgeEl.style.fontSize = "10px";
         badgeEl.style.fontWeight = "700";
-        badgeEl.style.background = "#FFDE96";
+        badgeEl.style.background = "#FFF0EB";
+        badgeEl.style.color = "#D1410C";
         badgeEl.style.padding = "2px 8px";
-        badgeEl.style.borderRadius = "9999px";
+        badgeEl.style.borderRadius = "6px";
         badgeEl.style.marginBottom = "4px";
 
         const titleEl = document.createElement("strong");
@@ -183,7 +184,7 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
         const metaEl = document.createElement("div");
         metaEl.textContent = `${svc.hours} • ${svc.phone}`;
         metaEl.style.fontSize = "12px";
-        metaEl.style.color = "#5E433D";
+        metaEl.style.color = "#585163";
 
         popupNode.appendChild(badgeEl);
         popupNode.appendChild(titleEl);
@@ -209,27 +210,31 @@ export function DiscoveryMap({ events, services = [], onSelectEvent }: Discovery
       {tileError && (
         <div
           role="status"
-          className="rounded-2xl border border-[#FFDE96] bg-[#FFDE96]/35 px-4 py-2 text-xs font-semibold text-[#2A1512]"
+          className="rounded-lg bg-[#FFF8E6] px-4 py-2 text-xs font-semibold text-[#1E0A3C]"
         >
           Map tiles couldn&apos;t load offline — markers remain interactive, or switch to List View anytime.
         </div>
       )}
-      <div
-        ref={containerRef}
-        aria-label="Interactive map of Tampa Bay and nearby community events and services"
-        className="relative z-0 isolate h-[480px] w-full overflow-hidden rounded-[22px] border border-[#E6DDD1] bg-[#FFFFFF] shadow-sm"
-      />
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#5E433D]">
-        {(Object.entries(COUNTY_COLORS) as [CountyRegion, string][]).map(([county, color]) => (
-          <span key={county} className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
-            {county} County
+      <div className="relative overflow-hidden rounded-2xl shadow-[0_2px_12px_rgba(30,10,60,0.08)]">
+        <div
+          ref={containerRef}
+          aria-label="Interactive map of Tampa Bay and nearby community events and services"
+          className="relative z-0 isolate h-[540px] w-full bg-[#F8F7FA]"
+        />
+
+        {/* Floating Map Legend Pill Overlaid at Bottom */}
+        <div className="pointer-events-auto absolute bottom-3 left-1/2 z-[400] flex max-w-[94%] -translate-x-1/2 flex-wrap items-center justify-center gap-x-4 gap-y-1.5 rounded-full border border-[#EEEDF2] bg-[#FFFFFF]/95 px-4 py-2 text-[11px] font-medium text-[#3A3247] shadow-[0_4px_16px_rgba(30,10,60,0.14)] backdrop-blur-xs">
+          {(Object.entries(COUNTY_COLORS) as [CountyRegion, string][]).map(([county, color]) => (
+            <span key={county} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
+              {county}
+            </span>
+          ))}
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap border-l border-[#EEEDF2] pl-3">
+            <span className="h-2.5 w-2.5 rounded-[3px] bg-[#1E0A3C]" aria-hidden="true" />
+            Service
           </span>
-        ))}
-        <span className="inline-flex items-center gap-1.5 border-l border-[#E6DDD1] pl-4">
-          <span className="h-3 w-3 rounded-[3px] bg-[#2A1512]" aria-hidden="true" />
-          Square = Ongoing Service
-        </span>
+        </div>
       </div>
     </div>
   );

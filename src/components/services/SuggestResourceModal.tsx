@@ -28,7 +28,6 @@ export function SuggestResourceModal() {
     setSuggestModalOpen,
     submissions,
     addResourceSubmission,
-    toggleSubmissionStatus,
     locale,
     t,
   } = useSunroom();
@@ -112,17 +111,17 @@ export function SuggestResourceModal() {
       }}
       className="w-full max-w-2xl"
     >
-      <div className="max-h-[88dvh] overflow-y-auto rounded-3xl border border-[#E6DDD1] bg-[#FFFFFF] p-5 text-[#2A1512] shadow-2xl sm:p-6">
-        <div className="flex items-start justify-between gap-3 border-b border-[#EFE8DC] pb-4">
+      <div className="max-h-[88dvh] overflow-y-auto rounded-3xl border border-[#EEEDF2] bg-[#FFFFFF] p-5 text-[#1E0A3C] shadow-2xl sm:p-6">
+        <div className="flex items-start justify-between gap-3 border-b border-[#EEEDF2] pb-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFDE96] px-2.5 py-0.5 text-xs font-semibold text-[#2A1512]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFDE96] px-2.5 py-0.5 text-xs font-semibold text-[#1E0A3C]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               {locale === "es" ? "Flujo Moderado por la Comunidad" : "Moderated Community Intake"}
             </span>
-            <h2 id="suggest-resource-title" className="mt-2 font-serif text-xl font-bold text-[#2A1512] sm:text-2xl">
+            <h2 id="suggest-resource-title" className="mt-2 font-display text-xl font-bold text-[#1E0A3C] sm:text-2xl">
               {t("suggestResource")}
             </h2>
-            <p className="mt-1 text-xs text-[#5E433D] sm:text-sm">
+            <p className="mt-1 text-xs text-[#585163] sm:text-sm">
               {locale === "es"
                 ? "Las sugerencias entran en revisión antes de publicarse para proteger la precisión de los recursos."
                 : "New submissions enter a Pending Verification queue before publishing to keep local listings accurate and safe."}
@@ -133,7 +132,7 @@ export function SuggestResourceModal() {
             autoFocus
             onClick={() => setSuggestModalOpen(false)}
             aria-label={locale === "es" ? "Cerrar ventana" : "Close modal"}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:border-[#C93638]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#EEEDF2] bg-[#F8F7FA] text-[#1E0A3C] hover:border-[#D1410C]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -142,13 +141,13 @@ export function SuggestResourceModal() {
         {justSubmitted && (
           <div
             role="status"
-            className="mt-4 flex items-center gap-2 rounded-2xl border border-[#188038]/30 bg-[#F6FFEA] px-4 py-3 text-sm font-medium text-[#2A1512]"
+            className="mt-4 flex items-center gap-2 rounded-2xl border border-[#188038]/30 bg-[#F6FFEA] px-4 py-3 text-sm font-medium text-[#1E0A3C]"
           >
             <CheckCircle2 className="h-5 w-5 shrink-0 text-[#188038]" aria-hidden="true" />
             <span>
               {locale === "es"
                 ? "Enviado a la cola de verificación comunitaria."
-                : "Submitted to Pending Community Verification! You can test moderator approval below."}
+                : "Submitted! A Sunroom moderator will review and verify this listing before publishing."}
             </span>
           </div>
         )}
@@ -163,8 +162,8 @@ export function SuggestResourceModal() {
                 onClick={() => setKind(option)}
                 className={`min-h-[44px] flex-1 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   kind === option
-                    ? "bg-[#2A1512] text-[#FAF7F2]"
-                    : "border border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
+                    ? "bg-[#1E0A3C] text-[#F8F7FA]"
+                    : "border border-[#EEEDF2] bg-[#F8F7FA] text-[#1E0A3C] hover:bg-[#EEEDF2]"
                 }`}
               >
                 {option === "service"
@@ -180,7 +179,7 @@ export function SuggestResourceModal() {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="sub-title" className="block text-xs font-semibold text-[#2A1512]">
+              <label htmlFor="sub-title" className="block text-xs font-semibold text-[#1E0A3C]">
                 {locale === "es" ? "Nombre del Recurso *" : "Resource or Event Name *"}
               </label>
               <input
@@ -190,11 +189,11 @@ export function SuggestResourceModal() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Wesley Chapel Mobile Pantry"
-                className="mt-1 w-full rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#2A1512] invalid:user-invalid:border-[#C93638]"
+                className="mt-1 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2.5 text-sm text-[#1E0A3C] invalid:user-invalid:border-[#D1410C]"
               />
             </div>
             <div>
-              <label htmlFor="sub-org" className="block text-xs font-semibold text-[#2A1512]">
+              <label htmlFor="sub-org" className="block text-xs font-semibold text-[#1E0A3C]">
                 {locale === "es" ? "Organización *" : "Hosting Organization *"}
               </label>
               <input
@@ -204,21 +203,21 @@ export function SuggestResourceModal() {
                 value={org}
                 onChange={(e) => setOrg(e.target.value)}
                 placeholder="e.g., Pasco Food Coalition"
-                className="mt-1 w-full rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#2A1512]"
+                className="mt-1 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2.5 text-sm text-[#1E0A3C]"
               />
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label htmlFor="sub-county" className="block text-xs font-semibold text-[#2A1512]">
+              <label htmlFor="sub-county" className="block text-xs font-semibold text-[#1E0A3C]">
                 {locale === "es" ? "Condado *" : "County *"}
               </label>
               <select
                 id="sub-county"
                 value={county}
                 onChange={(e) => setCounty(e.target.value as CountyRegion)}
-                className="mt-1 w-full rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#2A1512]"
+                className="mt-1 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2.5 text-sm text-[#1E0A3C]"
               >
                 {COUNTIES.map((c) => (
                   <option key={c} value={c}>
@@ -228,7 +227,7 @@ export function SuggestResourceModal() {
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="sub-address" className="block text-xs font-semibold text-[#2A1512]">
+              <label htmlFor="sub-address" className="block text-xs font-semibold text-[#1E0A3C]">
                 {locale === "es" ? "Dirección *" : "Street Address *"}
               </label>
               <input
@@ -238,14 +237,14 @@ export function SuggestResourceModal() {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g., 28100 Puppy Ln, Wesley Chapel, FL"
-                className="mt-1 w-full rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#2A1512]"
+                className="mt-1 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2.5 text-sm text-[#1E0A3C]"
               />
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="sub-hours" className="block text-xs font-semibold text-[#2A1512]">
+              <label htmlFor="sub-hours" className="block text-xs font-semibold text-[#1E0A3C]">
                 {locale === "es" ? "Horario o Fecha *" : "Hours or Date/Time *"}
               </label>
               <input
@@ -254,11 +253,11 @@ export function SuggestResourceModal() {
                 value={hoursOrDate}
                 onChange={(e) => setHoursOrDate(e.target.value)}
                 placeholder="e.g., Sat 9:00 AM – 1:00 PM"
-                className="mt-1 w-full rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#2A1512]"
+                className="mt-1 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2.5 text-sm text-[#1E0A3C]"
               />
             </div>
             <div>
-              <label htmlFor="sub-contact" className="block text-xs font-semibold text-[#2A1512]">
+              <label htmlFor="sub-contact" className="block text-xs font-semibold text-[#1E0A3C]">
                 {locale === "es" ? "Teléfono o Sitio Oficial *" : "Phone or Official URL *"}
               </label>
               <input
@@ -267,13 +266,13 @@ export function SuggestResourceModal() {
                 value={phoneOrUrl}
                 onChange={(e) => setPhoneOrUrl(e.target.value)}
                 placeholder="e.g., (813) 555-0199"
-                className="mt-1 w-full rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#2A1512]"
+                className="mt-1 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2.5 text-sm text-[#1E0A3C]"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="sub-eligibility" className="block text-xs font-semibold text-[#2A1512]">
+            <label htmlFor="sub-eligibility" className="block text-xs font-semibold text-[#1E0A3C]">
               {locale === "es" ? "Requisitos / Elegibilidad" : "Eligibility / Cost"}
             </label>
             <input
@@ -281,12 +280,12 @@ export function SuggestResourceModal() {
               value={eligibility}
               onChange={(e) => setEligibility(e.target.value)}
               placeholder="e.g., Free for all Pasco residents; no ID required"
-              className="mt-1 w-full rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#2A1512]"
+              className="mt-1 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2.5 text-sm text-[#1E0A3C]"
             />
           </div>
 
           <div>
-            <label htmlFor="sub-desc" className="block text-xs font-semibold text-[#2A1512]">
+            <label htmlFor="sub-desc" className="block text-xs font-semibold text-[#1E0A3C]">
               {locale === "es" ? "Descripción *" : "Description *"}
             </label>
             <textarea
@@ -297,12 +296,12 @@ export function SuggestResourceModal() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Briefly describe what this program offers..."
-              className="mt-1 w-full rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2 text-sm text-[#2A1512]"
+              className="mt-1 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2 text-sm text-[#1E0A3C]"
             />
           </div>
 
           <div>
-            <span className="block text-xs font-semibold text-[#2A1512]">
+            <span className="block text-xs font-semibold text-[#1E0A3C]">
               {locale === "es" ? "Etiquetas de Accesibilidad" : "Accessibility & Support Tags"}
             </span>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -316,8 +315,8 @@ export function SuggestResourceModal() {
                     onClick={() => toggleAccess(tag)}
                     className={`min-h-[36px] rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                       selected
-                        ? "bg-[#62C4DA] font-semibold text-[#2A1512]"
-                        : "border border-[#E6DDD1] bg-[#FAF7F2] text-[#5E433D]"
+                        ? "bg-[#62C4DA] font-semibold text-[#1E0A3C]"
+                        : "border border-[#EEEDF2] bg-[#F8F7FA] text-[#585163]"
                     }`}
                   >
                     {tag}
@@ -331,13 +330,13 @@ export function SuggestResourceModal() {
             <button
               type="button"
               onClick={() => setSuggestModalOpen(false)}
-              className="min-h-[44px] rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#2A1512] hover:bg-[#F3EDE4]"
+              className="min-h-[44px] rounded-full border border-[#EEEDF2] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#1E0A3C] hover:bg-[#EEEDF2]"
             >
               {locale === "es" ? "Cancelar" : "Cancel"}
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2] hover:opacity-95"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#D1410C] px-5 py-2 text-sm font-semibold text-[#F8F7FA] hover:opacity-95"
             >
               <PlusCircle className="h-4 w-4" aria-hidden="true" />
               <span>{locale === "es" ? "Enviar para Verificación" : "Submit for Verification"}</span>
@@ -346,8 +345,8 @@ export function SuggestResourceModal() {
         </form>
 
         {submissions.length > 0 && (
-          <div className="mt-6 border-t border-[#EFE8DC] pt-4">
-            <h3 className="font-serif text-sm font-semibold text-[#2A1512]">
+          <div className="mt-6 border-t border-[#EEEDF2] pt-4">
+            <h3 className="font-display text-sm font-semibold text-[#1E0A3C]">
               {locale === "es"
                 ? `Cola de Moderación (${submissions.length})`
                 : `Community Verification Queue (${submissions.length})`}
@@ -356,20 +355,20 @@ export function SuggestResourceModal() {
               {submissions.map((sub) => (
                 <li
                   key={sub.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-3 py-2 text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-[#2A1512]">
-                      {sub.title} <span className="font-normal text-[#5E433D]">· {sub.county}</span>
+                    <p className="font-semibold text-[#1E0A3C]">
+                      {sub.title} <span className="font-normal text-[#585163]">· {sub.county}</span>
                     </p>
-                    <p className="text-[#5E433D]">{sub.org} · {sub.hours_or_date}</p>
+                    <p className="text-[#585163]">{sub.org} · {sub.hours_or_date}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-semibold ${
                         sub.status === "verified"
                           ? "bg-[#F6FFEA] text-[#188038] ring-1 ring-[#188038]/30"
-                          : "bg-[#FFDE96] text-[#2A1512]"
+                          : "bg-[#FFDE96] text-[#1E0A3C]"
                       }`}
                     >
                       {sub.status === "verified" ? (
@@ -379,13 +378,6 @@ export function SuggestResourceModal() {
                       )}
                       {sub.status === "verified" ? t("verifiedBadge") : t("pendingVerificationBadge")}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => toggleSubmissionStatus(sub.id)}
-                      className="min-h-[44px] rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-3 py-1 font-semibold text-[#2A1512] hover:border-[#C93638]"
-                    >
-                      {sub.status === "verified" ? "Revert" : "Demo: Approve"}
-                    </button>
                   </div>
                 </li>
               ))}

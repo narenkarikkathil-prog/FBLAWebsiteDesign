@@ -12,7 +12,7 @@ const DynamicDiscoveryMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[480px] items-center justify-center rounded-[22px] border border-[#E6DDD1] bg-[#FFFFFF] text-sm font-medium text-[#5E433D]">
+      <div className="flex h-[540px] items-center justify-center rounded-2xl bg-[#F8F7FA] text-sm font-medium text-[#585163]">
         Loading Tampa Bay 6-County OpenStreetMap...
       </div>
     ),
@@ -76,103 +76,46 @@ export default function MapDiscoveryPage() {
   }, [services, countyFilter, showServices]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <section className="editorial-panel mb-6 p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
-              OpenStreetMap + {es ? "Agrupación de Marcadores" : "Marker Clustering"}
-            </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
-              {es ? "Mapa Vecinal" : "Neighborhood Map"}
-            </h1>
-            <p className="mt-1 text-sm text-[#5E433D]">
-              {es
-                ? `Explora ${filteredEvents.length} eventos y ${filteredServices.length} servicios continuos en 6 condados de Tampa Bay.`
-                : `Explore ${filteredEvents.length} events and ${filteredServices.length} ongoing services across 6 Tampa Bay & surrounding counties.`}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              aria-pressed={showServices}
-              onClick={() => setShowServices((prev) => !prev)}
-              className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                showServices
-                  ? "border-[#2A1512] bg-[#FFDE96] text-[#2A1512]"
-                  : "border-[#D6C9B8] bg-[#FFFFFF] text-[#2A1512]"
-              }`}
-            >
-              {es
-                ? showServices
-                  ? "Mostrando Servicios Continuos"
-                  : "Mostrar Servicios Continuos"
-                : showServices
-                  ? "Showing Ongoing Services"
-                  : "Show Ongoing Services"}
-            </button>
-            <div className="inline-flex rounded-full border border-[#D6C9B8] bg-[#FAF7F2] p-1">
-            <button
-              type="button"
-              aria-pressed={viewMode === "map"}
-              onClick={() => setViewMode("map")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold ${
-                viewMode === "map" ? "bg-[#C93638] text-[#FAF7F2]" : "text-[#2A1512]"
-              }`}
-            >
-              <MapIcon className="h-4 w-4" aria-hidden="true" />
-              <span>{es ? "Vista de Mapa" : "Map View"}</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === "list"}
-              onClick={() => setViewMode("list")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold ${
-                viewMode === "list" ? "bg-[#C93638] text-[#FAF7F2]" : "text-[#2A1512]"
-              }`}
-            >
-              <List className="h-4 w-4" aria-hidden="true" />
-              <span>{es ? "Vista de Lista" : "List View"}</span>
-            </button>
-          </div>
-          </div>
+    <div className="mx-auto max-w-7xl space-y-4 px-4 py-7 sm:px-6">
+      {/* Streamlined Integrated Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[#1E0A3C] sm:text-3xl">
+            {es ? "Mapa Vecinal" : "Neighborhood Map"}
+          </h1>
+          <p className="mt-0.5 text-xs text-[#585163] sm:text-sm">
+            {es
+              ? `${filteredEvents.length} eventos y ${filteredServices.length} servicios en 6 condados · OpenStreetMap`
+              : `${filteredEvents.length} events and ${filteredServices.length} ongoing services across 6 counties · OpenStreetMap`}
+          </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#EFE8DC] pt-4">
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5E433D]">
-            <Calendar className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
-            <span>When:</span>
-          </span>
-          {(
-            [
-              { key: "all", label: "All Upcoming" },
-              { key: "today", label: "Today" },
-              { key: "7d", label: "Next 7 Days" },
-              { key: "30d", label: "Next 30 Days" },
-              { key: "custom", label: "Custom Range" },
-            ] as const
-          ).map((p) => (
-            <button
-              key={p.key}
-              type="button"
-              aria-pressed={datePreset === p.key}
-              onClick={() => setDatePreset(p.key)}
-              className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-                datePreset === p.key
-                  ? "border-[#2A1512] bg-[#FFDE96] text-[#2A1512]"
-                  : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
-              }`}
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Inline Dropdowns: When & County */}
+          <div className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-2.5">
+            <Calendar className="h-3.5 w-3.5 text-[#D1410C]" aria-hidden="true" />
+            <label htmlFor="map-when-select" className="visually-hidden">
+              When
+            </label>
+            <select
+              id="map-when-select"
+              value={datePreset}
+              onChange={(e) => setDatePreset(e.target.value as DatePreset)}
+              className="cursor-pointer bg-transparent text-xs font-semibold text-[#1E0A3C] focus:outline-none"
             >
-              {p.label}
-            </button>
-          ))}
+              <option value="all">All Upcoming</option>
+              <option value="today">Today</option>
+              <option value="7d">Next 7 Days</option>
+              <option value="30d">Next 30 Days</option>
+              <option value="custom">Custom Range</option>
+            </select>
+          </div>
 
           <select
             aria-label="Filter map by county"
             value={countyFilter}
             onChange={(e) => setCountyFilter(e.target.value as "all" | CountyRegion)}
-            className="ml-auto rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512]"
+            className="h-9 cursor-pointer rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#1E0A3C]"
           >
             <option value="all">All Tampa Bay &amp; Nearby</option>
             <option value="Pasco">Pasco County</option>
@@ -182,63 +125,111 @@ export default function MapDiscoveryPage() {
             <option value="Polk">Polk County</option>
             <option value="Manatee">Manatee County</option>
           </select>
-        </div>
 
-        {datePreset === "custom" && (
-          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-3">
-            <label htmlFor="map-start-date" className="text-xs font-semibold text-[#2A1512]">
-              From:
-              <input
-                id="map-start-date"
-                type="date"
-                value={customStart}
-                onChange={(e) => setCustomStart(e.target.value)}
-                className="ml-2 rounded-lg border border-[#D6C9B8] bg-[#FFFFFF] px-2 py-1 text-xs"
-              />
-            </label>
-            <label htmlFor="map-end-date" className="text-xs font-semibold text-[#2A1512]">
-              To:
-              <input
-                id="map-end-date"
-                type="date"
-                value={customEnd}
-                onChange={(e) => setCustomEnd(e.target.value)}
-                className="ml-2 rounded-lg border border-[#D6C9B8] bg-[#FFFFFF] px-2 py-1 text-xs"
-              />
-            </label>
-          </div>
-        )}
+          <button
+            type="button"
+            aria-pressed={showServices}
+            onClick={() => setShowServices((prev) => !prev)}
+            className={`h-9 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors ${
+              showServices
+                ? "border-[#D1410C] bg-[#FFF0EB] text-[#D1410C]"
+                : "border-[#D2D0D7] bg-[#FFFFFF] text-[#585163]"
+            }`}
+          >
+            {es ? "Servicios" : "Ongoing Services"}
+          </button>
 
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter map by categories">
-          {CATEGORIES.map((cat) => {
-            const active = selectedCategories.includes(cat.key);
-            return (
-              <button
-                key={cat.key}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggleCategory(cat.key)}
-                className={`rounded-full border px-3 py-1 text-xs font-semibold ${
-                  active
-                    ? "border-[#2A1512] bg-[#62C4DA]/45 text-[#2A1512]"
-                    : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-          {selectedCategories.length > 0 && (
+          {/* Segmented Map View / List View Toggle */}
+          <div className="inline-flex h-9 items-center rounded-lg bg-[#F8F7FA] p-1">
             <button
               type="button"
-              onClick={() => setSelectedCategories([])}
-              className="text-xs font-semibold text-[#C93638] underline"
+              aria-pressed={viewMode === "map"}
+              onClick={() => setViewMode("map")}
+              className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-all ${
+                viewMode === "map"
+                  ? "bg-[#FFFFFF] text-[#1E0A3C] shadow-xs"
+                  : "text-[#585163] hover:text-[#1E0A3C]"
+              }`}
             >
-              Clear categories
+              <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{es ? "Mapa" : "Map View"}</span>
             </button>
-          )}
+            <button
+              type="button"
+              aria-pressed={viewMode === "list"}
+              onClick={() => setViewMode("list")}
+              className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-all ${
+                viewMode === "list"
+                  ? "bg-[#FFFFFF] text-[#1E0A3C] shadow-xs"
+                  : "text-[#585163] hover:text-[#1E0A3C]"
+              }`}
+            >
+              <List className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{es ? "Lista" : "List View"}</span>
+            </button>
+          </div>
         </div>
-      </section>
+      </div>
+
+      {datePreset === "custom" && (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[#F8F7FA] p-3">
+          <label htmlFor="map-start-date" className="text-xs font-semibold text-[#1E0A3C]">
+            From:
+            <input
+              id="map-start-date"
+              type="date"
+              value={customStart}
+              onChange={(e) => setCustomStart(e.target.value)}
+              className="ml-2 h-8 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-2 text-xs"
+            />
+          </label>
+          <label htmlFor="map-end-date" className="text-xs font-semibold text-[#1E0A3C]">
+            To:
+            <input
+              id="map-end-date"
+              type="date"
+              value={customEnd}
+              onChange={(e) => setCustomEnd(e.target.value)}
+              className="ml-2 h-8 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-2 text-xs"
+            />
+          </label>
+        </div>
+      )}
+
+      {/* Horizontal Scrollable Category Chips */}
+      <div
+        className="flex items-center gap-1.5 overflow-x-auto pb-1"
+        role="group"
+        aria-label="Filter map by categories"
+      >
+        {CATEGORIES.map((cat) => {
+          const active = selectedCategories.includes(cat.key);
+          return (
+            <button
+              key={cat.key}
+              type="button"
+              aria-pressed={active}
+              onClick={() => toggleCategory(cat.key)}
+              className={`h-8 shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${
+                active
+                  ? "bg-[#1E0A3C] text-white"
+                  : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
+              }`}
+            >
+              {cat.label}
+            </button>
+          );
+        })}
+        {selectedCategories.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setSelectedCategories([])}
+            className="ml-1 shrink-0 cursor-pointer text-xs font-semibold text-[#D1410C] hover:underline"
+          >
+            Clear
+          </button>
+        )}
+      </div>
 
       {viewMode === "map" ? (
         <DynamicDiscoveryMap
@@ -247,9 +238,9 @@ export default function MapDiscoveryPage() {
           onSelectEvent={openEventModal}
         />
       ) : filteredEvents.length === 0 ? (
-        <div className="editorial-panel p-10 text-center">
-          <h2 className="font-serif text-xl font-semibold text-[#C93638]">No events match those filters</h2>
-          <p className="mt-2 text-sm text-[#5E433D]">
+        <div className="rounded-xl bg-[#F8F7FA] p-12 text-center">
+          <h2 className="font-display text-lg font-bold text-[#1E0A3C]">No events match those filters</h2>
+          <p className="mt-1.5 text-sm text-[#585163]">
             Try switching the date range back to All Upcoming or clearing selected categories.
           </p>
           <button
@@ -259,7 +250,7 @@ export default function MapDiscoveryPage() {
               setSelectedCategories([]);
               setCountyFilter("all");
             }}
-            className="mt-4 rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2]"
+            className="mt-4 h-10 cursor-pointer rounded-lg bg-[#D1410C] px-5 text-sm font-semibold text-white hover:bg-[#B8380A]"
           >
             Reset Map Filters
           </button>
@@ -271,25 +262,25 @@ export default function MapDiscoveryPage() {
             return (
               <article
                 key={ev.id}
-                className="editorial-card flex flex-col justify-between p-5 text-[#2A1512]"
+                className="editorial-card flex flex-col justify-between bg-[#FFFFFF] p-4 text-[#3A3247]"
               >
                 <div>
-                  <span className="rounded-full bg-[#F3EDE4] px-2.5 py-0.5 text-xs font-semibold">
+                  <span className="inline-block rounded-md bg-[#F8F7FA] px-2 py-0.5 text-[11px] font-semibold text-[#585163]">
                     {getCategoryLabel(ev.category[0])} · {ev.county}
                   </span>
-                  <h2 className="mt-2 font-serif text-lg font-semibold">{ev.title}</h2>
-                  <p className="mt-1 text-xs font-medium text-[#5E433D]">{ev.location}</p>
-                  <p className="text-xs text-[#5E433D]">{ev.address}</p>
+                  <h2 className="font-display mt-2 text-base font-bold text-[#1E0A3C]">{ev.title}</h2>
+                  <p className="mt-1 text-xs font-medium text-[#585163]">{ev.location}</p>
+                  <p className="text-xs text-[#716B7A]">{ev.address}</p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#EFE8DC] pt-3">
-                  <span className="meta-pill bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-semibold">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#EEEDF2] pt-3">
+                  <span className="text-xs font-semibold text-[#D1410C]">
                     {d.toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {ev.price_label}
                   </span>
                   <button
                     type="button"
                     onClick={() => openEventModal(ev)}
-                    className="rounded-full bg-[#C93638] px-3.5 py-1 text-xs font-semibold text-[#FAF7F2]"
+                    className="cursor-pointer rounded-lg bg-[#D1410C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B8380A]"
                   >
                     View Details
                   </button>

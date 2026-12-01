@@ -19,19 +19,19 @@ export function SunroomLogo({
   const reducedMotion = useReducedMotion();
 
   const iconSizes = {
-    sm: { width: 38, height: 28 },
-    md: { width: 48, height: 36 },
-    lg: { width: 88, height: 64 },
+    sm: { width: 32, height: 24 },
+    md: { width: 44, height: 32 },
+    lg: { width: 80, height: 58 },
   }[size];
 
   const textClass = {
     sm: "text-xl",
-    md: "text-2xl sm:text-[1.75rem]",
+    md: "text-2xl",
     lg: "text-4xl sm:text-5xl",
   }[size];
 
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+    <span className={`inline-flex items-center gap-2 select-none ${className}`}>
       <motion.svg
         width={iconSizes.width}
         height={iconSizes.height}
@@ -41,19 +41,18 @@ export function SunroomLogo({
         aria-hidden="true"
         animate={
           pulsing && !reducedMotion
-            ? { scale: [1, 1.14, 1], rotate: [0, -2, 2, 0] }
+            ? { scale: [1, 1.12, 1], rotate: [0, -2, 2, 0] }
             : { scale: 1, rotate: 0 }
         }
         transition={{ duration: 0.7, ease: "easeInOut" }}
       >
-        {/* 5 radiating sun rays in Coral Glow (#FA855A) */}
         <motion.g
-          stroke="#FA855A"
-          strokeWidth="4.8"
+          stroke="#F05537"
+          strokeWidth="5"
           strokeLinecap="round"
           animate={
             pulsing && !reducedMotion
-              ? { opacity: [0.7, 1, 0.85, 1], scale: [0.95, 1.08, 1] }
+              ? { opacity: [0.75, 1, 0.85, 1], scale: [0.95, 1.06, 1] }
               : { opacity: 1, scale: 1 }
           }
           transition={{ duration: 0.6 }}
@@ -66,33 +65,30 @@ export function SunroomLogo({
           <line x1="85" y1="31" x2="76" y2="35" />
         </motion.g>
 
-        {/* Rising half-sun filled with Soft Peach (#FFDE96) and outlined in Coral Glow (#FA855A) */}
         <path
           d="M21 54 C21 38.5 33.1 26 48 26 C62.9 26 75 38.5 75 54 Z"
           fill="#FFDE96"
-          stroke="#FA855A"
-          strokeWidth="4.8"
+          stroke="#D1410C"
+          strokeWidth="5"
           strokeLinejoin="round"
         />
 
-        {/* Ground horizon line */}
         <line
           x1="10"
           y1="54"
           x2="86"
           y2="54"
-          stroke="#FA855A"
-          strokeWidth="4.8"
+          stroke="#D1410C"
+          strokeWidth="5"
           strokeLinecap="round"
         />
       </motion.svg>
 
       {showWordmark && (
         <span
-          className={`font-serif font-bold tracking-tight leading-none ${textClass}`}
-          style={{ color: "#C93638" }}
+          className={`font-display font-extrabold tracking-[-0.03em] leading-none text-[#D1410C] ${textClass}`}
         >
-          Sunroom
+          sunroom
         </span>
       )}
     </span>

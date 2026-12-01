@@ -1,19 +1,10 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
 import {
-  ArrowRight,
-  BarChart3,
-  BookmarkCheck,
-  BookOpen,
-  Building2,
-  CalendarDays,
   MapPin,
   PlusCircle,
-  Search,
   SlidersHorizontal,
-  Users,
 } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { computeEventScore } from "@/lib/scoring";
@@ -25,36 +16,32 @@ import { ServiceCard } from "@/components/services/ServiceCard";
 import { SERVICE_CATEGORY_META } from "@/lib/i18n";
 import { SunroomIntroPage } from "@/components/intro/SunroomIntroPage";
 
+type DiscoverTab = "all" | "for_you" | "today" | "weekend" | "services";
+
 export default function HomePage() {
   const {
     events,
     services,
     activeUser,
     isAuthenticated,
+    guestBrowsing,
     userEvents,
-    boards,
     getFriendsGoingCount,
     setOnboardingOpen,
     setSuggestModalOpen,
+    globalSearchQuery,
+    setGlobalSearchQuery,
+    globalCountyFilter,
+    setGlobalCountyFilter,
     locale,
     t,
   } = useSunroom();
 
-  const [feedMode, setFeedMode] = useState<"events" | "services">("events");
+  const [activeTab, setActiveTab] = useState<DiscoverTab>("all");
   const [selectedCategory, setSelectedCategory] = useState<CategoryKey | "all">("all");
   const [selectedServiceCategory, setSelectedServiceCategory] = useState<ServiceCategory | "all">("all");
-  const [countyFilter, setCountyFilter] = useState<"all" | CountyRegion>("all");
   const [freeOnly, setFreeOnly] = useState(false);
   const [accessibleOnly, setAccessibleOnly] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const savedCount = useMemo(
-    () =>
-      userEvents.filter(
-        (ue) => ue.user_id === activeUser.id && (ue.signed_up || ue.starred || ue.bookmarked),
-      ).length,
-    [userEvents, activeUser.id],
-  );
 
   const starredCategories = useMemo(() => {
     const set = new Set<CategoryKey>();
@@ -71,43 +58,54 @@ export default function HomePage() {
     return set;
   }, [events, userEvents, activeUser.id]);
 
-  // Sort uniform cards strictly by personalized relevance score
   const scoredEvents = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = globalSearchQuery.trim().toLowerCase();
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const endOfToday = startOfToday + 24 * 60 * 60 * 1000;
 
     return events
       .filter((ev) => {
         if (selectedCategory !== "all" && !ev.category.includes(selectedCategory)) return false;
-        if (countyFilter !== "all" && ev.county !== countyFilter) return false;
+        if (globalCountyFilter !== "all" && ev.county !== globalCountyFilter) return false;
         if (freeOnly && ev.price > 0) return false;
         if (accessibleOnly && ev.access_needs.length === 0) return false;
         if (q) {
           const hay = `${ev.title} ${ev.org} ${ev.location} ${ev.description} ${ev.county}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
+        if (activeTab === "today") {
+          const ts = new Date(ev.start_time).getTime();
+          if (ts < startOfToday || ts >= endOfToday) return false;
+        } else if (activeTab === "weekend") {
+          const d = new Date(ev.start_time).getDay();
+          if (d !== 0 && d !== 5 && d !== 6) return false;
+        }
         return true;
       })
       .map((ev) => computeEventScore(ev, activeUser, getFriendsGoingCount(ev.id), starredCategories))
+      .filter((scored) => (activeTab === "for_you" ? scored.score >= 0.45 : true))
       .sort((a, b) => b.score - a.score);
   }, [
     events,
     selectedCategory,
-    countyFilter,
+    globalCountyFilter,
     freeOnly,
     accessibleOnly,
-    searchQuery,
+    globalSearchQuery,
+    activeTab,
     activeUser,
     getFriendsGoingCount,
     starredCategories,
   ]);
 
   const filteredServices = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = globalSearchQuery.trim().toLowerCase();
     return services.filter((svc) => {
       if (selectedServiceCategory !== "all" && svc.service_category !== selectedServiceCategory) {
         return false;
       }
-      if (countyFilter !== "all" && svc.county !== countyFilter) return false;
+      if (globalCountyFilter !== "all" && svc.county !== globalCountyFilter) return false;
       if (accessibleOnly && svc.access_needs.length === 0) return false;
       if (q) {
         const hay = `${svc.name} ${svc.org} ${svc.description} ${svc.eligibility} ${svc.county}`.toLowerCase();
@@ -115,246 +113,105 @@ export default function HomePage() {
       }
       return true;
     });
-  }, [services, selectedServiceCategory, countyFilter, accessibleOnly, searchQuery]);
+  }, [services, selectedServiceCategory, globalCountyFilter, accessibleOnly, globalSearchQuery]);
 
-  const hubTabs = [
-    {
-      href: "/my-stuff",
-      title: t("navMyStuff"),
-      subtitle: locale === "es" ? `${savedCount} guardados o inscritos` : `${savedCount} saved or signed-up pins`,
-      icon: BookmarkCheck,
-      accent: "bg-[#FFDE96]/45",
-    },
-    {
-      href: "/map",
-      title: locale === "es" ? "Mapa Vecinal" : "Neighborhood Map",
-      subtitle:
-        locale === "es"
-          ? `${events.length + services.length} lugares en 6 condados`
-          : `${events.length + services.length} geocoded 6-county Tampa Bay spots`,
-      icon: MapPin,
-      accent: "bg-[#62C4DA]/25",
-    },
-    {
-      href: "/social",
-      title: locale === "es" ? "Círculos Comunitarios" : "Community Circles",
-      subtitle:
-        locale === "es"
-          ? `${boards.length} tableros y mensajes`
-          : `${boards.length} shared boards & neighbor DMs`,
-      icon: Users,
-      accent: "bg-[#FA855A]/25",
-    },
-    {
-      href: "/sources",
-      title: locale === "es" ? "Fuentes Verificadas" : "Cited Sources",
-      subtitle: locale === "es" ? "Calendarios y organizaciones oficiales" : "Verified local calendars & org citations",
-      icon: BookOpen,
-      accent: "bg-[#F3EDE4]",
-    },
-    {
-      href: "/about",
-      title: locale === "es" ? "Planificación y Métricas" : "Planning & Metrics",
-      subtitle: locale === "es" ? "Auditoría WCAG, personas y telemetría" : "WCAG audit, personas & live telemetry",
-      icon: BarChart3,
-      accent: "bg-[#FFDE96]/35",
-    },
-  ];
-
-  if (!isAuthenticated) {
+  if (!isAuthenticated && !guestBrowsing) {
     return <SunroomIntroPage />;
   }
 
+  const es = locale === "es";
+  const TABS: { id: DiscoverTab; label: string }[] = [
+    { id: "all", label: es ? "Todos" : "All" },
+    { id: "for_you", label: es ? "Para Ti" : "For You" },
+    { id: "today", label: es ? "Hoy" : "Today" },
+    { id: "weekend", label: es ? "Este Fin de Semana" : "This Weekend" },
+    { id: "services", label: es ? `Servicios (${services.length})` : `Ongoing Services (${services.length})` },
+  ];
+
+  const feedMode = activeTab === "services" ? "services" : "events";
+
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Calm Editorial Hero */}
-      <section className="editorial-panel px-6 py-8 sm:px-10 sm:py-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#C93638]">
-              {isAuthenticated ? `${t("heroWelcomePrefix")} ${activeUser.name}` : "Guest Preview"} · {t("regionTagline")}
-            </p>
-            <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#2A1512] sm:text-4xl">
-              {t("heroGuestTitle")}
-            </h1>
-            <p className="mt-2 text-sm text-[#5E433D] sm:text-base">
-              {t("heroSubtitle")}
-            </p>
-          </div>
-          <div className="no-print flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setOnboardingOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#2A1512] shadow-xs hover:border-[#C93638]"
-            >
-              <span>{t("tuneInterests")}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setSuggestModalOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#C93638] px-4 py-2 text-xs font-semibold text-[#FAF7F2] shadow-xs hover:opacity-95"
-            >
-              <PlusCircle className="h-4 w-4" aria-hidden="true" />
-              <span>{t("suggestResource")}</span>
-            </button>
-            <Link
-              href="/account"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-[#2A1512] transition-colors hover:border-[#C93638]"
-            >
-              {isAuthenticated ? t("account") : t("signIn")}
-            </Link>
-          </div>
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6 sm:py-9">
+      {/* Clean Editorial Hero Header */}
+      <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#D1410C]">
+            {t("heroWelcomePrefix")} {activeUser.name} · {t("regionTagline")}
+          </p>
+          <h1 className="font-display mt-1.5 text-2xl font-extrabold tracking-[-0.025em] text-[#1E0A3C] sm:text-4xl">
+            {es
+              ? "Encuentra tu próximo evento o recurso en Tampa Bay"
+              : "Find your next local event or resource in Tampa Bay"}
+          </h1>
+          <p className="mt-1.5 text-sm text-[#585163]">
+            {t("heroSubtitle")}
+          </p>
         </div>
 
-        {/* Organized Hub Tabs Strip */}
-        <nav aria-label="Workspace sections" className="mt-8 grid gap-3 border-t border-[#EFE8DC] pt-6 sm:grid-cols-2 lg:grid-cols-5">
-          {hubTabs.map(({ href, title, subtitle, icon: Icon, accent }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group flex items-start justify-between gap-3 rounded-2xl border border-[#ECE4D8] bg-[#FAF7F2]/70 p-3.5 transition-all hover:border-[#C93638]/50 hover:bg-[#FFFFFF]"
-            >
-              <div className="flex items-start gap-3">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${accent} text-[#2A1512]`}>
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-serif text-sm font-semibold text-[#2A1512] group-hover:text-[#C93638]">
-                    {title}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#5E433D]">{subtitle}</p>
-                </div>
-              </div>
-              <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-[#5E433D] opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:text-[#C93638] group-hover:opacity-100" aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
+        <div className="no-print flex shrink-0 flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setOnboardingOpen(true)}
+            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-4 text-xs font-semibold text-[#1E0A3C] transition-colors hover:bg-[#F8F7FA]"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#585163]" aria-hidden="true" />
+            <span>{t("tuneInterests")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSuggestModalOpen(true)}
+            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg bg-[#D1410C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#B8380A]"
+          >
+            <PlusCircle className="h-4 w-4" aria-hidden="true" />
+            <span>{t("suggestResource")}</span>
+          </button>
+        </div>
       </section>
 
-      {/* 24/7 Crisis & Community Helplines */}
+      {/* Low-Profile 24/7 Crisis & Community Helplines Strip */}
       <CrisisHelplineStrip />
 
-      {/* Segmented Feed Mode: Events vs. Ongoing Services */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3">
+      {/* Horizontal Underline Tabs */}
+      <div className="no-print border-b border-[#EEEDF2]">
         <div
           role="tablist"
-          aria-label={locale === "es" ? "Tipo de recurso" : "Resource type"}
-          className="flex w-full flex-wrap gap-1 rounded-2xl border border-[#E6DDD1] bg-[#FFFFFF] p-1 shadow-xs sm:inline-flex sm:w-auto sm:rounded-full"
+          aria-label={es ? "Explorar categorías" : "Discover views"}
+          className="-mb-px flex items-center gap-6 overflow-x-auto"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={feedMode === "events"}
-            onClick={() => setFeedMode("events")}
-            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-              feedMode === "events"
-                ? "bg-[#2A1512] text-[#FAF7F2]"
-                : "text-[#2A1512] hover:bg-[#F3EDE4]"
-            }`}
-          >
-            <CalendarDays className="h-4 w-4" aria-hidden="true" />
-            <span>
-              {t("tabEvents")} ({events.length})
-            </span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={feedMode === "services"}
-            onClick={() => setFeedMode("services")}
-            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-              feedMode === "services"
-                ? "bg-[#C93638] text-[#FAF7F2]"
-                : "text-[#2A1512] hover:bg-[#F3EDE4]"
-            }`}
-          >
-            <Building2 className="h-4 w-4" aria-hidden="true" />
-            <span>
-              {t("tabServices")} ({services.length})
-            </span>
-          </button>
+          {TABS.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.id)}
+                className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 pb-3 text-sm transition-colors ${
+                  active
+                    ? "border-[#D1410C] font-bold text-[#1E0A3C]"
+                    : "border-transparent font-medium text-[#585163] hover:text-[#1E0A3C]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Clean Filter & Search Controls */}
-      <section aria-label="Filter community pins" className="no-print space-y-4">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center">
-          <div className="relative flex-1">
-            <label htmlFor="feed-search" className="visually-hidden">
-              Search local events, churches, libraries, and support groups
-            </label>
-            <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E433D]"
-              aria-hidden="true"
-            />
-            <input
-              id="feed-search"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={feedMode === "events" ? t("searchPlaceholder") : t("serviceSearchPlaceholder")}
-              className="w-full min-h-[44px] rounded-full border border-[#D6C9B8] bg-[#FFFFFF] py-2.5 pl-11 pr-4 text-sm text-[#2A1512] placeholder:text-[#5E433D]/75"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 text-[#5E433D]" aria-hidden="true" />
-            <select
-              aria-label="Filter by county"
-              value={countyFilter}
-              onChange={(e) => setCountyFilter(e.target.value as "all" | CountyRegion)}
-              className="min-h-[44px] w-full max-w-full rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#2A1512] sm:w-auto"
-            >
-              <option value="all">{t("allRegions")}</option>
-              <option value="Pasco">Pasco County</option>
-              <option value="Hillsborough">Hillsborough County</option>
-              <option value="Pinellas">Pinellas County</option>
-              <option value="Hernando">Hernando County</option>
-              <option value="Polk">Polk County</option>
-              <option value="Manatee">Manatee County</option>
-            </select>
-
-            {feedMode === "events" && (
-              <button
-                type="button"
-                aria-pressed={freeOnly}
-                onClick={() => setFreeOnly((p) => !p)}
-                className={`min-h-[44px] rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                  freeOnly
-                    ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
-                    : "border-[#D6C9B8] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
-                }`}
-              >
-                {t("freeOnly")}
-              </button>
-            )}
-
-            <button
-              type="button"
-              aria-pressed={accessibleOnly}
-              onClick={() => setAccessibleOnly((p) => !p)}
-              className={`min-h-[44px] rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                accessibleOnly
-                  ? "border-[#2A1512] bg-[#FFDE96]/70 text-[#2A1512]"
-                  : "border-[#D6C9B8] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
-              }`}
-            >
-              {t("accessibilityInfo")}
-            </button>
-          </div>
-        </div>
-
-        {/* Category Pills */}
+      {/* Compact Category & Utility Filter Strip */}
+      <section aria-label="Filter community pins" className="no-print flex flex-wrap items-center justify-between gap-3">
         {feedMode === "events" ? (
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter pins by category">
+          <div className="flex flex-1 flex-wrap items-center gap-1.5" role="group" aria-label="Filter pins by category">
             <button
               type="button"
               aria-pressed={selectedCategory === "all"}
               onClick={() => setSelectedCategory("all")}
-              className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`h-8 cursor-pointer rounded-lg px-3 text-xs font-semibold transition-colors ${
                 selectedCategory === "all"
-                  ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
-                  : "border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
+                  ? "bg-[#1E0A3C] text-white"
+                  : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
               }`}
             >
               {t("allCategories")} ({events.length})
@@ -367,10 +224,10 @@ export default function HomePage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`h-8 cursor-pointer rounded-lg px-3 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-[#2A1512] bg-[#FFDE96] text-[#2A1512]"
-                      : "border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
+                      ? "bg-[#FFF0EB] text-[#D1410C]"
+                      : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
                   }`}
                 >
                   {cat.label}
@@ -379,15 +236,15 @@ export default function HomePage() {
             })}
           </div>
         ) : (
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter services by category">
+          <div className="flex flex-1 flex-wrap items-center gap-1.5" role="group" aria-label="Filter services by category">
             <button
               type="button"
               aria-pressed={selectedServiceCategory === "all"}
               onClick={() => setSelectedServiceCategory("all")}
-              className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`h-8 cursor-pointer rounded-lg px-3 text-xs font-semibold transition-colors ${
                 selectedServiceCategory === "all"
-                  ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
-                  : "border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
+                  ? "bg-[#1E0A3C] text-white"
+                  : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
               }`}
             >
               {t("allCategories")} ({services.length})
@@ -401,10 +258,10 @@ export default function HomePage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedServiceCategory(key)}
-                  className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`h-8 cursor-pointer rounded-lg px-3 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-[#2A1512] bg-[#FFDE96] text-[#2A1512]"
-                      : "border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] hover:bg-[#F3EDE4]"
+                      ? "bg-[#FFF0EB] text-[#D1410C]"
+                      : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
                   }`}
                 >
                   {locale === "es" ? meta.es : meta.en}
@@ -413,33 +270,98 @@ export default function HomePage() {
             })}
           </div>
         )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 transition-colors ${
+              globalCountyFilter !== "all"
+                ? "border-[#D1410C] bg-[#FFF0EB] text-[#D1410C]"
+                : "border-[#D2D0D7] bg-[#FFFFFF] text-[#3A3247] hover:bg-[#F8F7FA]"
+            }`}
+          >
+            <MapPin
+              className={`h-3.5 w-3.5 shrink-0 ${
+                globalCountyFilter !== "all" ? "text-[#D1410C]" : "text-[#716B7A]"
+              }`}
+              aria-hidden="true"
+            />
+            <label htmlFor="discover-county-filter" className="visually-hidden">
+              Filter by county
+            </label>
+            <select
+              id="discover-county-filter"
+              aria-label="Filter by county"
+              value={globalCountyFilter}
+              onChange={(e) => setGlobalCountyFilter(e.target.value as "all" | CountyRegion)}
+              className="cursor-pointer bg-transparent pr-1 text-xs font-semibold focus:outline-none"
+            >
+              <option value="all">{t("allRegions")}</option>
+              <option value="Pasco">Pasco County</option>
+              <option value="Hillsborough">Hillsborough County</option>
+              <option value="Pinellas">Pinellas County</option>
+              <option value="Hernando">Hernando County</option>
+              <option value="Polk">Polk County</option>
+              <option value="Manatee">Manatee County</option>
+            </select>
+          </div>
+
+          {feedMode === "events" && (
+            <button
+              type="button"
+              aria-pressed={freeOnly}
+              onClick={() => setFreeOnly((p) => !p)}
+              className={`h-8 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                freeOnly
+                  ? "border-[#0F766E] bg-[#ECFDF5] text-[#0F766E]"
+                  : "border-[#D2D0D7] bg-[#FFFFFF] text-[#3A3247] hover:bg-[#F8F7FA]"
+              }`}
+            >
+              {t("freeOnly")}
+            </button>
+          )}
+
+          <button
+            type="button"
+            aria-pressed={accessibleOnly}
+            onClick={() => setAccessibleOnly((p) => !p)}
+            className={`h-8 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors ${
+              accessibleOnly
+                ? "border-[#D1410C] bg-[#FFF0EB] text-[#D1410C]"
+                : "border-[#D2D0D7] bg-[#FFFFFF] text-[#3A3247] hover:bg-[#F8F7FA]"
+            }`}
+          >
+            {t("accessibilityInfo")}
+          </button>
+        </div>
       </section>
 
-      {/* Uniform Score-Ordered Grid */}
+      {/* 3-4 Column Responsive Marketplace Grid */}
       {feedMode === "events" ? (
         <section aria-label="Personalized community event board">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#5E433D]">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#716B7A]">
             <span>
-              Showing <strong className="text-[#2A1512]">{scoredEvents.length}</strong> listings sorted by relevance for{" "}
-              <strong className="text-[#2A1512]">{isAuthenticated ? activeUser.name : "Guest Preview"}</strong>
+              Showing <strong className="font-semibold text-[#1E0A3C]">{scoredEvents.length}</strong>{" "}
+              events sorted by relevance
+              {globalSearchQuery.trim() ? ` for “${globalSearchQuery.trim()}”` : ""}
             </span>
-            <span>Click any card to flip for full details &amp; registration</span>
+            <span>Click any card for details &amp; registration</span>
           </div>
 
           {scoredEvents.length === 0 ? (
-            <div className="editorial-panel p-12 text-center">
-              <h2 className="font-serif text-xl font-semibold text-[#C93638]">{t("emptyEventsTitle")}</h2>
-              <p className="mt-2 text-sm text-[#5E433D]">{t("emptyEventsHint")}</p>
+            <div className="rounded-xl bg-[#F8F7FA] p-12 text-center">
+              <h2 className="font-display text-lg font-bold text-[#1E0A3C]">{t("emptyEventsTitle")}</h2>
+              <p className="mt-1.5 text-sm text-[#585163]">{t("emptyEventsHint")}</p>
               <button
                 type="button"
                 onClick={() => {
+                  setActiveTab("all");
                   setSelectedCategory("all");
-                  setCountyFilter("all");
+                  setGlobalCountyFilter("all");
                   setFreeOnly(false);
                   setAccessibleOnly(false);
-                  setSearchQuery("");
+                  setGlobalSearchQuery("");
                 }}
-                className="mt-4 min-h-[44px] rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2]"
+                className="mt-4 h-10 cursor-pointer rounded-lg bg-[#D1410C] px-5 text-sm font-semibold text-white hover:bg-[#B8380A]"
               >
                 {t("resetFilters")}
               </button>
@@ -454,26 +376,27 @@ export default function HomePage() {
         </section>
       ) : (
         <section aria-label="Ongoing community services directory">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#5E433D]">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#716B7A]">
             <span>
-              Showing <strong className="text-[#2A1512]">{filteredServices.length}</strong> verified ongoing organizations &amp; services
+              Showing <strong className="font-semibold text-[#1E0A3C]">{filteredServices.length}</strong>{" "}
+              verified ongoing organizations &amp; services
             </span>
             <span>Walk-in hours, eligibility, languages &amp; direct phone copy</span>
           </div>
 
           {filteredServices.length === 0 ? (
-            <div className="editorial-panel p-12 text-center">
-              <h2 className="font-serif text-xl font-semibold text-[#C93638]">{t("emptyServicesTitle")}</h2>
-              <p className="mt-2 text-sm text-[#5E433D]">{t("emptyServicesHint")}</p>
+            <div className="rounded-xl bg-[#F8F7FA] p-12 text-center">
+              <h2 className="font-display text-lg font-bold text-[#1E0A3C]">{t("emptyServicesTitle")}</h2>
+              <p className="mt-1.5 text-sm text-[#585163]">{t("emptyServicesHint")}</p>
               <button
                 type="button"
                 onClick={() => {
                   setSelectedServiceCategory("all");
-                  setCountyFilter("all");
+                  setGlobalCountyFilter("all");
                   setAccessibleOnly(false);
-                  setSearchQuery("");
+                  setGlobalSearchQuery("");
                 }}
-                className="mt-4 min-h-[44px] rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2]"
+                className="mt-4 h-10 cursor-pointer rounded-lg bg-[#D1410C] px-5 text-sm font-semibold text-white hover:bg-[#B8380A]"
               >
                 {t("resetFilters")}
               </button>

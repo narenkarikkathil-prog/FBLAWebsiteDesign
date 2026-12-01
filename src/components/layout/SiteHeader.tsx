@@ -2,16 +2,12 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Menu,
   X,
-  Compass,
-  BookmarkCheck,
+  Search,
   MapPin,
-  Users,
-  BookOpen,
-  BarChart3,
   UserCircle2,
   LogIn,
   Bell,
@@ -23,18 +19,29 @@ import { SunroomLogo } from "@/components/brand/SunroomLogo";
 import { useSunroom } from "@/context/SunroomContext";
 import { trackMetric } from "@/lib/analytics";
 import type { TranslationKey } from "@/lib/i18n";
+import type { CountyRegion } from "@/types/sunroom";
 
-const NAV_ITEMS: { href: string; labelKey: TranslationKey; icon: React.ComponentType<{ className?: string }> }[] = [
-  { href: "/", labelKey: "navDiscover", icon: Compass },
-  { href: "/my-stuff", labelKey: "navMyStuff", icon: BookmarkCheck },
-  { href: "/map", labelKey: "navMap", icon: MapPin },
-  { href: "/social", labelKey: "navSocial", icon: Users },
-  { href: "/sources", labelKey: "navSources", icon: BookOpen },
-  { href: "/about", labelKey: "navMetrics", icon: BarChart3 },
+const NAV_ITEMS: { href: string; labelKey: TranslationKey }[] = [
+  { href: "/", labelKey: "navDiscover" },
+  { href: "/my-stuff", labelKey: "navMyStuff" },
+  { href: "/map", labelKey: "navMap" },
+  { href: "/social", labelKey: "navSocial" },
+  { href: "/sources", labelKey: "navSources" },
+  { href: "/about", labelKey: "navMetrics" },
+];
+
+const COUNTIES: CountyRegion[] = [
+  "Pasco",
+  "Hillsborough",
+  "Pinellas",
+  "Hernando",
+  "Polk",
+  "Manatee",
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [a11yOpen, setA11yOpen] = useState(false);
@@ -47,6 +54,7 @@ export function SiteHeader() {
     events,
     activeUser,
     isAuthenticated,
+    isAdmin,
     dismissedAlerts,
     dismissStatusAlert,
     restoreStatusAlert,
@@ -64,6 +72,11 @@ export function SiteHeader() {
     dyslexiaSpacing,
     setDyslexiaSpacing,
     resetA11ySettings,
+    globalSearchQuery,
+    setGlobalSearchQuery,
+    globalCountyFilter,
+    setGlobalCountyFilter,
+    signupFlowActive,
     t,
   } = useSunroom();
 
@@ -71,7 +84,6 @@ export function SiteHeader() {
     trackMetric("page_view");
   }, [pathname]);
 
-  // Close notifications & accessibility popovers on Escape or click outside
   useEffect(() => {
     if (!notifOpen && !a11yOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -123,48 +135,108 @@ export function SiteHeader() {
         ? "Postponed"
         : "Time Changed";
 
+  const statusPillClass = (status: string) => {
+    if (status === "cancelled") {
+      return "bg-[#FEF2F2] text-[#C93638]";
+    }
+    if (status === "postponed") {
+      return "bg-[#FFF8E6] text-[#7A4F01]";
+    }
+    return "bg-[#FFF0EB] text-[#D1410C]";
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pathname !== "/") {
+      router.push("/");
+    }
+  };
+
+  if (signupFlowActive) return null;
+
   return (
-    <header className="sticky top-0 z-[1100] border-b border-[#E6DDD1] bg-[#FAF7F2]">
+    <header className="sticky top-0 z-[1100] border-b border-[#EEEDF2] bg-[#FFFFFF]">
       <a
         href="#main-content"
-        className="visually-hidden fixed left-3 top-3 z-50 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#2A1512] shadow-md"
+        className="visually-hidden fixed left-3 top-3 z-50 rounded-lg border border-[#EEEDF2] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#1E0A3C] shadow-md"
       >
         {t("skipToContent")}
       </a>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6">
-        <div className="flex min-w-0 shrink items-center gap-2.5">
-          <Link href="/" aria-label="Sunroom Home" className="shrink-0 rounded-lg py-0.5 max-[400px]:scale-90 max-[400px]:origin-left">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+        {/* Left: Wordmark + Integrated Search Bar */}
+        <div className="flex min-w-0 flex-1 items-center gap-6 overflow-hidden lg:gap-8">
+          <Link
+            href="/"
+            aria-label="Sunroom Home"
+            className="shrink-0 rounded-lg py-0.5 max-[400px]:scale-95 max-[400px]:origin-left"
+          >
             <SunroomLogo size="sm" />
           </Link>
-          <span className="hidden text-xs font-medium text-[#5E433D] 2xl:inline-block">
-            {t("regionTagline")}
-          </span>
+
+          <form
+            onSubmit={handleSearchSubmit}
+            role="search"
+            aria-label={locale === "es" ? "Buscar eventos y recursos" : "Search events and resources"}
+            className="hidden h-10 w-full max-w-[280px] min-w-0 items-center overflow-hidden rounded-full border border-[#EEEDF2] bg-[#F8F7FA] pl-3.5 pr-1 transition-colors focus-within:border-[#D2D0D7] focus-within:bg-[#FFFFFF] focus-within:shadow-[0_2px_8px_rgba(30,10,60,0.06)] md:flex"
+          >
+            <Search className="mr-2 h-3.5 w-3.5 shrink-0 text-[#716B7A]" aria-hidden="true" />
+            <label htmlFor="header-search-input" className="visually-hidden">
+              {locale === "es" ? "Buscar eventos y recursos" : "Search events & resources"}
+            </label>
+            <input
+              id="header-search-input"
+              type="search"
+              value={globalSearchQuery}
+              onChange={(e) => setGlobalSearchQuery(e.target.value)}
+              placeholder={locale === "es" ? "Buscar eventos y recursos..." : "Search events & resources..."}
+              className="min-w-0 flex-1 bg-transparent text-xs font-medium text-[#1E0A3C] placeholder:text-[#716B7A] focus:outline-none"
+            />
+            <button
+              type="submit"
+              aria-label={locale === "es" ? "Buscar" : "Search"}
+              className="ml-1 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#D1410C] text-white transition-colors hover:bg-[#B8380A]"
+            >
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </form>
         </div>
 
-        {/* Desktop Nav */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
-          {NAV_ITEMS.map(({ href, labelKey, icon: Icon }) => {
+        {/* Center-Right: Clean Text Navigation Links with Active Bottom Border */}
+        <nav aria-label="Primary" className="hidden h-full shrink-0 items-center gap-0.5 xl:flex">
+          {NAV_ITEMS.map(({ href, labelKey }) => {
             const active = pathname === href;
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`inline-flex h-full shrink-0 items-center whitespace-nowrap border-b-2 px-2.5 text-[13px] transition-colors ${
                   active
-                    ? "bg-[#FFFFFF] font-semibold text-[#C93638] ring-1 ring-[#E6DDD1] shadow-xs"
-                    : "text-[#2A1512] hover:bg-[#F3EDE4]"
+                    ? "border-[#D1410C] font-semibold text-[#1E0A3C]"
+                    : "border-transparent font-medium text-[#585163] hover:text-[#1E0A3C]"
                 }`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                <span>{t(labelKey)}</span>
+                {t(labelKey)}
               </Link>
             );
           })}
+          {isAdmin && (
+            <Link
+              href="/admin"
+              aria-current={pathname === "/admin" ? "page" : undefined}
+              className={`inline-flex h-full shrink-0 items-center whitespace-nowrap border-b-2 px-2.5 text-[13px] transition-colors ${
+                pathname === "/admin"
+                  ? "border-[#1E0A3C] font-bold text-[#1E0A3C]"
+                  : "border-transparent font-semibold text-[#D1410C] hover:text-[#1E0A3C]"
+              }`}
+            >
+              Admin
+            </Link>
+          )}
         </nav>
 
-        {/* Right Controls: Accessibility & Language + Notifications Bell + Account Button */}
+        {/* Right Controls: Aa/EN + Notifications + Account */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* Accessibility & Language Popover */}
           <div className="relative" ref={a11yContainerRef}>
@@ -177,10 +249,10 @@ export function SiteHeader() {
               }}
               aria-expanded={a11yOpen}
               aria-label={t("a11yButtonLabel")}
-              className="inline-flex h-11 items-center gap-1 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-2.5 text-xs font-semibold text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638] sm:gap-1.5 sm:px-3"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#3A3247] transition-colors hover:bg-[#F8F7FA] hover:text-[#1E0A3C]"
             >
-              <Languages className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
-              <span className="hidden min-[390px]:inline">Aa / </span>
+              <Languages className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
+              <span className="hidden min-[390px]:inline">Aa /</span>
               <span>{locale.toUpperCase()}</span>
             </button>
 
@@ -188,10 +260,10 @@ export function SiteHeader() {
               <div
                 role="dialog"
                 aria-label={t("a11yTitle")}
-                className="fixed left-4 right-4 top-16 z-[1150] rounded-2xl border border-[#E6DDD1] bg-[#FFFFFF] p-4 text-[#2A1512] shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-12 sm:w-96"
+                className="fixed left-4 right-4 top-16 z-[1150] rounded-xl border border-[#EEEDF2] bg-[#FFFFFF] p-4 text-[#3A3247] shadow-[0_12px_32px_rgba(30,10,60,0.12)] sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-88"
               >
-                <div className="flex items-center justify-between border-b border-[#EFE8DC] pb-2.5">
-                  <h2 className="font-serif text-base font-semibold text-[#2A1512]">
+                <div className="flex items-center justify-between border-b border-[#EEEDF2] pb-2.5">
+                  <h2 className="font-display text-sm font-bold text-[#1E0A3C]">
                     {t("a11yTitle")}
                   </h2>
                   <button
@@ -201,26 +273,27 @@ export function SiteHeader() {
                       a11yBtnRef.current?.focus();
                     }}
                     aria-label="Close accessibility menu"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#5E433D] hover:bg-[#FAF7F2]"
+                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#585163] hover:bg-[#F8F7FA] hover:text-[#1E0A3C]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="mt-3 space-y-3.5 text-xs">
+                <div className="mt-3.5 space-y-4 text-xs">
+                  {/* Segmented Language Control */}
                   <div>
-                    <span className="block font-semibold text-[#2A1512]">{t("languageLabel")}</span>
-                    <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                    <span className="block font-semibold text-[#1E0A3C]">{t("languageLabel")}</span>
+                    <div className="mt-1.5 grid grid-cols-2 rounded-lg bg-[#F8F7FA] p-1">
                       {(["en", "es"] as const).map((code) => (
                         <button
                           key={code}
                           type="button"
                           aria-pressed={locale === code}
                           onClick={() => setLocale(code)}
-                          className={`min-h-[40px] rounded-xl px-3 py-1.5 font-semibold transition-colors ${
+                          className={`min-h-[34px] cursor-pointer rounded-md px-3 py-1 font-semibold transition-all ${
                             locale === code
-                              ? "bg-[#2A1512] text-[#FAF7F2]"
-                              : "border border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
+                              ? "bg-[#FFFFFF] text-[#1E0A3C] shadow-xs"
+                              : "text-[#585163] hover:text-[#1E0A3C]"
                           }`}
                         >
                           {code === "en" ? "English" : "Español"}
@@ -229,9 +302,10 @@ export function SiteHeader() {
                     </div>
                   </div>
 
+                  {/* Segmented Text Size Control */}
                   <div>
-                    <span className="block font-semibold text-[#2A1512]">{t("textSizeLabel")}</span>
-                    <div className="mt-1.5 grid grid-cols-1 gap-1.5 min-[420px]:grid-cols-3">
+                    <span className="block font-semibold text-[#1E0A3C]">{t("textSizeLabel")}</span>
+                    <div className="mt-1.5 grid grid-cols-3 rounded-lg bg-[#F8F7FA] p-1">
                       {(
                         [
                           { id: "default", label: t("textSizeDefault") },
@@ -244,10 +318,10 @@ export function SiteHeader() {
                           type="button"
                           aria-pressed={textSize === opt.id}
                           onClick={() => setTextSize(opt.id)}
-                          className={`min-h-[40px] rounded-xl px-2 py-1.5 font-semibold transition-colors ${
+                          className={`min-h-[34px] cursor-pointer rounded-md px-2 py-1 font-semibold transition-all ${
                             textSize === opt.id
-                              ? "bg-[#C93638] text-[#FAF7F2]"
-                              : "border border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
+                              ? "bg-[#FFFFFF] text-[#D1410C] shadow-xs"
+                              : "text-[#585163] hover:text-[#1E0A3C]"
                           }`}
                         >
                           {opt.label}
@@ -256,31 +330,41 @@ export function SiteHeader() {
                     </div>
                   </div>
 
-                  <div className="space-y-2 border-t border-[#EFE8DC] pt-3">
-                    <label className="flex min-h-[40px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2">
-                      <span className="font-semibold text-[#2A1512]">{t("highContrastLabel")}</span>
-                      <input
-                        type="checkbox"
-                        checked={highContrast}
-                        onChange={(e) => setHighContrast(e.target.checked)}
-                        className="h-4 w-4 accent-[#C93638]"
-                      />
+                  {/* Modern Toggle Switches */}
+                  <div className="space-y-2.5 border-t border-[#EEEDF2] pt-3">
+                    <label className="flex min-h-[36px] cursor-pointer items-center justify-between gap-3">
+                      <span className="font-medium text-[#3A3247]">{t("highContrastLabel")}</span>
+                      <span className="relative inline-flex items-center">
+                        <input
+                          type="checkbox"
+                          checked={highContrast}
+                          onChange={(e) => setHighContrast(e.target.checked)}
+                          className="peer sr-only"
+                        />
+                        <span className="h-5 w-9 rounded-full bg-[#D2D0D7] transition-colors peer-checked:bg-[#D1410C] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D1410C] peer-focus-visible:ring-offset-2" />
+                        <span className="pointer-events-none absolute left-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform peer-checked:translate-x-4" />
+                      </span>
                     </label>
-                    <label className="flex min-h-[40px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3 py-2">
-                      <span className="font-semibold text-[#2A1512]">{t("dyslexiaSpacingLabel")}</span>
-                      <input
-                        type="checkbox"
-                        checked={dyslexiaSpacing}
-                        onChange={(e) => setDyslexiaSpacing(e.target.checked)}
-                        className="h-4 w-4 accent-[#C93638]"
-                      />
+
+                    <label className="flex min-h-[36px] cursor-pointer items-center justify-between gap-3">
+                      <span className="font-medium text-[#3A3247]">{t("dyslexiaSpacingLabel")}</span>
+                      <span className="relative inline-flex items-center">
+                        <input
+                          type="checkbox"
+                          checked={dyslexiaSpacing}
+                          onChange={(e) => setDyslexiaSpacing(e.target.checked)}
+                          className="peer sr-only"
+                        />
+                        <span className="h-5 w-9 rounded-full bg-[#D2D0D7] transition-colors peer-checked:bg-[#D1410C] peer-focus-visible:ring-2 peer-focus-visible:ring-[#D1410C] peer-focus-visible:ring-offset-2" />
+                        <span className="pointer-events-none absolute left-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform peer-checked:translate-x-4" />
+                      </span>
                     </label>
                   </div>
 
                   <button
                     type="button"
                     onClick={resetA11ySettings}
-                    className="w-full min-h-[40px] rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] px-3 py-1.5 font-semibold text-[#5E433D] hover:border-[#C93638] hover:text-[#2A1512]"
+                    className="w-full min-h-[38px] cursor-pointer rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1.5 font-semibold text-[#585163] transition-colors hover:bg-[#F8F7FA] hover:text-[#1E0A3C]"
                   >
                     {t("resetA11y")}
                   </button>
@@ -289,7 +373,7 @@ export function SiteHeader() {
             )}
           </div>
 
-          {/* Notifications Bell (visible on all viewports) */}
+          {/* Notifications Bell */}
           <div className="relative" ref={notifContainerRef}>
             <button
               ref={notifBellRef}
@@ -300,16 +384,16 @@ export function SiteHeader() {
               }}
               aria-expanded={notifOpen}
               aria-label={`${t("notifications")} (${totalUnreadCount} active, ${dismissedNotifications.length} dismissed)`}
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638]"
+              className="relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#3A3247] transition-colors hover:bg-[#F8F7FA] hover:text-[#1E0A3C]"
             >
-              <Bell className="h-4 w-4" aria-hidden="true" />
+              <Bell className="h-4.5 w-4.5" aria-hidden="true" />
               {totalUnreadCount > 0 ? (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C93638] px-1 text-[10px] font-bold text-[#FAF7F2]">
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D1410C] px-1 text-[10px] font-bold text-white">
                   {totalUnreadCount}
                 </span>
               ) : dismissedNotifications.length > 0 ? (
                 <span
-                  className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#FA855A]"
+                  className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#F05537]"
                   aria-hidden="true"
                 />
               ) : null}
@@ -319,10 +403,10 @@ export function SiteHeader() {
               <div
                 role="dialog"
                 aria-label="Schedule notifications and dismissed alerts"
-                className="fixed left-4 right-4 top-16 z-[1150] max-h-[75dvh] overflow-y-auto rounded-2xl border border-[#E6DDD1] bg-[#FFFFFF] p-4 text-[#2A1512] shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-96"
+                className="fixed left-4 right-4 top-16 z-[1150] max-h-[75dvh] overflow-y-auto rounded-xl border border-[#EEEDF2] bg-[#FFFFFF] p-4 text-[#3A3247] shadow-[0_12px_32px_rgba(30,10,60,0.12)] sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-96"
               >
-                <div className="flex items-center justify-between border-b border-[#EFE8DC] pb-2.5">
-                  <h2 className="font-serif text-base font-semibold text-[#2A1512]">
+                <div className="flex items-center justify-between border-b border-[#EEEDF2] pb-2.5">
+                  <h2 className="font-display text-sm font-bold text-[#1E0A3C]">
                     Notifications
                   </h2>
                   <button
@@ -332,7 +416,7 @@ export function SiteHeader() {
                       notifBellRef.current?.focus();
                     }}
                     aria-label="Close notifications"
-                    className="rounded-full p-1 text-[#5E433D] hover:bg-[#FAF7F2]"
+                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#585163] hover:bg-[#F8F7FA]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -340,139 +424,138 @@ export function SiteHeader() {
 
                 {/* Friend Requests & Circle Notifications */}
                 {userNotifications.length > 0 && (
-                  <div className="mt-3 space-y-2 border-b border-[#EFE8DC] pb-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C93638]">
+                  <div className="mt-3 border-b border-[#EEEDF2] pb-3">
+                    <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#D1410C]">
                       Friend &amp; Circle Activity ({userNotifications.length})
                     </p>
-                    {userNotifications.map((notif) => (
-                      <div
-                        key={notif.id}
-                        className="rounded-xl border border-[#62C4DA]/45 bg-[#62C4DA]/15 p-3"
-                      >
-                        <p className="text-xs font-semibold text-[#2A1512]">{notif.message}</p>
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                          {notif.type === "friend_request" && notif.related_id ? (
-                            <>
+                    <div className="divide-y divide-[#EEEDF2]">
+                      {userNotifications.map((notif) => (
+                        <div key={notif.id} className="py-2.5 first:pt-1 last:pb-1">
+                          <p className="text-xs font-medium text-[#1E0A3C]">{notif.message}</p>
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
+                            {notif.type === "friend_request" && notif.related_id ? (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => acceptFriend(notif.related_id!)}
+                                  className="cursor-pointer rounded-md bg-[#D1410C] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#B8380A]"
+                                >
+                                  Accept
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => declineFriend(notif.related_id!)}
+                                  className="cursor-pointer rounded-md border border-[#D2D0D7] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-[#3A3247] hover:bg-[#F8F7FA]"
+                                >
+                                  Decline
+                                </button>
+                              </>
+                            ) : (
                               <button
                                 type="button"
-                                onClick={() => acceptFriend(notif.related_id!)}
-                                className="rounded-full bg-[#C93638] px-2.5 py-0.5 text-[11px] font-semibold text-[#FAF7F2]"
+                                onClick={() => dismissUserNotification(notif.id)}
+                                className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#585163] hover:text-[#1E0A3C]"
                               >
-                                Accept
+                                <Check className="h-3 w-3" aria-hidden="true" />
+                                <span>Dismiss</span>
                               </button>
-                              <button
-                                type="button"
-                                onClick={() => declineFriend(notif.related_id!)}
-                                className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-semibold text-[#2A1512]"
-                              >
-                                Decline
-                              </button>
-                            </>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => dismissUserNotification(notif.id)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5E433D] hover:text-[#2A1512]"
-                            >
-                              <Check className="h-3 w-3" aria-hidden="true" />
-                              <span>Dismiss</span>
-                            </button>
-                          )}
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 )}
 
                 {/* Unread / Active Schedule Alerts */}
-                <div className="mt-3 space-y-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5E433D]">
+                <div className="mt-3">
+                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#716B7A]">
                     Active Updates ({unreadAlerts.length})
                   </p>
                   {unreadAlerts.length === 0 ? (
-                    <p className="rounded-xl bg-[#FAF7F2] p-2.5 text-xs text-[#5E433D]">
+                    <p className="rounded-lg bg-[#F8F7FA] p-3 text-xs text-[#585163]">
                       All current schedule notices have been reviewed.
                     </p>
                   ) : (
-                    unreadAlerts.map((ev) => (
-                      <div
-                        key={ev.id}
-                        className="rounded-xl border border-[#FFDE96] bg-[#FFDE96]/30 p-3"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="rounded-full bg-[#C93638] px-2 py-0.5 text-[10px] font-semibold text-[#FAF7F2]">
-                            {formatStatus(ev.status)}
-                          </span>
+                    <div className="divide-y divide-[#EEEDF2]">
+                      {unreadAlerts.map((ev) => (
+                        <div key={ev.id} className="py-2.5 first:pt-1 last:pb-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusPillClass(ev.status)}`}
+                            >
+                              {formatStatus(ev.status)}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => dismissStatusAlert(ev)}
+                              className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-[#716B7A] hover:text-[#1E0A3C]"
+                            >
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                              <span>Dismiss</span>
+                            </button>
+                          </div>
                           <button
                             type="button"
-                            onClick={() => dismissStatusAlert(ev)}
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5E433D] hover:text-[#2A1512]"
+                            onClick={() => {
+                              setNotifOpen(false);
+                              openEventModal(ev);
+                            }}
+                            className="mt-1 block cursor-pointer text-left text-xs font-semibold text-[#1E0A3C] hover:text-[#D1410C]"
                           >
-                            <Check className="h-3 w-3" aria-hidden="true" />
-                            <span>Dismiss</span>
+                            {ev.title}
                           </button>
+                          {ev.status_note && (
+                            <p className="mt-0.5 text-xs text-[#585163]">{ev.status_note}</p>
+                          )}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setNotifOpen(false);
-                            openEventModal(ev);
-                          }}
-                          className="mt-1.5 block text-left font-serif text-sm font-semibold text-[#2A1512] hover:text-[#C93638]"
-                        >
-                          {ev.title}
-                        </button>
-                        {ev.status_note && (
-                          <p className="mt-0.5 text-xs text-[#5E433D]">{ev.status_note}</p>
-                        )}
-                      </div>
-                    ))
+                      ))}
+                    </div>
                   )}
                 </div>
 
                 {/* Dismissed Notifications History */}
-                <div className="mt-4 space-y-2 border-t border-[#EFE8DC] pt-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5E433D]">
+                <div className="mt-3 border-t border-[#EEEDF2] pt-3">
+                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#716B7A]">
                     Dismissed Updates ({dismissedNotifications.length})
                   </p>
                   {dismissedNotifications.length === 0 ? (
-                    <p className="rounded-xl bg-[#FAF7F2] p-2.5 text-xs text-[#5E433D]">
-                      No dismissed timing or postponement alerts yet. When you dismiss a banner alert, you can always revisit or restore it here.
+                    <p className="rounded-lg bg-[#F8F7FA] p-3 text-xs text-[#585163]">
+                      No dismissed timing or postponement alerts yet.
                     </p>
                   ) : (
-                    dismissedNotifications.map((ev) => (
-                      <div
-                        key={ev.id}
-                        className="rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] p-3"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-[#F3EDE4] px-2 py-0.5 text-[10px] font-semibold text-[#2A1512]">
-                            {formatStatus(ev.status)}
-                          </span>
+                    <div className="divide-y divide-[#EEEDF2]">
+                      {dismissedNotifications.map((ev) => (
+                        <div key={ev.id} className="py-2.5 first:pt-1 last:pb-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-block rounded-full bg-[#F8F7FA] px-2 py-0.5 text-[10px] font-semibold text-[#585163]">
+                              {formatStatus(ev.status)}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => restoreStatusAlert(ev)}
+                              className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#585163] hover:text-[#D1410C]"
+                            >
+                              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                              <span>Restore</span>
+                            </button>
+                          </div>
                           <button
                             type="button"
-                            onClick={() => restoreStatusAlert(ev)}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#2A1512] hover:border-[#C93638]"
+                            onClick={() => {
+                              setNotifOpen(false);
+                              openEventModal(ev);
+                            }}
+                            className="mt-1 block cursor-pointer text-left text-xs font-semibold text-[#1E0A3C] hover:text-[#D1410C]"
                           >
-                            <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                            <span>Restore</span>
+                            {ev.title}
                           </button>
+                          {ev.status_note && (
+                            <p className="mt-0.5 text-xs text-[#585163]">{ev.status_note}</p>
+                          )}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setNotifOpen(false);
-                            openEventModal(ev);
-                          }}
-                          className="mt-1.5 block text-left font-serif text-sm font-semibold text-[#2A1512] hover:text-[#C93638]"
-                        >
-                          {ev.title}
-                        </button>
-                        {ev.status_note && (
-                          <p className="mt-0.5 text-xs text-[#5E433D]">{ev.status_note}</p>
-                        )}
-                      </div>
-                    ))
+                      ))}
+                    </div>
                   )}
                 </div>
               </div>
@@ -483,7 +566,7 @@ export function SiteHeader() {
           <Link
             href="/account"
             aria-current={pathname === "/account" ? "page" : undefined}
-            className="hidden min-h-[44px] items-center gap-2 rounded-full border border-[#E6DDD1] bg-[#FFFFFF] px-3.5 py-1.5 text-sm font-medium text-[#2A1512] shadow-xs transition-colors hover:border-[#C93638] xl:inline-flex"
+            className="hidden h-9 items-center gap-2 rounded-lg px-2.5 text-[13px] font-semibold text-[#1E0A3C] transition-colors hover:bg-[#F8F7FA] xl:inline-flex"
           >
             {isAuthenticated ? (
               <>
@@ -491,7 +574,7 @@ export function SiteHeader() {
                   className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold"
                   style={{
                     backgroundColor: activeUser.avatar_color,
-                    color: activeUser.avatar_color === "#C93638" ? "#FAF7F2" : "#2A1512",
+                    color: activeUser.avatar_color === "#C93638" || activeUser.avatar_color === "#D1410C" ? "#FFFFFF" : "#1E0A3C",
                   }}
                   aria-hidden="true"
                 >
@@ -501,7 +584,7 @@ export function SiteHeader() {
               </>
             ) : (
               <>
-                <LogIn className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
+                <LogIn className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
                 <span>{t("signIn")}</span>
               </>
             )}
@@ -518,7 +601,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] text-[#2A1512] xl:hidden"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[#1E0A3C] hover:bg-[#F8F7FA] xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -529,10 +612,28 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#E6DDD1] bg-[#FFFFFF] px-4 py-4 xl:hidden"
+          className="border-t border-[#EEEDF2] bg-[#FFFFFF] px-4 py-4 xl:hidden"
         >
-          <nav aria-label="Mobile" className="flex flex-col gap-1.5">
-            {NAV_ITEMS.map(({ href, labelKey, icon: Icon }) => {
+          {/* Mobile Search Bar */}
+          <form
+            onSubmit={(e) => {
+              handleSearchSubmit(e);
+              setMobileOpen(false);
+            }}
+            className="mb-3 flex h-10 items-center rounded-lg border border-[#D2D0D7] bg-[#F8F7FA] px-3 md:hidden"
+          >
+            <Search className="mr-2 h-4 w-4 shrink-0 text-[#716B7A]" aria-hidden="true" />
+            <input
+              type="search"
+              value={globalSearchQuery}
+              onChange={(e) => setGlobalSearchQuery(e.target.value)}
+              placeholder={locale === "es" ? "Buscar eventos y recursos" : "Search events & resources"}
+              className="min-w-0 flex-1 bg-transparent text-xs font-medium text-[#1E0A3C] placeholder:text-[#716B7A] focus:outline-none"
+            />
+          </form>
+
+          <nav aria-label="Mobile" className="flex flex-col gap-1">
+            {NAV_ITEMS.map(({ href, labelKey }) => {
               const active = pathname === href;
               return (
                 <Link
@@ -540,11 +641,12 @@ export function SiteHeader() {
                   href={href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
-                    active ? "bg-[#FAF7F2] font-semibold text-[#C93638]" : "text-[#2A1512] hover:bg-[#FAF7F2]"
+                  className={`flex min-h-[42px] items-center rounded-lg px-3 py-2 text-sm ${
+                    active
+                      ? "bg-[#FFF0EB] font-semibold text-[#D1410C]"
+                      : "font-medium text-[#3A3247] hover:bg-[#F8F7FA]"
                   }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
                   <span>{t(labelKey)}</span>
                 </Link>
               );
@@ -552,9 +654,9 @@ export function SiteHeader() {
             <Link
               href="/account"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex min-h-[44px] items-center gap-2.5 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] px-3.5 py-2.5 text-sm font-semibold text-[#2A1512]"
+              className="mt-2 flex min-h-[42px] items-center gap-2 rounded-lg bg-[#F8F7FA] px-3 py-2 text-sm font-semibold text-[#1E0A3C]"
             >
-              <UserCircle2 className="h-4 w-4 text-[#C93638]" aria-hidden="true" />
+              <UserCircle2 className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
               <span>{isAuthenticated ? `${t("account")} (${activeUser.name})` : t("signIn")}</span>
             </Link>
           </nav>

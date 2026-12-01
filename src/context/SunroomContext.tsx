@@ -5,6 +5,7 @@ import type {
   CommunityEvent,
   CommunityGroup,
   CommunityService,
+  CountyRegion,
   DirectMessage,
   DismissedAlert,
   EventBoard,
@@ -53,6 +54,7 @@ import {
   markNotificationRead,
   registerAccount,
   registerAccountAsync,
+  removeEventFromBoard,
   saveActiveUser,
   sendFriendRequestByEmail,
   sendFriendRequestByEmailAsync,
@@ -73,6 +75,7 @@ interface SunroomContextValue {
   syncedAt: string;
   activeUser: UserProfile;
   isAuthenticated: boolean;
+  isAdmin: boolean;
   demoUsers: UserProfile[];
   userEvents: UserEventState[];
   dismissedAlerts: DismissedAlert[];
@@ -93,9 +96,17 @@ interface SunroomContextValue {
     name: string;
     email: string;
     password: string;
+    username?: string;
+    bio?: string;
     age_range?: string;
     interests?: UserProfile["interests"];
+    audience_tags?: string[];
+    access_needs?: string[];
   }) => Promise<{ ok: boolean; error?: string; needsEmailConfirm?: boolean }>;
+  signupFlowActive: boolean;
+  setSignupFlowActive: (active: boolean) => void;
+  welcomeWipeName: string | null;
+  triggerWelcomeWipe: (displayName: string, onCovered?: () => void) => void;
   logout: () => void;
   toggleStar: (eventId: string) => void;
   toggleBookmark: (eventId: string) => void;
@@ -117,6 +128,10 @@ interface SunroomContextValue {
   addBoard: (groupId: string, name: string, description: string) => void;
   removeBoard: (boardId: string) => void;
   pinToBoard: (boardId: string, eventId: string, note?: string) => void;
+  addEventToGroup: (groupId: string, eventId: string, note?: string) => void;
+  removeEventFromGroup: (groupId: string, eventId: string) => void;
+  guestBrowsing: boolean;
+  setGuestBrowsing: (browsing: boolean) => void;
   sendDirectMessage: (toUser: string, text: string, sharedEventId?: string | null) => Promise<void>;
   refreshSocialState: () => Promise<void>;
   services: CommunityService[];
@@ -127,6 +142,7 @@ interface SunroomContextValue {
     input: Omit<ResourceSubmission, "id" | "status" | "created_at" | "submitted_by">,
   ) => ResourceSubmission;
   toggleSubmissionStatus: (submissionId: string) => void;
+  removeResourceSubmission: (submissionId: string) => void;
   locale: LocaleCode;
   setLocale: (locale: LocaleCode) => void;
   textSize: TextScaleOption;
@@ -136,6 +152,10 @@ interface SunroomContextValue {
   dyslexiaSpacing: boolean;
   setDyslexiaSpacing: (enabled: boolean) => void;
   resetA11ySettings: () => void;
+  globalSearchQuery: string;
+  setGlobalSearchQuery: (q: string) => void;
+  globalCountyFilter: "all" | CountyRegion;
+  setGlobalCountyFilter: (c: "all" | CountyRegion) => void;
   t: (key: TranslationKey) => string;
 }
 
@@ -169,13 +189,18 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   const [textSize, setTextSizeState] = useState<TextScaleOption>("default");
   const [highContrast, setHighContrastState] = useState(false);
   const [dyslexiaSpacing, setDyslexiaSpacingState] = useState(false);
+  const [globalSearchQuery, setGlobalSearchQuery] = useState("");
+  const [globalCountyFilter, setGlobalCountyFilter] = useState<"all" | CountyRegion>("all");
+  const [guestBrowsing, setGuestBrowsing] = useState(false);
+  const [signupFlowActive, setSignupFlowActive] = useState(false);
+  const [welcomeWipeName, setWelcomeWipeName] = useState<string | null>(null);
   const a11yHydratedRef = React.useRef(false);
 
   // Hydrate client local state & Supabase live feed if configured
   useEffect(() => {
     initSessionTimer();
     const loggedOut = isSessionLoggedOut();
-    const user = getActiveUser();
+    const user = loggedOut ? GUEST_PROFILE : getActiveUser();
     setDemoUsers(getAllUsers());
     setIsAuthenticated(!loggedOut);
     setActiveUser(user);
@@ -380,21 +405,52 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     [activeUser.name],
   );
 
-  const toggleSubmissionStatus = useCallback((submissionId: string) => {
-    setSubmissions((prev) => {
-      const next = prev.map((sub) =>
-        sub.id === submissionId
-          ? { ...sub, status: sub.status === "pending_review" ? ("verified" as const) : ("pending_review" as const) }
-          : sub,
-      );
-      try {
-        window.localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage quota
-      }
-      return next;
-    });
-  }, []);
+  const isAdmin =
+    isAuthenticated &&
+    (activeUser.role === "admin" ||
+      activeUser.email?.toLowerCase() === "naren.karikkathil@gmail.com");
+
+  const toggleSubmissionStatus = useCallback(
+    (submissionId: string) => {
+      if (!isAdmin) return;
+      setSubmissions((prev) => {
+        const next = prev.map((sub) =>
+          sub.id === submissionId
+            ? {
+                ...sub,
+                status:
+                  sub.status === "pending_review"
+                    ? ("verified" as const)
+                    : ("pending_review" as const),
+              }
+            : sub,
+        );
+        try {
+          window.localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage quota
+        }
+        return next;
+      });
+    },
+    [isAdmin],
+  );
+
+  const removeResourceSubmission = useCallback(
+    (submissionId: string) => {
+      if (!isAdmin) return;
+      setSubmissions((prev) => {
+        const next = prev.filter((sub) => sub.id !== submissionId);
+        try {
+          window.localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage quota
+        }
+        return next;
+      });
+    },
+    [isAdmin],
+  );
 
   const COUNTY_CENTROIDS: Record<string, { lat: number; lng: number }> = {
     Pasco: { lat: 28.29, lng: -82.43 },
@@ -513,8 +569,12 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
       name: string;
       email: string;
       password: string;
+      username?: string;
+      bio?: string;
       age_range?: string;
       interests?: UserProfile["interests"];
+      audience_tags?: string[];
+      access_needs?: string[];
     }) => {
       const res = await registerAccountAsync(input);
       if (!res.ok || !res.user) {
@@ -534,8 +594,19 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
+  const triggerWelcomeWipe = useCallback((displayName: string, onCovered?: () => void) => {
+    setWelcomeWipeName(displayName);
+    window.setTimeout(() => {
+      onCovered?.();
+    }, 680);
+    window.setTimeout(() => {
+      setWelcomeWipeName(null);
+    }, 1550);
+  }, []);
+
   const logout = useCallback(() => {
     setSessionLoggedOut(true);
+    saveActiveUser(GUEST_PROFILE);
     setIsAuthenticated(false);
     setActiveUser(GUEST_PROFILE);
     void signOutSupabase();
@@ -724,7 +795,12 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
 
   const addGroup = useCallback(
     (name: string, description: string, memberIds: string[] = []) => {
-      setGroups(createGroup(name, description, activeUser.id, memberIds, activeUser.name));
+      const nextGroups = createGroup(name, description, activeUser.id, memberIds, activeUser.name);
+      setGroups(nextGroups);
+      const created = nextGroups[nextGroups.length - 1];
+      if (created) {
+        setBoards(createBoard(created.id, created.name, created.description, activeUser.id));
+      }
     },
     [activeUser.id, activeUser.name],
   );
@@ -757,6 +833,42 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     [activeUser.id],
   );
 
+  const addEventToGroup = useCallback(
+    (groupId: string, eventId: string, note?: string) => {
+      const existingBoard = boards.find((b) => b.group_id === groupId);
+      if (existingBoard) {
+        setBoards(addEventToBoard(existingBoard.id, eventId, activeUser.id, note));
+        return;
+      }
+      const grp = groups.find((g) => g.id === groupId);
+      const createdBoards = createBoard(
+        groupId,
+        grp?.name ?? "Event Group",
+        grp?.description ?? "Shared event group",
+        activeUser.id,
+      );
+      const newBoard = createdBoards.find((b) => b.group_id === groupId);
+      if (newBoard) {
+        setBoards(addEventToBoard(newBoard.id, eventId, activeUser.id, note));
+      } else {
+        setBoards(createdBoards);
+      }
+    },
+    [boards, groups, activeUser.id],
+  );
+
+  const removeEventFromGroup = useCallback(
+    (groupId: string, eventId: string) => {
+      const groupBoards = boards.filter((b) => b.group_id === groupId);
+      let latest = boards;
+      for (const b of groupBoards) {
+        latest = removeEventFromBoard(b.id, eventId);
+      }
+      setBoards(latest);
+    },
+    [boards],
+  );
+
   const sendDirectMessage = useCallback(
     async (toUser: string, text: string, sharedEventId?: string | null) => {
       const next = await sendMessage(activeUser.id, toUser, text, sharedEventId);
@@ -783,6 +895,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     syncedAt,
     activeUser,
     isAuthenticated,
+    isAdmin,
     demoUsers,
     userEvents,
     dismissedAlerts,
@@ -821,6 +934,14 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     addBoard,
     removeBoard,
     pinToBoard,
+    addEventToGroup,
+    removeEventFromGroup,
+    guestBrowsing,
+    setGuestBrowsing,
+    signupFlowActive,
+    setSignupFlowActive,
+    welcomeWipeName,
+    triggerWelcomeWipe,
     sendDirectMessage,
     refreshSocialState,
     services,
@@ -829,6 +950,7 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     setSuggestModalOpen,
     addResourceSubmission,
     toggleSubmissionStatus,
+    removeResourceSubmission,
     locale,
     setLocale,
     textSize,
@@ -838,6 +960,10 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     dyslexiaSpacing,
     setDyslexiaSpacing,
     resetA11ySettings,
+    globalSearchQuery,
+    setGlobalSearchQuery,
+    globalCountyFilter,
+    setGlobalCountyFilter,
     t,
   };
 

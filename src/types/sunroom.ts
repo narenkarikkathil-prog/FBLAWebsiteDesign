@@ -46,6 +46,7 @@ export interface UserProfile {
   name: string;
   username?: string;
   email?: string;
+  role?: "user" | "admin";
   bio?: string;
   avatar_color: string;
   age_range: string;

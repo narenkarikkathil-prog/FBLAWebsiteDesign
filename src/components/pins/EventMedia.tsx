@@ -10,19 +10,21 @@ interface EventMediaProps {
   imageCredit?: string | null;
   primaryCategory: CategoryKey;
   heightClass?: string;
+  roundedClass?: string;
 }
 
 /**
- * Clean editorial media container with fallback chain:
+ * Clean marketplace media container with fallback chain:
  * 1. Event image (or credited organizer/Wikimedia photo)
- * 2. Custom palette-harmonized Corporate Memphis SVG illustration
+ * 2. Custom palette-harmonized SVG illustration
  */
 export function EventMedia({
   title,
   imageUrl,
   imageCredit,
   primaryCategory,
-  heightClass = "h-44",
+  heightClass = "aspect-[2/1]",
+  roundedClass = "rounded-t-xl",
 }: EventMediaProps) {
   const [failed, setFailed] = useState(false);
 
@@ -32,20 +34,20 @@ export function EventMedia({
 
   if (imageUrl && !failed) {
     return (
-      <div className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-[#E6DDD1] bg-[#FAF7F2]`}>
+      <div className={`relative w-full ${heightClass} overflow-hidden ${roundedClass} bg-[#F8F7FA]`}>
         <img
           src={imageUrl}
           alt={imageCredit ? `${title} — ${imageCredit}` : title}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </div>
     );
   }
 
   return (
-    <div className={`w-full ${heightClass} overflow-hidden rounded-xl border border-[#E6DDD1] bg-[#FAF7F2]`}>
+    <div className={`relative w-full ${heightClass} overflow-hidden ${roundedClass} bg-[#F8F7FA]`}>
       <CategoryIllustration category={primaryCategory} className="h-full w-full" />
     </div>
   );

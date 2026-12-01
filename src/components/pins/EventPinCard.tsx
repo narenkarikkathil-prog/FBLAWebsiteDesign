@@ -5,7 +5,6 @@ import { Bookmark, Star, Users } from "lucide-react";
 import type { ScoredEvent } from "@/lib/scoring";
 import { useSunroom } from "@/context/SunroomContext";
 import { EventMedia } from "@/components/pins/EventMedia";
-import { getCategoryLabel } from "@/lib/constants";
 
 interface EventPinCardProps {
   scored: ScoredEvent;
@@ -36,114 +35,122 @@ export function EventPinCard({ scored, rank }: EventPinCardProps) {
 
   return (
     <article
-      className="editorial-card flex h-full min-w-0 flex-col justify-between overflow-hidden p-4 text-[#2A1512]"
+      className="editorial-card group flex h-full min-w-0 flex-col overflow-hidden bg-[#FFFFFF] text-[#3A3247]"
       aria-label={event.title}
     >
-      <div>
-        {/* Top Row: Subtle Category Tag + Regular Star & Bookmark */}
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full bg-[#F3EDE4] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#2A1512]">
-              {getCategoryLabel(event.category[0])}
-            </span>
-            {isTopMatch && (
-              <span className="rounded-full bg-[#FFDE96]/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#2A1512]">
-                {es ? "Mejor Opción" : "Top Match"}
-              </span>
-            )}
-            {event.status !== "active" && (
-              <span className="rounded-full bg-[#C93638] px-2.5 py-0.5 text-[11px] font-semibold text-[#FAF7F2]">
-                {event.status === "cancelled"
-                  ? "Cancelled"
-                  : event.status === "postponed"
-                    ? "Postponed"
-                    : "Time Changed"}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => toggleStar(event.id)}
-              aria-pressed={isStarred}
-              aria-label={isStarred ? `Remove star from ${event.title}` : `Star ${event.title}`}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
-                isStarred
-                  ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
-                  : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:border-[#C93638]"
-              }`}
-            >
-              <Star className="h-4 w-4" fill={isStarred ? "currentColor" : "none"} aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => toggleBookmark(event.id)}
-              aria-pressed={isBookmarked}
-              aria-label={isBookmarked ? `Remove bookmark from ${event.title}` : `Bookmark ${event.title}`}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
-                isBookmarked
-                  ? "border-[#FA855A] bg-[#FA855A] text-[#2A1512]"
-                  : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:border-[#FA855A]"
-              }`}
-            >
-              <Bookmark className="h-4 w-4" fill={isBookmarked ? "currentColor" : "none"} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        {/* Pin Title & Media — uniform height across all cards */}
+      {/* 2:1 Image-First Top Container with Floating Circular Star & Bookmark */}
+      <div className="relative w-full">
         <button
           type="button"
           onClick={() => openEventModal(event)}
-          className="group block w-full text-left focus-visible:rounded-xl"
+          className="block w-full cursor-pointer text-left focus-visible:outline-offset-[-2px]"
+          aria-label={`View details for ${event.title}`}
         >
           <EventMedia
             title={event.title}
             imageUrl={event.image_url}
             imageCredit={event.image_credit}
             primaryCategory={event.category[0]}
-            heightClass="h-44"
+            heightClass="aspect-[2/1]"
+            roundedClass="rounded-t-xl"
           />
-
-          <h2 className="mt-3.5 line-clamp-2 font-serif text-lg font-semibold leading-snug text-[#2A1512] group-hover:text-[#C93638] transition-colors">
-            {event.title}
-          </h2>
-          <p className="mt-1 truncate text-xs font-medium text-[#5E433D]">
-            {event.org} · {event.county} County
-          </p>
         </button>
-      </div>
 
-      {/* Bottom Refined Sticker Metadata */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EAE0] pt-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="meta-pill bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#2A1512]">
-            {dateSticker}
-          </span>
-          <span className="meta-pill bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#2A1512]">
-            {timeSticker}
-          </span>
-          <span className="rounded-full bg-[#FFDE96]/60 px-2.5 py-0.5 text-[11px] font-bold text-[#2A1512]">
-            {event.price_label}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1.5">
+        {/* Top-left subtle status / badge */}
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
+          {event.status !== "active" && (
+            <span className="rounded-md bg-[#C93638] px-2 py-0.5 text-[11px] font-bold text-white shadow-xs">
+              {event.status === "cancelled"
+                ? "Cancelled"
+                : event.status === "postponed"
+                  ? "Postponed"
+                  : "Time Changed"}
+            </span>
+          )}
           {isSignedUp && (
-            <span className="rounded-full bg-[#C93638] px-2.5 py-0.5 text-[11px] font-semibold text-[#FAF7F2]">
+            <span className="rounded-md bg-[#0F766E] px-2 py-0.5 text-[11px] font-bold text-white shadow-xs">
               {es ? "Asistiré" : "Going"}
             </span>
           )}
-          {friendsGoing > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#62C4DA]/30 px-2 py-0.5 text-[11px] font-semibold text-[#2A1512]">
-              <Users className="h-3 w-3" aria-hidden="true" />
-              {friendsGoing}
+          {isTopMatch && event.status === "active" && !isSignedUp && (
+            <span className="rounded-md bg-[#FFFFFF]/95 px-2 py-0.5 text-[11px] font-bold text-[#1E0A3C] shadow-xs">
+              {es ? "Para ti" : "Top Match"}
             </span>
           )}
         </div>
+
+        {/* Bottom-right floating circular Star & Bookmark buttons */}
+        <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleStar(event.id);
+            }}
+            aria-pressed={isStarred}
+            aria-label={isStarred ? `Remove star from ${event.title}` : `Star ${event.title}`}
+            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full shadow-[0_2px_8px_rgba(30,10,60,0.18)] transition-transform hover:scale-105 ${
+              isStarred
+                ? "bg-[#D1410C] text-white"
+                : "bg-[#FFFFFF]/95 text-[#3A3247] hover:text-[#D1410C]"
+            }`}
+          >
+            <Star className="h-4 w-4" fill={isStarred ? "currentColor" : "none"} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleBookmark(event.id);
+            }}
+            aria-pressed={isBookmarked}
+            aria-label={isBookmarked ? `Remove bookmark from ${event.title}` : `Bookmark ${event.title}`}
+            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full shadow-[0_2px_8px_rgba(30,10,60,0.18)] transition-transform hover:scale-105 ${
+              isBookmarked
+                ? "bg-[#1E0A3C] text-white"
+                : "bg-[#FFFFFF]/95 text-[#3A3247] hover:text-[#1E0A3C]"
+            }`}
+          >
+            <Bookmark className="h-4 w-4" fill={isBookmarked ? "currentColor" : "none"} aria-hidden="true" />
+          </button>
+        </div>
       </div>
+
+      {/* Card Body: Bold 2-line title, bold date/time, muted venue, Free/price */}
+      <button
+        type="button"
+        onClick={() => openEventModal(event)}
+        className="flex flex-1 cursor-pointer flex-col justify-between p-4 text-left"
+      >
+        <div>
+          <h2 className="font-display line-clamp-2 text-[16px] font-bold leading-snug text-[#1E0A3C] transition-colors group-hover:text-[#D1410C]">
+            {event.title}
+          </h2>
+          <p className="mt-1.5 text-[13px] font-semibold text-[#D1410C]">
+            {dateSticker} · {timeSticker}
+          </p>
+          <p className="mt-1 truncate text-[13px] text-[#585163]">
+            {event.org} · {event.county} County
+          </p>
+        </div>
+
+        <div className="mt-3 flex items-center justify-between gap-2 pt-1 text-[13px]">
+          <span
+            className={`font-semibold ${
+              event.price === 0 ? "text-[#0F766E]" : "text-[#3A3247]"
+            }`}
+          >
+            {event.price_label}
+          </span>
+          {friendsGoing > 0 && (
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#585163]">
+              <Users className="h-3.5 w-3.5 text-[#716B7A]" aria-hidden="true" />
+              {friendsGoing} {es ? "amigos" : "friends"}
+            </span>
+          )}
+        </div>
+      </button>
     </article>
   );
 }

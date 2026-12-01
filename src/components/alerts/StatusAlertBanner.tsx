@@ -5,7 +5,9 @@ import { AlertCircle, X } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 
 export function StatusAlertBanner() {
-  const { events, activeUser, userEvents, dismissedAlerts, dismissStatusAlert, openEventModal } = useSunroom();
+  const { events, activeUser, userEvents, dismissedAlerts, dismissStatusAlert, openEventModal, signupFlowActive } = useSunroom();
+
+  if (signupFlowActive) return null;
 
   const savedSet = new Set(
     userEvents
@@ -41,28 +43,30 @@ export function StatusAlertBanner() {
     <div
       role="region"
       aria-label="Community schedule alert"
-      className="border-b border-[#E6DDD1] bg-[#FFDE96]/45 px-4 py-2 text-[#2A1512]"
+      className="w-full border-b border-[#F3E5B8] bg-[#FFF8E6] px-4 py-1.5 text-[#1E0A3C]"
     >
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-        <div className="flex items-start gap-2 sm:items-center">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#C93638] sm:mt-0" aria-hidden="true" />
-          <p className="text-xs font-medium text-[#2A1512] sm:text-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#D1410C]" aria-hidden="true" />
+          <p className="truncate text-xs font-medium text-[#1E0A3C] sm:text-[13px]">
             {isSaved && (
-              <span className="mr-2 inline-block rounded-full bg-[#C93638] px-2 py-0.5 text-[11px] font-semibold text-[#FAF7F2]">
+              <span className="mr-1.5 inline-block rounded bg-[#D1410C] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
                 Saved
               </span>
             )}
-            <strong className="font-semibold">{statusLabel}:</strong>{" "}
+            <span className="font-semibold">{statusLabel}:</span>{" "}
             <button
               type="button"
               onClick={() => openEventModal(topAlert)}
-              className="font-semibold underline decoration-[#C93638]/60 underline-offset-2 hover:text-[#C93638]"
+              className="cursor-pointer font-semibold underline decoration-[#1E0A3C]/40 underline-offset-2 hover:text-[#D1410C] hover:decoration-[#D1410C]"
             >
               {topAlert.title}
             </button>
-            {topAlert.status_note ? ` — ${topAlert.status_note}` : ""}
+            {topAlert.status_note ? (
+              <span className="hidden text-[#585163] md:inline"> — {topAlert.status_note}</span>
+            ) : null}
             {activeAlerts.length > 1 && (
-              <span className="ml-2 text-xs text-[#5E433D]">
+              <span className="ml-2 text-xs text-[#716B7A]">
                 (+{activeAlerts.length - 1} more)
               </span>
             )}
@@ -73,10 +77,9 @@ export function StatusAlertBanner() {
           type="button"
           onClick={() => dismissStatusAlert(topAlert)}
           aria-label={`Dismiss ${statusLabel} alert for ${topAlert.title}`}
-          className="inline-flex items-center gap-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-medium text-[#2A1512] hover:bg-[#F3EDE4]"
+          className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#585163] transition-colors hover:bg-[#1E0A3C]/5 hover:text-[#1E0A3C]"
         >
-          <span>Dismiss</span>
-          <X className="h-3 w-3" aria-hidden="true" />
+          <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>
     </div>

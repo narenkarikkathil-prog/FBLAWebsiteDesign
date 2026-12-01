@@ -1,7 +1,25 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Bell, Calendar, Check, Mail, MessageCircle, Plus, RefreshCw, Send, Trash2, UserCheck, UserMinus, Users } from "lucide-react";
+import Link from "next/link";
+import {
+  Bell,
+  Calendar,
+  Check,
+  Lock,
+  LogIn,
+  Mail,
+  MessageCircle,
+  Plus,
+  RefreshCw,
+  Search,
+  Send,
+  Trash2,
+  UserCheck,
+  UserMinus,
+  Users,
+  X,
+} from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { filterVisibleUserEventsForViewer } from "@/lib/data-client";
 
@@ -9,6 +27,7 @@ export default function SocialPage() {
   const {
     events,
     activeUser,
+    isAuthenticated,
     demoUsers,
     userEvents,
     friendships,
@@ -25,9 +44,8 @@ export default function SocialPage() {
     dismissUserNotification,
     addGroup,
     removeGroup,
-    addBoard,
-    removeBoard,
-    pinToBoard,
+    addEventToGroup,
+    removeEventFromGroup,
     sendDirectMessage,
     refreshSocialState,
     locale,
@@ -65,24 +83,96 @@ export default function SocialPage() {
     [demoUsers, activeUser.id, activeUser.email],
   );
 
-  const [selectedFriendId, setSelectedFriendId] = useState<string>(otherNeighbors[0]?.id ?? "");
+  const getFriendship = (peerId: string) =>
+    friendships.find(
+      (f) =>
+        (f.user_a === activeUser.id && f.user_b === peerId) ||
+        (f.user_b === activeUser.id && f.user_a === peerId),
+    );
+
+  // Only accepted friends can be invited to Event Groups or messaged in Conversations
+  const acceptedFriends = useMemo(
+    () =>
+      otherNeighbors.filter((u) => {
+        const rel = friendships.find(
+          (f) =>
+            f.status === "accepted" &&
+            ((f.user_a === activeUser.id && f.user_b === u.id) ||
+              (f.user_b === activeUser.id && f.user_a === u.id)),
+        );
+        return Boolean(rel);
+      }),
+    [otherNeighbors, friendships, activeUser.id],
+  );
+
+  const [dmSearchQuery, setDmSearchQuery] = useState("");
+
+  // Sort friended conversations by most recent message timestamp (descending)
+  const sortedFriendedConversations = useMemo(() => {
+    const q = dmSearchQuery.trim().toLowerCase();
+    const withLatest = acceptedFriends
+      .filter((peer) => {
+        if (!q) return true;
+        return (
+          peer.name.toLowerCase().includes(q) ||
+          (peer.email ?? "").toLowerCase().includes(q)
+        );
+      })
+      .map((peer) => {
+        let latestTs = 0;
+        let lastPreview = "";
+        for (const m of messages) {
+          if (
+            (m.from_user === activeUser.id && m.to_user === peer.id) ||
+            (m.from_user === peer.id && m.to_user === activeUser.id)
+          ) {
+            const ts = new Date(m.created_at).getTime();
+            if (ts >= latestTs) {
+              latestTs = ts;
+              lastPreview = m.text;
+            }
+          }
+        }
+        return { peer, latestTs, lastPreview };
+      });
+
+    withLatest.sort((a, b) => b.latestTs - a.latestTs);
+    return withLatest;
+  }, [acceptedFriends, messages, activeUser.id, dmSearchQuery]);
+
+  const [selectedFriendId, setSelectedFriendId] = useState<string>("");
   const [dmText, setDmText] = useState("");
   const [sharedEventId, setSharedEventId] = useState("");
   const [friendEmail, setFriendEmail] = useState("");
   const [friendFeedback, setFriendFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const [newGroupName, setNewGroupName] = useState("");
   const [groupInviteIds, setGroupInviteIds] = useState<string[]>([]);
-  const [selectedGroupId, setSelectedGroupId] = useState<string>(groups[0]?.id ?? "");
-  const [newBoardName, setNewBoardName] = useState("");
-  const [boardPinEventId, setBoardPinEventId] = useState<Record<string, string>>({});
+  const [groupAddEventId, setGroupAddEventId] = useState<Record<string, string>>({});
 
-  const activeChatPeerId = otherNeighbors.some((u) => u.id === selectedFriendId)
+  const activeChatPeerId = sortedFriendedConversations.some((c) => c.peer.id === selectedFriendId)
     ? selectedFriendId
-    : (otherNeighbors[0]?.id ?? "");
+    : (sortedFriendedConversations[0]?.peer.id ?? "");
 
   const eventMap = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
   const userMap = useMemo(() => new Map(demoUsers.map((u) => [u.id, u])), [demoUsers]);
-  const groupMap = useMemo(() => new Map(groups.map((g) => [g.id, g])), [groups]);
+
+  // Aggregate pinned events per group from underlying boards
+  const eventsByGroupId = useMemo(() => {
+    const map = new Map<
+      string,
+      { event_id: string; added_by: string; note?: string; created_at: string }[]
+    >();
+    for (const board of boards) {
+      const existing = map.get(board.group_id) ?? [];
+      for (const item of board.items) {
+        if (!existing.some((x) => x.event_id === item.event_id)) {
+          existing.push(item);
+        }
+      }
+      map.set(board.group_id, existing);
+    }
+    return map;
+  }, [boards]);
 
   const incomingFriendRequests = useMemo(
     () => friendships.filter((f) => f.status === "pending" && f.user_b === activeUser.id),
@@ -101,6 +191,7 @@ export default function SocialPage() {
   }, [activeUser.id, userEvents, friendships, groups]);
 
   const threadMessages = useMemo(() => {
+    if (!activeChatPeerId) return [];
     return messages.filter(
       (m) =>
         (m.from_user === activeUser.id && m.to_user === activeChatPeerId) ||
@@ -118,13 +209,6 @@ export default function SocialPage() {
       behavior: isNewMessage ? "smooth" : "auto",
     });
   }, [threadMessages.length, activeChatPeerId]);
-
-  const getFriendship = (peerId: string) =>
-    friendships.find(
-      (f) =>
-        (f.user_a === activeUser.id && f.user_b === peerId) ||
-        (f.user_b === activeUser.id && f.user_a === peerId),
-    );
 
   async function handleSendFriendEmail(e: React.FormEvent) {
     e.preventDefault();
@@ -155,34 +239,70 @@ export default function SocialPage() {
     setSharedEventId("");
   }
 
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <div className="editorial-panel mb-8 p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
-          {es ? "Amigos, Tableros Compartidos y Mensajes en Tiempo Real" : "Friends, Shared Boards & Realtime DMs"}
+  if (!isAuthenticated) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6">
+        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF0EB] text-[#D1410C]">
+          <Lock className="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h1 className="font-display mt-4 text-3xl font-extrabold tracking-[-0.02em] text-[#1E0A3C]">
+          {es ? "Inicia sesión para usar Círculos Comunitarios" : "Sign in to access Community Circles"}
+        </h1>
+        <p className="mt-2 text-sm text-[#585163]">
+          {es
+            ? "Las cuentas de invitado solo pueden explorar eventos y recursos. Crea una cuenta o inicia sesión para agregar amigos, crear grupos de eventos y enviar mensajes."
+            : "Guest browsing is read-only for events and resources. Sign in or create an account to add friends, create event groups, and send messages."}
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2A1512] sm:text-4xl">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/account?mode=signin"
+            className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#1E0A3C] hover:bg-[#F8F7FA]"
+          >
+            <LogIn className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
+            <span>{es ? "Iniciar Sesión" : "Sign In"}</span>
+          </Link>
+          <Link
+            href="/account?mode=signup"
+            className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#D1410C] px-5 text-sm font-semibold text-white hover:bg-[#B8380A]"
+          >
+            <span>{es ? "Crear Cuenta" : "Sign Up"}</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      {/* Clean Page Header */}
+      <div className="border-b border-[#EEEDF2] pb-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#D1410C]">
+          {es ? "Amigos, Grupos de Eventos y Mensajes" : "Friends, Event Groups & Realtime DMs"}
+        </p>
+        <h1 className="font-display mt-1 text-3xl font-extrabold tracking-[-0.02em] text-[#1E0A3C] sm:text-4xl">
           {es ? "Círculos Comunitarios" : "Community Circles"}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#5E433D]">
+        <p className="mt-1.5 max-w-2xl text-sm text-[#585163]">
           {es
-            ? "Coordina voluntariado, picnics y eventos sociales. Solo los guardados marcados como Amigos o Grupo aparecen aquí."
-            : "Coordinate weekend volunteering, church picnics, and senior socials together. Only saves marked Friends or Group appear here—private saves remain hidden."}
+            ? "Coordina voluntariado, picnics y eventos sociales en grupos compartidos y mensajes directos con tus amigos."
+            : "Coordinate weekend volunteering, local outings, and senior socials together in shared event groups and direct messages with your friends."}
         </p>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-7">
+      {/* Two-Column Workspace Layout */}
+      <div className="mt-8 grid gap-10 lg:grid-cols-12">
+        {/* Left Column: Neighbors, Friends & Event Groups */}
+        <div className="space-y-10 lg:col-span-7">
           {/* Neighbors & Friends */}
-          <section className="editorial-panel p-6 sm:p-7">
+          <section>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
-                <Users className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
+              <h2 className="font-display flex items-center gap-2 text-xl font-bold text-[#1E0A3C]">
+                <Users className="h-5 w-5 text-[#D1410C]" aria-hidden="true" />
                 <span>{es ? "Vecinos y Amigos" : "Neighbors & Friends"}</span>
               </h2>
               <div className="flex items-center gap-2">
                 {incomingFriendRequests.length > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#C93638] px-2.5 py-0.5 text-xs font-semibold text-[#FAF7F2]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#D1410C] px-2.5 py-0.5 text-xs font-semibold text-white">
                     <Bell className="h-3 w-3" aria-hidden="true" />
                     <span>
                       {incomingFriendRequests.length} {incomingFriendRequests.length === 1 ? "Request" : "Requests"}
@@ -195,7 +315,7 @@ export default function SocialPage() {
                     setRefreshing(true);
                     void refreshSocialState().finally(() => setRefreshing(false));
                   }}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
+                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 text-xs font-semibold text-[#1E0A3C] hover:bg-[#F8F7FA]"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
                   <span>{es ? "Actualizar" : "Refresh"}</span>
@@ -204,8 +324,8 @@ export default function SocialPage() {
             </div>
 
             {(incomingFriendRequests.length > 0 || friendAcceptedNotifs.length > 0) && (
-              <div className="mt-4 space-y-2 rounded-2xl border border-[#62C4DA]/50 bg-[#62C4DA]/15 p-3.5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2A1512]">
+              <div className="mt-4 space-y-2 rounded-xl bg-[#F8F7FA] p-3.5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D1410C]">
                   {es ? "Notificaciones de Solicitud de Amistad" : "Friend Request Notifications"}
                 </p>
                 {incomingFriendRequests.map((req) => {
@@ -213,29 +333,29 @@ export default function SocialPage() {
                   return (
                     <div
                       key={req.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] px-3 py-2"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#FFFFFF] px-3 py-2.5 shadow-2xs"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#2A1512]">
+                        <p className="text-xs font-semibold text-[#1E0A3C]">
                           {sender?.name ?? (es ? "Un vecino" : "A neighbor")}{" "}
                           {es ? "te envió una solicitud de amistad" : "sent you a friend request"}
                         </p>
                         {sender?.email && (
-                          <p className="text-[11px] text-[#5E433D]">{sender.email}</p>
+                          <p className="text-[11px] text-[#585163]">{sender.email}</p>
                         )}
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => acceptFriend(req.id)}
-                          className="rounded-full bg-[#C93638] px-3 py-1 text-xs font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
+                          className="cursor-pointer rounded-lg bg-[#D1410C] px-3 py-1 text-xs font-semibold text-white hover:bg-[#B8380A]"
                         >
                           {es ? "Aceptar" : "Accept"}
                         </button>
                         <button
                           type="button"
                           onClick={() => declineFriend(req.id)}
-                          className="rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
+                          className="cursor-pointer rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#3A3247] hover:bg-[#F8F7FA]"
                         >
                           {es ? "Rechazar" : "Decline"}
                         </button>
@@ -246,13 +366,13 @@ export default function SocialPage() {
                 {friendAcceptedNotifs.map((notif) => (
                   <div
                     key={notif.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#FFFFFF] px-3 py-2.5 shadow-2xs"
                   >
-                    <p className="text-xs font-semibold text-[#2A1512]">{notif.message}</p>
+                    <p className="text-xs font-semibold text-[#1E0A3C]">{notif.message}</p>
                     <button
                       type="button"
                       onClick={() => dismissUserNotification(notif.id)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#5E433D] hover:text-[#2A1512]"
+                      className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#585163] hover:text-[#1E0A3C]"
                     >
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{es ? "Descartar" : "Dismiss"}</span>
@@ -262,14 +382,14 @@ export default function SocialPage() {
               </div>
             )}
 
-            {/* Add Friend by Email */}
+            {/* Clean Search / Invite Input with Inline Primary Button */}
             <form onSubmit={handleSendFriendEmail} className="mt-4 flex flex-wrap gap-2">
               <label htmlFor="friend-email-input" className="visually-hidden">
                 Friend email address
               </label>
-              <div className="relative flex-1 min-w-[200px]">
+              <div className="relative min-w-[200px] flex-1">
                 <Mail
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E433D]"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#716B7A]"
                   aria-hidden="true"
                 />
                 <input
@@ -278,32 +398,33 @@ export default function SocialPage() {
                   required
                   value={friendEmail}
                   onChange={(e) => setFriendEmail(e.target.value)}
-                  placeholder={es ? "Agregar amigo por correo o usuario..." : "Add friend by email or username..."}
-                  className="w-full rounded-full border border-[#D6C9B8] bg-[#FAF7F2] py-2 pl-9 pr-4 text-xs text-[#2A1512]"
+                  placeholder={es ? "Agregar amigo por correo..." : "Invite friend by email address..."}
+                  className="h-11 w-full rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] pl-9 pr-4 text-sm text-[#1E0A3C] placeholder:text-[#716B7A]"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-full bg-[#C93638] px-4 py-2 text-xs font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
+                className="h-11 cursor-pointer rounded-lg bg-[#D1410C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#B8380A]"
               >
-                {es ? "Enviar Solicitud" : "Send Friend Request"}
+                {es ? "Enviar Solicitud" : "Send Request"}
               </button>
             </form>
 
             {friendFeedback && (
               <p
                 role="status"
-                className={`mt-2.5 rounded-xl px-3 py-2 text-xs font-semibold ${
+                className={`mt-2.5 rounded-lg px-3 py-2 text-xs font-semibold ${
                   friendFeedback.ok
-                    ? "bg-[#62C4DA]/20 text-[#2A1512]"
-                    : "bg-[#C93638]/10 text-[#C93638]"
+                    ? "bg-[#ECFDF5] text-[#0F766E]"
+                    : "bg-[#FEF2F2] text-[#C93638]"
                 }`}
               >
                 {friendFeedback.text}
               </p>
             )}
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {/* Compact Borderless Friend Rows */}
+            <div className="mt-4 divide-y divide-[#EEEDF2]">
               {otherNeighbors.map((neighbor) => {
                 const rel = getFriendship(neighbor.id);
                 const connected = rel?.status === "accepted";
@@ -313,30 +434,30 @@ export default function SocialPage() {
                 return (
                   <div
                     key={neighbor.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-3.5"
+                    className="flex items-center justify-between gap-3 py-3"
                   >
-                    <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold"
                         style={{
                           backgroundColor: neighbor.avatar_color,
-                          color: neighbor.avatar_color === "#C93638" ? "#FAF7F2" : "#2A1512",
+                          color: neighbor.avatar_color === "#C93638" || neighbor.avatar_color === "#D1410C" ? "#FFFFFF" : "#1E0A3C",
                         }}
                         aria-hidden="true"
                       >
                         {neighbor.name[0]}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[#2A1512]">{neighbor.name}</p>
-                        <p className="truncate text-xs text-[#5E433D]">
+                        <p className="truncate text-sm font-semibold text-[#1E0A3C]">{neighbor.name}</p>
+                        <p className="truncate text-xs text-[#585163]">
                           {neighbor.email ?? neighbor.interests.slice(0, 2).join(", ")}
                         </p>
                       </div>
                     </div>
 
                     {connected ? (
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#62C4DA]/30 px-2.5 py-0.5 text-xs font-semibold text-[#2A1512]">
+                      <div className="flex shrink-0 items-center gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#ECFDF5] px-2 py-0.5 text-xs font-semibold text-[#0F766E]">
                           <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Friend</span>
                         </span>
@@ -344,31 +465,31 @@ export default function SocialPage() {
                           type="button"
                           onClick={() => unfriend(neighbor.id)}
                           aria-label={`Unfriend ${neighbor.name}`}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-semibold text-[#5E433D] hover:border-[#C93638] hover:text-[#C93638]"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#716B7A] hover:bg-[#FEF2F2] hover:text-[#C93638]"
                         >
-                          <UserMinus className="h-3 w-3" aria-hidden="true" />
-                          <span>Unfriend</span>
+                          <UserMinus className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span className="hidden sm:inline">Unfriend</span>
                         </button>
                       </div>
                     ) : incomingPending && rel ? (
-                      <div className="flex shrink-0 items-center gap-1">
+                      <div className="flex shrink-0 items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => acceptFriend(rel.id)}
-                          className="rounded-full bg-[#C93638] px-2.5 py-1 text-xs font-semibold text-[#FAF7F2]"
+                          className="cursor-pointer rounded-lg bg-[#D1410C] px-3 py-1.5 text-xs font-semibold text-white"
                         >
                           Accept
                         </button>
                         <button
                           type="button"
                           onClick={() => declineFriend(rel.id)}
-                          className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-2.5 py-1 text-xs font-semibold text-[#2A1512]"
+                          className="cursor-pointer rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#3A3247]"
                         >
                           Decline
                         </button>
                       </div>
                     ) : outgoingPending ? (
-                      <span className="shrink-0 rounded-full bg-[#FFDE96]/70 px-2.5 py-1 text-xs font-semibold text-[#2A1512]">
+                      <span className="shrink-0 rounded-md bg-[#FFF8E6] px-2.5 py-1 text-xs font-semibold text-[#7A4F01]">
                         Request Sent
                       </span>
                     ) : (
@@ -383,7 +504,7 @@ export default function SocialPage() {
                               : (res.error ?? "Could not send request."),
                           });
                         }}
-                        className="shrink-0 rounded-full bg-[#FA855A]/75 px-3 py-1 text-xs font-semibold text-[#2A1512] hover:bg-[#FA855A]"
+                        className="shrink-0 cursor-pointer rounded-lg bg-[#F8F7FA] px-3 py-1.5 text-xs font-semibold text-[#1E0A3C] transition-colors hover:bg-[#FFF0EB] hover:text-[#D1410C]"
                       >
                         Add Friend
                       </button>
@@ -393,383 +514,410 @@ export default function SocialPage() {
               })}
             </div>
 
-            <h3 className="mt-6 font-serif text-lg font-semibold text-[#2A1512]">
-              What Friends Shared With You
-            </h3>
-            {visibleFriendActivity.length === 0 ? (
-              <p className="mt-2 rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] p-3 text-xs text-[#5E433D]">
-                No friend-visible pins yet. Switch visibility to Friends on any event to share.
-              </p>
-            ) : (
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {visibleFriendActivity.map((ue) => {
-                  const ev = eventMap.get(ue.event_id);
-                  const who = userMap.get(ue.user_id);
-                  if (!ev || !who) return null;
-                  return (
-                    <button
-                      key={`${ue.user_id}-${ue.event_id}`}
-                      type="button"
-                      onClick={() => openEventModal(ev)}
-                      className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-3.5 text-left transition-colors hover:border-[#C93638]"
-                    >
-                      <p className="text-xs font-semibold text-[#C93638]">
-                        {who.name} · {ue.signed_up ? "Signed Up" : ue.starred ? "Starred" : "Bookmarked"}
-                      </p>
-                      <p className="mt-0.5 font-serif text-sm font-semibold text-[#2A1512]">{ev.title}</p>
-                      <p className="text-xs text-[#5E433D]">{ev.location}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+            {/* What Friends Shared With You */}
+            <div className="mt-8 border-t border-[#EEEDF2] pt-6">
+              <h3 className="font-display text-base font-bold text-[#1E0A3C]">
+                What Friends Shared With You
+              </h3>
+              {visibleFriendActivity.length === 0 ? (
+                <p className="mt-2.5 rounded-xl bg-[#F8F7FA] p-4 text-xs text-[#585163]">
+                  No friend-visible pins yet. Switch visibility to Friends on any saved event in My Stuff to share.
+                </p>
+              ) : (
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {visibleFriendActivity.map((ue) => {
+                    const ev = eventMap.get(ue.event_id);
+                    const who = userMap.get(ue.user_id);
+                    if (!ev || !who) return null;
+                    return (
+                      <button
+                        key={`${ue.user_id}-${ue.event_id}`}
+                        type="button"
+                        onClick={() => openEventModal(ev)}
+                        className="editorial-card cursor-pointer p-3.5 text-left"
+                      >
+                        <p className="text-[11px] font-semibold text-[#D1410C]">
+                          {who.name} · {ue.signed_up ? "Signed Up" : ue.starred ? "Starred" : "Bookmarked"}
+                        </p>
+                        <p className="font-display mt-0.5 text-sm font-bold text-[#1E0A3C]">{ev.title}</p>
+                        <p className="text-xs text-[#585163]">{ev.location}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </section>
 
-          {/* Shared Group Boards */}
-          <section className="editorial-panel p-6 sm:p-7">
-            <h2 className="font-serif text-2xl font-semibold text-[#2A1512]">
-              Shared Group Boards
+          {/* Event Groups (replaces separate boards; any member can add/delete events) */}
+          <section className="border-t border-[#EEEDF2] pt-8">
+            <h2 className="font-display text-xl font-bold text-[#1E0A3C]">
+              {es ? "Grupos de Eventos" : "Event Groups"}
             </h2>
+            <p className="mt-1 text-xs text-[#585163]">
+              {es
+                ? "Crea un grupo con tus amigos para guardar y gestionar eventos juntos. Cualquier miembro puede agregar o quitar eventos."
+                : "Create a group with your friends to collect and plan events together. Any member in a group can add or remove events."}
+            </p>
 
-            {/* Create Group + Choose who to share it with */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 if (newGroupName.trim()) {
                   addGroup(
                     newGroupName.trim(),
-                    "Local Pasco & Hillsborough event crew.",
+                    "Shared Tampa Bay event group.",
                     groupInviteIds,
                   );
                   setNewGroupName("");
                   setGroupInviteIds([]);
                 }
               }}
-              className="mt-4 rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4"
+              className="mt-4 rounded-xl bg-[#F8F7FA] p-4"
             >
               <div className="flex flex-wrap items-center gap-2">
                 <label htmlFor="new-group-input" className="visually-hidden">
-                  New group name
+                  New event group name
                 </label>
                 <input
                   id="new-group-input"
                   type="text"
                   value={newGroupName}
                   onChange={(e) => setNewGroupName(e.target.value)}
-                  placeholder="Create a new group (e.g. Weekend Crew)..."
-                  className="flex-1 min-w-[180px] rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-3.5 py-1.5 text-xs text-[#2A1512]"
+                  placeholder="Create an event group (e.g. Weekend Crew)..."
+                  className="h-10 min-w-[180px] flex-1 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3.5 text-xs text-[#1E0A3C]"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#C93638] px-3.5 py-1.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#b02c2e]"
+                  className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-lg bg-[#D1410C] px-4 text-xs font-semibold text-white hover:bg-[#B8380A]"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Create Group</span>
                 </button>
               </div>
               <div className="mt-3">
-                <p className="text-[11px] font-semibold text-[#5E433D]">
-                  Share this group with:
+                <p className="text-[11px] font-semibold text-[#585163]">
+                  Add friends to this group:
                 </p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {otherNeighbors.map((neighbor) => {
-                    const checked = groupInviteIds.includes(neighbor.id);
-                    return (
-                      <button
-                        key={neighbor.id}
-                        type="button"
-                        onClick={() => toggleInviteMember(neighbor.id)}
-                        aria-pressed={checked}
-                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors ${
-                          checked
-                            ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
-                            : "border-[#D6C9B8] bg-[#FFFFFF] text-[#2A1512]"
-                        }`}
-                      >
-                        {checked ? "✓ " : "+ "}
-                        {neighbor.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </form>
-
-            <div className="mt-3 flex flex-wrap gap-2">
-              {groups.map((g) => (
-                <div
-                  key={g.id}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FFDE96]/55 px-3 py-1 text-xs font-semibold text-[#2A1512]"
-                >
-                  <span>
-                    {g.name} ({g.member_ids.length} members)
-                  </span>
-                  {g.created_by === activeUser.id && (
-                    <button
-                      type="button"
-                      onClick={() => removeGroup(g.id)}
-                      aria-label={`Delete group ${g.name}`}
-                      title={`Delete ${g.name}`}
-                      className="rounded-full p-0.5 text-[#5E433D] hover:bg-[#FFFFFF] hover:text-[#C93638]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const targetGroup = selectedGroupId || groups[0]?.id;
-                if (newBoardName.trim() && targetGroup) {
-                  addBoard(targetGroup, newBoardName.trim(), "Shared event board");
-                  setNewBoardName("");
-                }
-              }}
-              className="mt-4 flex flex-wrap gap-2"
-            >
-              <label htmlFor="board-group-select" className="visually-hidden">
-                Select group for new board
-              </label>
-              <select
-                id="board-group-select"
-                value={selectedGroupId || groups[0]?.id || ""}
-                onChange={(e) => setSelectedGroupId(e.target.value)}
-                className="rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1.5 text-xs font-semibold text-[#2A1512]"
-              >
-                {groups.map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.name}
-                  </option>
-                ))}
-              </select>
-              <label htmlFor="new-board-input" className="visually-hidden">
-                New board name
-              </label>
-              <input
-                id="new-board-input"
-                type="text"
-                value={newBoardName}
-                onChange={(e) => setNewBoardName(e.target.value)}
-                placeholder="Create a new shared board..."
-                className="min-w-[180px] flex-1 rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-1.5 text-xs text-[#2A1512]"
-              />
-              <button
-                type="submit"
-                className="rounded-full bg-[#C93638] px-4 py-1.5 text-xs font-semibold text-[#FAF7F2]"
-              >
-                Create Board
-              </button>
-            </form>
-
-            <div className="mt-5 space-y-4">
-              {boards.map((board) => {
-                const ownerId = board.created_by ?? groupMap.get(board.group_id)?.created_by;
-                const isBoardOwner = ownerId === activeUser.id;
-                return (
-                <div
-                  key={board.id}
-                  className="rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h3 className="font-serif text-lg font-semibold text-[#2A1512]">{board.name}</h3>
-                      <p className="text-xs text-[#5E433D]">{board.description}</p>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <select
-                        aria-label={`Select event to add to ${board.name}`}
-                        value={boardPinEventId[board.id] ?? events[0]?.id ?? ""}
-                        onChange={(e) =>
-                          setBoardPinEventId((prev) => ({ ...prev, [board.id]: e.target.value }))
-                        }
-                        className="max-w-[180px] rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#2A1512]"
-                      >
-                        {events.slice(0, 15).map((ev) => (
-                          <option key={ev.id} value={ev.id}>
-                            {ev.title}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const targetId = boardPinEventId[board.id] ?? events[0]?.id;
-                          if (targetId) pinToBoard(board.id, targetId);
-                        }}
-                        className="rounded-full bg-[#C93638] px-3 py-1 text-xs font-semibold text-[#FAF7F2]"
-                      >
-                        Pin
-                      </button>
-                      {isBoardOwner && (
-                        <button
-                          type="button"
-                          onClick={() => removeBoard(board.id)}
-                          aria-label={`Delete board ${board.name}`}
-                          title={`Delete ${board.name}`}
-                          className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] p-1.5 text-[#5E433D] hover:border-[#C93638] hover:text-[#C93638]"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                    {board.items.map((item) => {
-                      const ev = eventMap.get(item.event_id);
-                      if (!ev) return null;
+                {acceptedFriends.length === 0 ? (
+                  <p className="mt-1 text-xs text-[#716B7A]">
+                    Add and accept friends above to invite them to an event group.
+                  </p>
+                ) : (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {acceptedFriends.map((friend) => {
+                      const checked = groupInviteIds.includes(friend.id);
                       return (
                         <button
-                          key={item.event_id}
+                          key={friend.id}
                           type="button"
-                          onClick={() => openEventModal(ev)}
-                          className="rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] p-3 text-left transition-colors hover:border-[#C93638]"
+                          onClick={() => toggleInviteMember(friend.id)}
+                          aria-pressed={checked}
+                          className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                            checked
+                              ? "bg-[#1E0A3C] text-white"
+                              : "bg-[#FFFFFF] text-[#3A3247] hover:bg-[#EEEDF2]"
+                          }`}
                         >
-                          <p className="font-serif text-sm font-semibold text-[#2A1512]">{ev.title}</p>
-                          <p className="mt-0.5 text-xs text-[#5E433D]">
-                            {ev.location} · {ev.price_label}
-                          </p>
-                          {item.note && (
-                            <p className="mt-1 text-xs italic text-[#5E433D]">&ldquo;{item.note}&rdquo;</p>
-                          )}
+                          {checked ? "✓ " : "+ "}
+                          {friend.name}
                         </button>
                       );
                     })}
                   </div>
-                </div>
+                )}
+              </div>
+            </form>
+
+            {/* Event Groups List */}
+            <div className="mt-5 space-y-4">
+              {groups.map((grp) => {
+                const isMember = grp.member_ids.includes(activeUser.id) || grp.created_by === activeUser.id;
+                const isGroupOwner = grp.created_by === activeUser.id;
+                const groupEvents = eventsByGroupId.get(grp.id) ?? [];
+
+                return (
+                  <div key={grp.id} className="rounded-xl bg-[#F8F7FA] p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h3 className="font-display text-base font-bold text-[#1E0A3C]">{grp.name}</h3>
+                          <span className="rounded-md bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#585163]">
+                            {grp.member_ids.length} {grp.member_ids.length === 1 ? "member" : "members"}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-xs text-[#585163]">{grp.description}</p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {isMember && (
+                          <>
+                            <select
+                              aria-label={`Select event to add to ${grp.name}`}
+                              value={groupAddEventId[grp.id] ?? events[0]?.id ?? ""}
+                              onChange={(e) =>
+                                setGroupAddEventId((prev) => ({ ...prev, [grp.id]: e.target.value }))
+                              }
+                              className="h-8 max-w-[185px] cursor-pointer rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#1E0A3C]"
+                            >
+                              {events.slice(0, 20).map((ev) => (
+                                <option key={ev.id} value={ev.id}>
+                                  {ev.title}
+                                </option>
+                              ))}
+                            </select>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const targetId = groupAddEventId[grp.id] ?? events[0]?.id;
+                                if (targetId) addEventToGroup(grp.id, targetId);
+                              }}
+                              className="h-8 cursor-pointer rounded-lg bg-[#D1410C] px-3 text-xs font-semibold text-white hover:bg-[#B8380A]"
+                            >
+                              Add Event
+                            </button>
+                          </>
+                        )}
+
+                        {isGroupOwner && (
+                          <button
+                            type="button"
+                            onClick={() => removeGroup(grp.id)}
+                            aria-label={`Delete group ${grp.name}`}
+                            title={`Delete ${grp.name}`}
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#FFFFFF] text-[#585163] hover:text-[#C93638]"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {groupEvents.length === 0 ? (
+                      <p className="mt-3 rounded-lg bg-[#FFFFFF] px-3 py-2.5 text-xs text-[#716B7A]">
+                        No events added to this group yet. Any group member can add an event above.
+                      </p>
+                    ) : (
+                      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        {groupEvents.map((item) => {
+                          const ev = eventMap.get(item.event_id);
+                          if (!ev) return null;
+                          return (
+                            <div
+                              key={item.event_id}
+                              className="flex items-start justify-between gap-2 rounded-lg bg-[#FFFFFF] p-3 shadow-2xs transition-shadow hover:shadow-sm"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => openEventModal(ev)}
+                                className="min-w-0 flex-1 cursor-pointer text-left"
+                              >
+                                <p className="font-display truncate text-sm font-bold text-[#1E0A3C] hover:text-[#D1410C]">
+                                  {ev.title}
+                                </p>
+                                <p className="mt-0.5 truncate text-xs text-[#585163]">
+                                  {ev.location} · {ev.price_label}
+                                </p>
+                                {item.note && (
+                                  <p className="mt-1 text-xs italic text-[#716B7A]">&ldquo;{item.note}&rdquo;</p>
+                                )}
+                              </button>
+                              {isMember && (
+                                <button
+                                  type="button"
+                                  onClick={() => removeEventFromGroup(grp.id, ev.id)}
+                                  aria-label={`Remove ${ev.title} from ${grp.name}`}
+                                  title="Remove event from group"
+                                  className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#716B7A] hover:bg-[#FEF2F2] hover:text-[#C93638]"
+                                >
+                                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
           </section>
         </div>
 
-        {/* Direct Messages */}
-        <section className="editorial-panel flex flex-col p-6 sm:p-7 lg:col-span-5">
-          <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#2A1512]">
-            <MessageCircle className="h-5 w-5 text-[#C93638]" aria-hidden="true" />
-            <span>{es ? "Mensajes Directos" : "Direct Messages"}</span>
-          </h2>
-          <p className="mt-1 text-xs text-[#5E433D]">
-            {es
-              ? "Mensajería en tiempo real con tarjetas de eventos compartidas."
-              : "Supabase Realtime messaging with inline shared event cards."}
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Choose neighbor conversation">
-            {otherNeighbors.map((peer) => {
-              const active = activeChatPeerId === peer.id;
-              return (
-                <button
-                  key={peer.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedFriendId(peer.id)}
-                  className={`rounded-full border px-3.5 py-1 text-xs font-semibold ${
-                    active
-                      ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
-                      : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512]"
-                  }`}
-                >
-                  {peer.name}
-                </button>
-              );
-            })}
+        {/* Right Column: Crisp Split-Pane Direct Messages (Friends Only, Sorted by Recent, Searchable) */}
+        <section className="flex flex-col border-t border-[#EEEDF2] pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div>
+            <h2 className="font-display flex items-center gap-2 text-xl font-bold text-[#1E0A3C]">
+              <MessageCircle className="h-5 w-5 text-[#D1410C]" aria-hidden="true" />
+              <span>{es ? "Conversaciones" : "Conversations"}</span>
+            </h2>
+            <p className="mt-0.5 text-xs text-[#585163]">
+              {es
+                ? "Solo amigos confirmados, ordenados por mensaje más reciente."
+                : "Friends only, sorted by most recent message."}
+            </p>
           </div>
 
-          <div
-            ref={dmScrollRef}
-            className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-2xl border border-[#E6DDD1] bg-[#FAF7F2] p-4 max-h-[420px]"
-          >
-            {threadMessages.length === 0 ? (
-              <p className="text-xs text-[#5E433D]">
-                Say hello and share a local event pin!
+          {/* Search Bar for Friended Conversations */}
+          <div className="relative mt-3">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#716B7A]"
+              aria-hidden="true"
+            />
+            <label htmlFor="dm-friend-search" className="visually-hidden">
+              Search friend conversations
+            </label>
+            <input
+              id="dm-friend-search"
+              type="search"
+              value={dmSearchQuery}
+              onChange={(e) => setDmSearchQuery(e.target.value)}
+              placeholder={es ? "Buscar conversaciones..." : "Search friend conversations..."}
+              className="h-9 w-full rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] pl-8 pr-3 text-xs text-[#1E0A3C] placeholder:text-[#716B7A]"
+            />
+          </div>
+
+          {/* Conversation Selector Tabs (Sorted by Most Recent Message) */}
+          {sortedFriendedConversations.length === 0 ? (
+            <div className="mt-4 rounded-xl bg-[#F8F7FA] p-6 text-center">
+              <p className="text-xs font-medium text-[#585163]">
+                {acceptedFriends.length === 0
+                  ? "No friends connected yet. Add and accept friends on the left to start messaging."
+                  : "No friend conversations match your search."}
               </p>
-            ) : (
-              threadMessages.map((msg) => {
-                const isMine = msg.from_user === activeUser.id;
-                const sharedEv = msg.shared_event_id ? eventMap.get(msg.shared_event_id) : null;
-                return (
-                  <div
-                    key={msg.id}
-                    className={`flex flex-col ${isMine ? "items-end" : "items-start"}`}
-                  >
-                    <div
-                      className={`max-w-[88%] rounded-2xl border p-3 text-sm ${
-                        isMine
-                          ? "border-[#FFDE96] bg-[#FFDE96]/45"
-                          : "border-[#E6DDD1] bg-[#FFFFFF]"
+            </div>
+          ) : (
+            <>
+              <div
+                className="mt-3 flex gap-4 overflow-x-auto border-b border-[#EEEDF2]"
+                role="group"
+                aria-label="Choose friend conversation"
+              >
+                {sortedFriendedConversations.map(({ peer, latestTs }) => {
+                  const active = activeChatPeerId === peer.id;
+                  return (
+                    <button
+                      key={peer.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setSelectedFriendId(peer.id)}
+                      className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap border-b-2 pb-2.5 text-xs transition-colors ${
+                        active
+                          ? "border-[#D1410C] font-bold text-[#1E0A3C]"
+                          : "border-transparent font-medium text-[#585163] hover:text-[#1E0A3C]"
                       }`}
                     >
-                      <p className="text-[#2A1512]">{msg.text}</p>
-                      {sharedEv && (
-                        <button
-                          type="button"
-                          onClick={() => openEventModal(sharedEv)}
-                          className="mt-2.5 block w-full rounded-xl border border-[#E6DDD1] bg-[#FFFFFF] p-2.5 text-left hover:border-[#C93638]"
-                        >
-                          <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase text-[#C93638]">
-                            <Calendar className="h-3 w-3" aria-hidden="true" />
-                            <span>Shared Sunroom Pin</span>
-                          </p>
-                          <p className="mt-0.5 font-serif text-sm font-semibold text-[#2A1512]">
-                            {sharedEv.title}
-                          </p>
-                          <p className="text-xs text-[#5E433D]">
-                            {sharedEv.location} · {sharedEv.price_label}
-                          </p>
-                        </button>
+                      <span>{peer.name}</span>
+                      {latestTs > 0 && (
+                        <span className="text-[10px] font-normal text-[#716B7A]">
+                          {new Date(latestTs).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                          })}
+                        </span>
                       )}
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
+                    </button>
+                  );
+                })}
+              </div>
 
-          <form onSubmit={handleSendDM} className="mt-4 space-y-2.5">
-            <div>
-              <label htmlFor="dm-attach-event" className="visually-hidden">
-                Attach an event card to message
-              </label>
-              <select
-                id="dm-attach-event"
-                value={sharedEventId}
-                onChange={(e) => setSharedEventId(e.target.value)}
-                className="w-full rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-3 py-1.5 text-xs font-medium text-[#2A1512]"
+              {/* #F8F7FA Message Thread Container */}
+              <div
+                ref={dmScrollRef}
+                className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-xl bg-[#F8F7FA] p-4 max-h-[440px] min-h-[280px]"
               >
-                <option value="">Optional: Attach a local event card...</option>
-                {events.slice(0, 20).map((ev) => (
-                  <option key={ev.id} value={ev.id}>
-                    {ev.title} ({ev.county})
-                  </option>
-                ))}
-              </select>
-            </div>
+                {threadMessages.length === 0 ? (
+                  <p className="text-xs text-[#716B7A]">
+                    Say hello and share a local event pin!
+                  </p>
+                ) : (
+                  threadMessages.map((msg) => {
+                    const isMine = msg.from_user === activeUser.id;
+                    const sharedEv = msg.shared_event_id ? eventMap.get(msg.shared_event_id) : null;
+                    return (
+                      <div
+                        key={msg.id}
+                        className={`flex flex-col ${isMine ? "items-end" : "items-start"}`}
+                      >
+                        <div
+                          className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm shadow-2xs ${
+                            isMine
+                              ? "bg-[#1E0A3C] text-white"
+                              : "bg-[#FFFFFF] text-[#3A3247]"
+                          }`}
+                        >
+                          <p>{msg.text}</p>
+                          {sharedEv && (
+                            <button
+                              type="button"
+                              onClick={() => openEventModal(sharedEv)}
+                              className="mt-2.5 block w-full cursor-pointer rounded-lg bg-[#FFFFFF] p-2.5 text-left text-[#1E0A3C] shadow-xs hover:ring-1 hover:ring-[#D1410C]"
+                            >
+                              <p className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-[#D1410C]">
+                                <Calendar className="h-3 w-3" aria-hidden="true" />
+                                <span>Shared Sunroom Event</span>
+                              </p>
+                              <p className="font-display mt-0.5 text-sm font-bold text-[#1E0A3C]">
+                                {sharedEv.title}
+                              </p>
+                              <p className="text-xs text-[#585163]">
+                                {sharedEv.location} · {sharedEv.price_label}
+                              </p>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
 
-            <div className="flex gap-2">
-              <label htmlFor="dm-message-input" className="visually-hidden">
-                Write a direct message
-              </label>
-              <input
-                id="dm-message-input"
-                type="text"
-                value={dmText}
-                onChange={(e) => setDmText(e.target.value)}
-                placeholder="Write a message..."
-                className="min-w-0 flex-1 rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-4 py-2 text-sm text-[#2A1512]"
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#C93638] px-4 py-2 text-sm font-semibold text-[#FAF7F2]"
-              >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                <span>Send</span>
-              </button>
-            </div>
-          </form>
+              {/* Unified Bottom Composer Bar */}
+              <form onSubmit={handleSendDM} className="mt-3 space-y-2 rounded-xl border border-[#EEEDF2] bg-[#FFFFFF] p-3">
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4 shrink-0 text-[#716B7A]" aria-hidden="true" />
+                  <label htmlFor="dm-attach-event" className="visually-hidden">
+                    Attach an event card to message
+                  </label>
+                  <select
+                    id="dm-attach-event"
+                    value={sharedEventId}
+                    onChange={(e) => setSharedEventId(e.target.value)}
+                    className="w-full cursor-pointer bg-transparent text-xs font-medium text-[#585163] focus:outline-none"
+                  >
+                    <option value="">Attach a local event...</option>
+                    {events.slice(0, 20).map((ev) => (
+                      <option key={ev.id} value={ev.id}>
+                        {ev.title} ({ev.county})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex gap-2 border-t border-[#EEEDF2] pt-2">
+                  <label htmlFor="dm-message-input" className="visually-hidden">
+                    Write a direct message
+                  </label>
+                  <input
+                    id="dm-message-input"
+                    type="text"
+                    value={dmText}
+                    onChange={(e) => setDmText(e.target.value)}
+                    placeholder="Write a message..."
+                    className="h-10 min-w-0 flex-1 rounded-lg bg-[#F8F7FA] px-3.5 text-sm text-[#1E0A3C] placeholder:text-[#716B7A] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#D1410C]"
+                  />
+                  <button
+                    type="submit"
+                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg bg-[#D1410C] px-4 text-xs font-semibold text-white hover:bg-[#B8380A]"
+                  >
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Send</span>
+                  </button>
+                </div>
+              </form>
+            </>
+          )}
         </section>
       </div>
     </div>

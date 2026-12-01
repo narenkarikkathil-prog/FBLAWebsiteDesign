@@ -122,7 +122,7 @@ export function OnboardingModal() {
 
   return (
     <dialog ref={dialogRef} aria-labelledby="onboarding-title" className="w-full">
-      <div className="mx-auto max-h-[86dvh] w-full max-w-xl overflow-y-auto rounded-[24px] border border-[#E6DDD1] bg-[#FFFFFF] p-6 text-[#2A1512] shadow-2xl sm:p-8">
+      <div className="mx-auto max-h-[86dvh] w-full max-w-xl overflow-y-auto rounded-[24px] border border-[#EEEDF2] bg-[#FFFFFF] p-6 text-[#1E0A3C] shadow-2xl sm:p-8">
         {morphingToSun ? (
           <div className="relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden py-8 text-center">
             <div className="relative flex h-44 w-full items-center justify-center">
@@ -159,21 +159,21 @@ export function OnboardingModal() {
               </motion.div>
             </div>
 
-            <h2 id="onboarding-title" className="mt-2 font-serif text-2xl font-semibold text-[#C93638]">
+            <h2 id="onboarding-title" className="mt-2 font-display text-2xl font-semibold text-[#D1410C]">
               Warming up your Sunroom...
             </h2>
-            <p className="mt-1 text-sm text-[#5E433D]">
+            <p className="mt-1 text-sm text-[#585163]">
               Sorting your Pasco &amp; Hillsborough feed to your preferences.
             </p>
           </div>
         ) : (
           <>
-            <div className="flex items-start justify-between gap-4 border-b border-[#EFE8DC] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#EEEDF2] pb-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#C93638]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#D1410C]">
                   Step {step} of 4 · Personalize
                 </p>
-                <h1 id="onboarding-title" className="mt-1 font-serif text-2xl font-semibold text-[#2A1512]">
+                <h1 id="onboarding-title" className="mt-1 font-display text-2xl font-semibold text-[#1E0A3C]">
                   {step === 1 && "Which age group fits you?"}
                   {step === 2 && "Pick what lights up your week"}
                   {step === 3 && "Any favorite hobbies?"}
@@ -185,7 +185,7 @@ export function OnboardingModal() {
                 type="button"
                 onClick={() => setOnboardingOpen(false)}
                 aria-label="Close personalization"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D2D0D7] bg-[#F8F7FA] text-[#1E0A3C] hover:bg-[#EEEDF2]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -193,8 +193,8 @@ export function OnboardingModal() {
 
             {step === 1 && (
               <div className="mt-5 space-y-4">
-                <p className="rounded-xl border border-[#E6DDD1] bg-[#FAF7F2] p-3 text-xs text-[#5E433D]">
-                  <strong className="text-[#2A1512]">Optional:</strong> Used only to bring age-relevant programs like teen clubs or seniors (60+) socials near the top.
+                <p className="rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] p-3 text-xs text-[#585163]">
+                  <strong className="text-[#1E0A3C]">Optional:</strong> Used only to bring age-relevant programs like teen clubs or seniors (60+) socials near the top.
                 </p>
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {AGE_RANGES.map((opt) => {
@@ -207,12 +207,12 @@ export function OnboardingModal() {
                         onClick={() => setAgeRange(opt.value)}
                         className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-colors ${
                           active
-                            ? "border-[#C93638] bg-[#FFDE96]/45 text-[#2A1512]"
-                            : "border-[#E6DDD1] bg-[#FAF7F2] text-[#2A1512] hover:bg-[#F3EDE4]"
+                            ? "border-[#D1410C] bg-[#FFDE96]/45 text-[#1E0A3C]"
+                            : "border-[#EEEDF2] bg-[#F8F7FA] text-[#1E0A3C] hover:bg-[#EEEDF2]"
                         }`}
                       >
                         <span>{opt.label}</span>
-                        {active && <Check className="h-4 w-4 text-[#C93638]" aria-hidden="true" />}
+                        {active && <Check className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />}
                       </button>
                     );
                   })}
@@ -222,7 +222,7 @@ export function OnboardingModal() {
 
             {step === 2 && (
               <div className="mt-5 space-y-4">
-                <p className="text-sm text-[#5E433D]">
+                <p className="text-sm text-[#585163]">
                   Selected categories guide how your community listings are ranked.
                 </p>
                 <div className="grid gap-2.5 sm:grid-cols-2">
@@ -236,19 +236,19 @@ export function OnboardingModal() {
                         onClick={() => toggleInterest(cat.key)}
                         className={`rounded-2xl border p-3.5 text-left transition-colors ${
                           selected
-                            ? "border-[#C93638] bg-[#FFDE96]/35"
-                            : "border-[#E6DDD1] bg-[#FAF7F2] hover:bg-[#F3EDE4]"
+                            ? "border-[#D1410C] bg-[#FFDE96]/35"
+                            : "border-[#EEEDF2] bg-[#F8F7FA] hover:bg-[#EEEDF2]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-serif text-base font-semibold text-[#2A1512]">{cat.label}</span>
+                          <span className="font-display text-base font-semibold text-[#1E0A3C]">{cat.label}</span>
                           <span
                             className="h-3.5 w-3.5 rounded-full"
                             style={{ backgroundColor: cat.blobColor }}
                             aria-hidden="true"
                           />
                         </div>
-                        <p className="mt-1 text-xs text-[#5E433D]">{cat.description}</p>
+                        <p className="mt-1 text-xs text-[#585163]">{cat.description}</p>
                       </button>
                     );
                   })}
@@ -258,7 +258,7 @@ export function OnboardingModal() {
 
             {step === 3 && (
               <div className="mt-5 space-y-4">
-                <p className="text-sm text-[#5E433D]">
+                <p className="text-sm text-[#585163]">
                   Optional: Pick hobbies or add your own to surface matching workshops.
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -272,8 +272,8 @@ export function OnboardingModal() {
                         onClick={() => toggleHobby(h)}
                         className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
                           selected
-                            ? "border-[#C93638] bg-[#C93638] text-[#FAF7F2]"
-                            : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512]"
+                            ? "border-[#D1410C] bg-[#D1410C] text-[#F8F7FA]"
+                            : "border-[#D2D0D7] bg-[#F8F7FA] text-[#1E0A3C]"
                         }`}
                       >
                         {h}
@@ -301,11 +301,11 @@ export function OnboardingModal() {
                     value={customHobby}
                     onChange={(e) => setCustomHobby(e.target.value)}
                     placeholder="Add another hobby (e.g., Astronomy)..."
-                    className="flex-1 rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2 text-sm text-[#2A1512]"
+                    className="flex-1 rounded-full border border-[#D2D0D7] bg-[#F8F7FA] px-4 py-2 text-sm text-[#1E0A3C]"
                   />
                   <button
                     type="submit"
-                    className="rounded-full border border-[#D6C9B8] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#2A1512] hover:border-[#C93638]"
+                    className="rounded-full border border-[#D2D0D7] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#1E0A3C] hover:border-[#D1410C]"
                   >
                     Add
                   </button>
@@ -316,10 +316,10 @@ export function OnboardingModal() {
             {step === 4 && (
               <div className="mt-5 space-y-5">
                 <div>
-                  <h2 className="font-serif text-base font-semibold text-[#2A1512]">
-                    I am a... <span className="text-xs font-normal text-[#5E433D]">(Optional)</span>
+                  <h2 className="font-display text-base font-semibold text-[#1E0A3C]">
+                    I am a... <span className="text-xs font-normal text-[#585163]">(Optional)</span>
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#5E433D]">
+                  <p className="mt-0.5 text-xs text-[#585163]">
                     Helps organize student volunteer opportunities, parent outings, or seniors (60+) meetups.
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -333,8 +333,8 @@ export function OnboardingModal() {
                           onClick={() => toggleMulti(chip.value, audienceTags, setAudienceTags)}
                           className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
                             selected
-                              ? "border-[#2A1512] bg-[#FFDE96] text-[#2A1512]"
-                              : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512]"
+                              ? "border-[#1E0A3C] bg-[#FFDE96] text-[#1E0A3C]"
+                              : "border-[#D2D0D7] bg-[#F8F7FA] text-[#1E0A3C]"
                           }`}
                         >
                           {chip.label}
@@ -345,10 +345,10 @@ export function OnboardingModal() {
                 </div>
 
                 <div>
-                  <h2 className="font-serif text-base font-semibold text-[#2A1512]">
-                    Accessibility needs <span className="text-xs font-normal text-[#5E433D]">(Optional)</span>
+                  <h2 className="font-display text-base font-semibold text-[#1E0A3C]">
+                    Accessibility needs <span className="text-xs font-normal text-[#585163]">(Optional)</span>
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#5E433D]">
+                  <p className="mt-0.5 text-xs text-[#585163]">
                     Surfaces venues with wheelchair access, ASL/captions, sensory-friendly hours, or large print.
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -362,8 +362,8 @@ export function OnboardingModal() {
                           onClick={() => toggleMulti(chip.value, accessNeeds, setAccessNeeds)}
                           className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
                             selected
-                              ? "border-[#2A1512] bg-[#62C4DA]/45 text-[#2A1512]"
-                              : "border-[#D6C9B8] bg-[#FAF7F2] text-[#2A1512]"
+                              ? "border-[#1E0A3C] bg-[#62C4DA]/45 text-[#1E0A3C]"
+                              : "border-[#D2D0D7] bg-[#F8F7FA] text-[#1E0A3C]"
                           }`}
                         >
                           {chip.label}
@@ -375,12 +375,12 @@ export function OnboardingModal() {
               </div>
             )}
 
-            <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#EFE8DC] pt-4">
+            <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#EEEDF2] pt-4">
               {step > 1 ? (
                 <button
                   type="button"
                   onClick={() => setStep((s) => s - 1)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D6C9B8] bg-[#FAF7F2] px-4 py-2 text-sm font-semibold text-[#2A1512]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D2D0D7] bg-[#F8F7FA] px-4 py-2 text-sm font-semibold text-[#1E0A3C]"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Back</span>
@@ -389,7 +389,7 @@ export function OnboardingModal() {
                 <button
                   type="button"
                   onClick={() => setOnboardingOpen(false)}
-                  className="text-xs font-semibold text-[#5E433D] underline"
+                  className="text-xs font-semibold text-[#585163] underline"
                 >
                   Skip for now
                 </button>
@@ -399,7 +399,7 @@ export function OnboardingModal() {
                 <button
                   type="button"
                   onClick={() => setStep((s) => s + 1)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#C93638] px-5 py-2 text-sm font-semibold text-[#FAF7F2]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#D1410C] px-5 py-2 text-sm font-semibold text-[#F8F7FA]"
                 >
                   <span>Next</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -408,7 +408,7 @@ export function OnboardingModal() {
                 <button
                   type="button"
                   onClick={handleFinish}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#C93638] px-6 py-2 text-sm font-semibold text-[#FAF7F2]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#D1410C] px-6 py-2 text-sm font-semibold text-[#F8F7FA]"
                 >
                   <span>Light up my Sunroom</span>
                 </button>

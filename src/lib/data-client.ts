@@ -15,6 +15,7 @@ import type {
 } from "@/types/sunroom";
 import snapshotData from "@/data/events.snapshot.json";
 import {
+  ADMIN_ACCOUNT,
   DEMO_ACCOUNTS,
   DEMO_BOARDS,
   DEMO_FRIENDSHIPS,
@@ -156,12 +157,59 @@ export function setSessionLoggedOut(loggedOut: boolean) {
   safeWrite(LS_KEYS.loggedOut, loggedOut);
 }
 
+export function normalizeUsername(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9_]/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 24);
+}
+
+export async function checkUsernameAvailability(
+  raw: string,
+): Promise<{ available: boolean; normalized: string; reason?: string }> {
+  const normalized = normalizeUsername(raw);
+  if (normalized.length < 3) {
+    return { available: false, normalized, reason: "Username must be at least 3 characters." };
+  }
+
+  const allLocal = [...DEMO_ACCOUNTS, ...getRegisteredAccounts()];
+  if (
+    allLocal.some(
+      (acc) =>
+        acc.username.toLowerCase() === normalized ||
+        (acc.user.username ?? "").toLowerCase() === normalized,
+    )
+  ) {
+    return { available: false, normalized };
+  }
+
+  try {
+    const res = await fetch(`/api/users/lookup?q=${encodeURIComponent(normalized)}`);
+    if (res.ok) {
+      const json = (await res.json()) as { user?: { username?: string } | null };
+      if (json.user) {
+        return { available: false, normalized };
+      }
+    }
+  } catch {
+    // Offline fallback uses local check
+  }
+
+  return { available: true, normalized };
+}
+
 export function registerAccount(input: {
   name: string;
   email: string;
   password: string;
+  username?: string;
+  bio?: string;
   age_range?: string;
   interests?: UserProfile["interests"];
+  audience_tags?: string[];
+  access_needs?: string[];
 }): { ok: boolean; user?: UserProfile; error?: string } {
   const cleanName = input.name.trim();
   const cleanEmail = input.email.trim().toLowerCase();
@@ -182,8 +230,23 @@ export function registerAccount(input: {
       .split("@")[0]
       .replace(/[^a-z0-9_]/g, "_")
       .slice(0, 18) || "neighbor";
-  const username = `${slugBase}_${Math.floor(100 + Math.random() * 900)}`;
-  const palette = ["#FFDE96", "#62C4DA", "#FA855A", "#C93638"];
+  const requestedUsername = input.username ? normalizeUsername(input.username) : "";
+  const username =
+    requestedUsername.length >= 3
+      ? requestedUsername
+      : `${slugBase}_${Math.floor(100 + Math.random() * 900)}`;
+
+  if (
+    allExisting.some(
+      (acc) =>
+        acc.username.toLowerCase() === username ||
+        (acc.user.username ?? "").toLowerCase() === username,
+    )
+  ) {
+    return { ok: false, error: "That username is already taken. Please choose another." };
+  }
+
+  const palette = ["#FFDE96", "#62C4DA", "#FA855A", "#D95D24"];
   const avatarColor = palette[cleanName.length % palette.length];
 
   const newUser: UserProfile = {
@@ -191,13 +254,19 @@ export function registerAccount(input: {
     name: cleanName,
     username,
     email: cleanEmail,
-    bio: "New Sunroom neighbor in Pasco & Hillsborough.",
+    bio: input.bio?.trim() || "New Sunroom neighbor in Pasco & Hillsborough.",
     avatar_color: avatarColor,
     age_range: input.age_range || "prefer_not_to_say",
     interests: input.interests && input.interests.length > 0 ? input.interests : ["food", "music"],
     hobbies: [],
-    audience_tags: ["prefer_not_to_say"],
-    access_needs: ["prefer_not_to_say"],
+    audience_tags:
+      input.audience_tags && input.audience_tags.length > 0
+        ? input.audience_tags
+        : ["prefer_not_to_say"],
+    access_needs:
+      input.access_needs && input.access_needs.length > 0
+        ? input.access_needs
+        : ["prefer_not_to_say"],
     onboarding_completed: true,
   };
 
@@ -215,7 +284,7 @@ export function registerAccount(input: {
 
 export function authenticateDemoAccount(identifier: string, password: string): UserProfile | null {
   const clean = identifier.trim().toLowerCase();
-  const allAccounts = [...DEMO_ACCOUNTS, ...getRegisteredAccounts()];
+  const allAccounts = [ADMIN_ACCOUNT, ...DEMO_ACCOUNTS, ...getRegisteredAccounts()];
   const match = allAccounts.find(
     (acc) =>
       (acc.username.toLowerCase() === clean ||
@@ -812,6 +881,24 @@ export function addEventToBoard(boardId: string, eventId: string, userId: string
   return next;
 }
 
+export function removeEventFromBoard(boardId: string, eventId: string): EventBoard[] {
+  const current = getBoards();
+  const next = current.map((board) => {
+    if (board.id !== boardId) return board;
+    return {
+      ...board,
+      items: board.items.filter((it) => it.event_id !== eventId),
+    };
+  });
+  safeWrite(LS_KEYS.boards, next);
+
+  const sb = getSupabaseClient();
+  if (sb && isUuid(boardId)) {
+    void sb.from("board_items").delete().eq("board_id", boardId).eq("event_id", eventId);
+  }
+  return next;
+}
+
 export function getMessages(): DirectMessage[] {
   return safeRead<DirectMessage[]>(LS_KEYS.messages, DEMO_MESSAGES);
 }
@@ -908,8 +995,12 @@ export async function registerAccountAsync(input: {
   name: string;
   email: string;
   password: string;
+  username?: string;
+  bio?: string;
   age_range?: string;
   interests?: UserProfile["interests"];
+  audience_tags?: string[];
+  access_needs?: string[];
 }): Promise<{ ok: boolean; user?: UserProfile; error?: string; needsEmailConfirm?: boolean }> {
   const cleanName = input.name.trim();
   const cleanEmail = input.email.trim().toLowerCase();
@@ -930,11 +1021,24 @@ export async function registerAccountAsync(input: {
       .split("@")[0]
       .replace(/[^a-z0-9_]/g, "_")
       .slice(0, 18) || "neighbor";
-  const username = `${slugBase}_${Math.floor(100 + Math.random() * 900)}`;
-  const palette = ["#FFDE96", "#62C4DA", "#FA855A", "#C93638"];
+  const requestedUsername = input.username ? normalizeUsername(input.username) : "";
+  const username =
+    requestedUsername.length >= 3
+      ? requestedUsername
+      : `${slugBase}_${Math.floor(100 + Math.random() * 900)}`;
+  const palette = ["#FFDE96", "#62C4DA", "#FA855A", "#D95D24"];
   const avatarColor = palette[cleanName.length % palette.length];
   const interests: UserProfile["interests"] =
     input.interests && input.interests.length > 0 ? input.interests : ["food", "music"];
+  const audienceTags =
+    input.audience_tags && input.audience_tags.length > 0
+      ? input.audience_tags
+      : ["prefer_not_to_say"];
+  const accessNeeds =
+    input.access_needs && input.access_needs.length > 0
+      ? input.access_needs
+      : ["prefer_not_to_say"];
+  const cleanBio = input.bio?.trim() || "New Sunroom neighbor in Tampa Bay.";
 
   const { data, error } = await sb.auth.signUp({
     email: cleanEmail,
@@ -962,13 +1066,13 @@ export async function registerAccountAsync(input: {
     name: cleanName,
     username,
     email: cleanEmail,
-    bio: "New Sunroom neighbor in Tampa Bay.",
+    bio: cleanBio,
     avatar_color: avatarColor,
     age_range: input.age_range || "prefer_not_to_say",
     interests,
     hobbies: [],
-    audience_tags: ["prefer_not_to_say"],
-    access_needs: ["prefer_not_to_say"],
+    audience_tags: audienceTags,
+    access_needs: accessNeeds,
     onboarding_completed: true,
   };
 
@@ -1008,6 +1112,16 @@ export async function authenticateAccountAsync(
   const clean = identifier.trim().toLowerCase();
   if (!clean || !password) {
     return { ok: false, error: "Please enter your email/username and password." };
+  }
+
+  if (
+    (clean === ADMIN_ACCOUNT.username.toLowerCase() ||
+      clean === (ADMIN_ACCOUNT.user.email ?? "").toLowerCase()) &&
+    password === ADMIN_ACCOUNT.password
+  ) {
+    safeWrite(LS_KEYS.loggedOut, false);
+    safeWrite(LS_KEYS.activeUser, ADMIN_ACCOUNT.user);
+    return { ok: true, user: ADMIN_ACCOUNT.user };
   }
 
   const sb = getSupabaseClient();
