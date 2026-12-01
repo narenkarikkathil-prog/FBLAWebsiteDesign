@@ -382,12 +382,57 @@ export function authenticateDemoAccount(identifier: string, password: string): U
   return match.user;
 }
 
+const USER_AVATARS_LS_KEY = "sunroom_user_avatars_v1";
+
+export interface SavedAvatarPrefs {
+  avatar_preset?: string;
+  avatar_url?: string;
+}
+
+export function getSavedAvatarPrefs(userId: string): SavedAvatarPrefs {
+  const map = safeRead<Record<string, SavedAvatarPrefs>>(USER_AVATARS_LS_KEY, {});
+  return map[userId] ?? {};
+}
+
+export function saveUserAvatarPrefs(userId: string, prefs: SavedAvatarPrefs): void {
+  const map = safeRead<Record<string, SavedAvatarPrefs>>(USER_AVATARS_LS_KEY, {});
+  if (!prefs.avatar_preset && !prefs.avatar_url) {
+    delete map[userId];
+  } else {
+    map[userId] = {
+      avatar_preset: prefs.avatar_preset,
+      avatar_url: prefs.avatar_url,
+    };
+  }
+  safeWrite(USER_AVATARS_LS_KEY, map);
+}
+
+export function withSavedAvatar(user: UserProfile): UserProfile {
+  const saved = getSavedAvatarPrefs(user.id);
+  if (!saved.avatar_preset && !saved.avatar_url) return user;
+  return {
+    ...user,
+    avatar_preset: saved.avatar_preset ?? user.avatar_preset,
+    avatar_url: saved.avatar_url ?? user.avatar_url,
+  };
+}
+
 export function getActiveUser(): UserProfile {
-  return safeRead<UserProfile>(LS_KEYS.activeUser, GUEST_PROFILE);
+  return withSavedAvatar(safeRead<UserProfile>(LS_KEYS.activeUser, GUEST_PROFILE));
 }
 
 export function saveActiveUser(user: UserProfile): UserProfile {
+  saveUserAvatarPrefs(user.id, {
+    avatar_preset: user.avatar_preset,
+    avatar_url: user.avatar_url,
+  });
   safeWrite(LS_KEYS.activeUser, user);
+  const registered = safeRead<StoredAccountRecord[]>(LS_KEYS.registeredAccounts, []);
+  const idx = registered.findIndex((r) => r.user.id === user.id);
+  if (idx >= 0) {
+    registered[idx] = { ...registered[idx], user };
+    safeWrite(LS_KEYS.registeredAccounts, registered);
+  }
   const sb = getSupabaseClient();
   if (sb) {
     void sb.from("users").upsert({

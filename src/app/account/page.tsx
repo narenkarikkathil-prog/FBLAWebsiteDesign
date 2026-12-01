@@ -76,26 +76,44 @@ export default function AccountPage() {
 
   async function handleAvatarUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
+      const rawUrl = String(reader.result ?? "");
+      if (!rawUrl) return;
       const img = new Image();
       img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const size = 192;
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        const minSide = Math.min(img.width, img.height);
-        const sx = (img.width - minSide) / 2;
-        const sy = (img.height - minSide) / 2;
-        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-        updateProfile({ avatar_url: dataUrl, avatar_preset: undefined });
+        try {
+          const canvas = document.createElement("canvas");
+          const size = 192;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            updateProfile({ avatar_url: rawUrl, avatar_preset: undefined });
+            setAvatarPickerOpen(false);
+            return;
+          }
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          updateProfile({ avatar_url: dataUrl, avatar_preset: undefined });
+          setAvatarPickerOpen(false);
+          setSavedNotice(true);
+          setTimeout(() => setSavedNotice(false), 2500);
+        } catch {
+          updateProfile({ avatar_url: rawUrl, avatar_preset: undefined });
+          setAvatarPickerOpen(false);
+        }
+      };
+      img.onerror = () => {
+        updateProfile({ avatar_url: rawUrl, avatar_preset: undefined });
         setAvatarPickerOpen(false);
       };
-      img.src = String(reader.result);
+      img.src = rawUrl;
     };
     reader.readAsDataURL(file);
   }
@@ -485,11 +503,6 @@ export default function AccountPage() {
               <span className="text-xs font-semibold text-[#585163]">
                 @{activeUser.username ?? "neighbor"}
               </span>
-              {activeUser.username === "fbla_judge" && (
-                <span className="rounded-full bg-[#FFF0EB] px-2.5 py-0.5 text-[11px] font-semibold text-[#D1410C]">
-                  {es ? "Modo juez" : "Judge mode"}
-                </span>
-              )}
             </div>
             <h1 className="font-display truncate text-2xl font-extrabold tracking-[-0.02em] text-[#1E0A3C] sm:text-3xl">
               {activeUser.name}

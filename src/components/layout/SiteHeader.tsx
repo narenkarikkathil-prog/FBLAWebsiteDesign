@@ -631,11 +631,6 @@ export function SiteHeader() {
 
           {/* Account Button (desktop) */}
           <div className="hidden items-center gap-1.5 xl:inline-flex">
-            {isAuthenticated && activeUser.username === "fbla_judge" && (
-              <span className="rounded-full bg-[#FFF0EB] px-2.5 py-0.5 text-[11px] font-semibold text-[#D1410C]">
-                {es ? "Modo juez" : "Judge mode"}
-              </span>
-            )}
             <Link
               href="/account"
               aria-current={pathname === "/account" ? "page" : undefined}

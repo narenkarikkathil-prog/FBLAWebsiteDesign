@@ -60,6 +60,7 @@ import {
   registerAccountAsync,
   removeEventFromBoard,
   saveActiveUser,
+  withSavedAvatar,
   sendFriendRequestByEmail,
   sendFriendRequestByEmailAsync,
   sendFriendRequestById,
@@ -580,12 +581,14 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     if (!res.ok || !res.user) {
       return { ok: false, error: res.error ?? "Invalid email/username or password." };
     }
+    const hydratedUser = withSavedAvatar(res.user);
+    saveActiveUser(hydratedUser);
     setIsAuthenticated(true);
-    setActiveUser(res.user);
-    setDismissedAlerts(getDismissedAlerts(res.user.id));
-    setUserNotifications(getUserNotifications(res.user.id));
-    void loadSupabaseUsers().then((users) => setDemoUsers(users));
-    void loadRemoteSocialState(res.user.id).then((social) => {
+    setActiveUser(hydratedUser);
+    setDismissedAlerts(getDismissedAlerts(hydratedUser.id));
+    setUserNotifications(getUserNotifications(hydratedUser.id));
+    void loadSupabaseUsers().then((users) => setDemoUsers(users.map(withSavedAvatar)));
+    void loadRemoteSocialState(hydratedUser.id).then((social) => {
       applyRemoteSocial(social);
     });
     return { ok: true };
