@@ -12,9 +12,10 @@ import { ServiceCard } from "@/components/services/ServiceCard";
 import { SERVICE_CATEGORY_META } from "@/lib/i18n";
 import { SunroomIntroPage } from "@/components/intro/SunroomIntroPage";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { getTimeOfDayGreeting } from "@/lib/time";
+import { getTimeOfDayGreeting, normalizeTampaBayDate, TAMPA_BAY_TIMEZONE } from "@/lib/time";
 
 type DiscoverTab = "all" | "for_you" | "today" | "weekend" | "services";
+type SortOption = "relevance" | "date_asc" | "time_asc" | "price_asc";
 
 export default function HomePage() {
   const {
@@ -40,6 +41,7 @@ export default function HomePage() {
   const [selectedServiceCategory, setSelectedServiceCategory] = useState<ServiceCategory | "all">("all");
   const [freeOnly, setFreeOnly] = useState(false);
   const [accessibleOnly, setAccessibleOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<SortOption>("relevance");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(16);
@@ -62,7 +64,7 @@ export default function HomePage() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [activeTab, selectedCategory, globalCountyFilter, freeOnly, accessibleOnly, globalSearchQuery]);
+  }, [activeTab, selectedCategory, globalCountyFilter, freeOnly, accessibleOnly, sortBy, globalSearchQuery]);
 
   useEffect(() => {
     if (!filtersOpen) return;
@@ -127,13 +129,46 @@ export default function HomePage() {
       })
       .map((ev) => computeEventScore(ev, activeUser, getFriendsGoingCount(ev.id), starredCategories))
       .filter((scored) => (activeTab === "for_you" ? scored.score >= 0.45 : true))
-      .sort((a, b) => b.score - a.score);
+      .sort((a, b) => {
+        if (sortBy === "date_asc") {
+          const ta = normalizeTampaBayDate(a.event.start_time)?.getTime() ?? 0;
+          const tb = normalizeTampaBayDate(b.event.start_time)?.getTime() ?? 0;
+          return ta - tb;
+        }
+        if (sortBy === "time_asc") {
+          const getMinutes = (iso: string) => {
+            const d = normalizeTampaBayDate(iso);
+            if (!d) return 0;
+            const parts = new Intl.DateTimeFormat("en-US", {
+              timeZone: TAMPA_BAY_TIMEZONE,
+              hour: "numeric",
+              minute: "2-digit",
+              hour12: false,
+            })
+              .format(d)
+              .split(":");
+            return (Number(parts[0]) % 24) * 60 + Number(parts[1] ?? 0);
+          };
+          const diff = getMinutes(a.event.start_time) - getMinutes(b.event.start_time);
+          if (diff !== 0) return diff;
+          return (
+            (normalizeTampaBayDate(a.event.start_time)?.getTime() ?? 0) -
+            (normalizeTampaBayDate(b.event.start_time)?.getTime() ?? 0)
+          );
+        }
+        if (sortBy === "price_asc") {
+          if (a.event.price !== b.event.price) return a.event.price - b.event.price;
+          return b.score - a.score;
+        }
+        return b.score - a.score;
+      });
   }, [
     events,
     selectedCategory,
     globalCountyFilter,
     freeOnly,
     accessibleOnly,
+    sortBy,
     globalSearchQuery,
     activeTab,
     activeUser,
@@ -177,6 +212,7 @@ export default function HomePage() {
   const activePopoverCount =
     (globalCountyFilter !== "all" ? 1 : 0) +
     (feedMode === "events" && freeOnly ? 1 : 0) +
+    (feedMode === "events" && sortBy !== "relevance" ? 1 : 0) +
     (accessibleOnly ? 1 : 0);
 
   return (
@@ -397,6 +433,25 @@ export default function HomePage() {
                   </div>
 
                   {feedMode === "events" && (
+                    <div>
+                      <label htmlFor="discover-sort-filter" className="block font-semibold text-[#1E0A3C]">
+                        {es ? "Ordenar por" : "Sort by"}
+                      </label>
+                      <select
+                        id="discover-sort-filter"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value as SortOption)}
+                        className="mt-1.5 w-full min-h-[38px] cursor-pointer rounded-xl border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-0 text-xs font-medium text-[#1E0A3C]"
+                      >
+                        <option value="relevance">{es ? "Mejor coincidencia" : "Best match"}</option>
+                        <option value="date_asc">{es ? "Fecha (más próximos)" : "Date (soonest first)"}</option>
+                        <option value="time_asc">{es ? "Hora del día (más temprano)" : "Time of day (earliest)"}</option>
+                        <option value="price_asc">{es ? "Precio (gratis primero)" : "Price (free & lowest)"}</option>
+                      </select>
+                    </div>
+                  )}
+
+                  {feedMode === "events" && (
                     <label className="flex min-h-[38px] cursor-pointer items-center justify-between rounded-xl bg-[#F8F7FA] px-3 py-2">
                       <span className="font-semibold text-[#1E0A3C]">{t("freeOnly")}</span>
                       <input
@@ -425,6 +480,7 @@ export default function HomePage() {
                         setGlobalCountyFilter("all");
                         setFreeOnly(false);
                         setAccessibleOnly(false);
+                        setSortBy("relevance");
                       }}
                       className="w-full min-h-[36px] cursor-pointer rounded-full bg-[#FFF0EB] px-3 text-xs font-semibold text-[#D1410C] hover:bg-[#FFDE96]/50"
                     >
