@@ -1155,6 +1155,27 @@ export async function sendMessage(
   return next;
 }
 
+export function getActiveUserIds(user: Pick<UserProfile, "id" | "username">): Set<string> {
+  const ids = new Set<string>([user.id]);
+  const demo = DEMO_ACCOUNTS.find(
+    (a) => a.username.toLowerCase() === (user.username ?? "").toLowerCase(),
+  );
+  if (demo) ids.add(demo.user.id);
+  return ids;
+}
+
+export function filterGroupsForUser(
+  groups: CommunityGroup[],
+  user: Pick<UserProfile, "id" | "username">,
+): CommunityGroup[] {
+  const activeUserIds = getActiveUserIds(user);
+  return groups.filter(
+    (g) =>
+      activeUserIds.has(g.created_by) ||
+      g.member_ids.some((id) => activeUserIds.has(id)),
+  );
+}
+
 export function countVisibleFriendsGoing(
   eventId: string,
   viewerId: string,

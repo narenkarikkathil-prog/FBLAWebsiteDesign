@@ -887,7 +887,25 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
     (groupId: string, eventId: string, note?: string) => {
       const existingBoard = boards.find((b) => b.group_id === groupId);
       if (existingBoard) {
-        setBoards(addEventToBoard(existingBoard.id, eventId, activeUser.id, note));
+        const next = addEventToBoard(existingBoard.id, eventId, activeUser.id, note);
+        const hasPinnedItem = next.some(
+          (b) => b.id === existingBoard.id && b.items.some((it) => it.event_id === eventId),
+        );
+        if (hasPinnedItem) {
+          setBoards(next);
+        } else {
+          const now = new Date().toISOString();
+          setBoards((prev) =>
+            prev.map((b) =>
+              b.id === existingBoard.id && !b.items.some((it) => it.event_id === eventId)
+                ? {
+                    ...b,
+                    items: [...b.items, { event_id: eventId, added_by: activeUser.id, note, created_at: now }],
+                  }
+                : b,
+            ),
+          );
+        }
         return;
       }
       const grp = groups.find((g) => g.id === groupId);

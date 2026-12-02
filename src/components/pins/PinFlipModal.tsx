@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
+import { filterGroupsForUser } from "@/lib/data-client";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { getCategoryLabel } from "@/lib/constants";
 import { trackMetric } from "@/lib/analytics";
@@ -59,6 +60,11 @@ export function PinFlipModal() {
     [demoUsers, friendships, activeUser.id],
   );
 
+  const myGroups = useMemo(
+    () => filterGroupsForUser(groups, activeUser),
+    [groups, activeUser],
+  );
+
   const [clickedSignup, setClickedSignup] = useState(false);
   const [selectedBoardId, setSelectedBoardId] = useState("");
   const [selectedFriendId, setSelectedFriendId] = useState("");
@@ -73,7 +79,10 @@ export function PinFlipModal() {
       triggerRef.current = document.activeElement as HTMLElement | null;
       setClickedSignup(false);
       setActionToast(null);
-      setSelectedBoardId((prev) => prev || (groups[0]?.id ?? ""));
+      const firstGroup = myGroups[0]?.id ?? "";
+      setSelectedBoardId((prev) =>
+        myGroups.some((g) => g.id === prev) ? prev : firstGroup,
+      );
       const firstFriend = acceptedFriends[0]?.id ?? "";
       setSelectedFriendId((prev) =>
         acceptedFriends.some((f) => f.id === prev) ? prev : firstFriend,
@@ -435,7 +444,7 @@ export function PinFlipModal() {
 
                   {/* Clean Add to Group & Send to Friend rows */}
                   <div className="grid gap-2.5 sm:grid-cols-2">
-                    {groups.length > 0 && (
+                    {myGroups.length > 0 && (
                       <div className="flex items-center gap-1.5 rounded-full bg-[#F8F7FA] p-1 pl-3.5">
                         <select
                           aria-label="Choose an event group"
@@ -443,7 +452,7 @@ export function PinFlipModal() {
                           onChange={(e) => setSelectedBoardId(e.target.value)}
                           className="h-8 min-w-0 flex-1 cursor-pointer bg-transparent py-0 text-xs font-medium text-[#1E0A3C] focus:outline-none"
                         >
-                          {groups.map((g) => (
+                          {myGroups.map((g) => (
                             <option key={g.id} value={g.id}>
                               {g.name}
                             </option>

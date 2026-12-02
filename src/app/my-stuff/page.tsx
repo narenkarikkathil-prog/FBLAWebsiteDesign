@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Bookmark, CalendarPlus, ExternalLink, Lock, Printer, Star } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
+import { filterGroupsForUser } from "@/lib/data-client";
 import type { CommunityEvent, EventVisibility } from "@/types/sunroom";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { trackMetric } from "@/lib/analytics";
@@ -34,6 +35,11 @@ export default function MyStuffPage() {
     t,
   } = useSunroom();
   const es = locale === "es";
+
+  const myGroups = useMemo(
+    () => filterGroupsForUser(groups, activeUser),
+    [groups, activeUser],
+  );
 
   const [tab, setTab] = useState<StuffTab>("signed_up");
   const [confirmPromptId, setConfirmPromptId] = useState<string | null>(null);
@@ -438,9 +444,9 @@ export default function MyStuffPage() {
                         >
                           <option value="private">Private</option>
                           <option value="friends">Friends</option>
-                          {groups.length > 0 && (
+                          {myGroups.length > 0 && (
                             <optgroup label="Share to Board">
-                              {groups.map((g) => (
+                              {myGroups.map((g) => (
                                 <option key={g.id} value={`group:${g.id}`}>
                                   {g.name}
                                 </option>

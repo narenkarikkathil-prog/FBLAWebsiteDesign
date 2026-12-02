@@ -7,6 +7,7 @@ import {
   createBoard,
   declineFriendRequest,
   deleteBoard,
+  filterGroupsForUser,
   filterVisibleUserEventsForViewer,
   getUserNotifications,
   sendFriendRequestById,
@@ -123,6 +124,16 @@ describe("Privacy & Visibility Filtering", () => {
     expect(ids).toContain("e-grp");
     expect(ids).not.toContain("e-priv");
     expect(ids).not.toContain("e-pend");
+  });
+
+  it("only returns groups the user created or belongs to", () => {
+    const sampleGroups: CommunityGroup[] = [
+      { id: "g-member", name: "Member Group", description: "", created_by: "other", member_ids: ["viewer"] },
+      { id: "g-creator", name: "Creator Group", description: "", created_by: "viewer", member_ids: [] },
+      { id: "g-other", name: "Not In Group", description: "", created_by: "other", member_ids: ["friend1"] },
+    ];
+    const filtered = filterGroupsForUser(sampleGroups, { id: "viewer", username: "someone" });
+    expect(filtered.map((g) => g.id)).toEqual(["g-member", "g-creator"]);
   });
 });
 

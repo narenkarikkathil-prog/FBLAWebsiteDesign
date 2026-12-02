@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
-import { DEMO_ACCOUNTS } from "@/data/demo-seed";
+import { filterGroupsForUser, getActiveUserIds } from "@/lib/data-client";
 import { UserAvatar } from "@/components/brand/UserAvatar";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { EventChooserModal } from "@/components/pins/EventChooserModal";
@@ -94,23 +94,14 @@ export default function GroupsPage() {
   const [chooserOpen, setChooserOpen] = useState(false);
   const [pinNote, setPinNote] = useState("");
 
-  const activeUserIds = useMemo(() => {
-    const ids = new Set<string>([activeUser.id]);
-    const demo = DEMO_ACCOUNTS.find(
-      (a) => a.username.toLowerCase() === (activeUser.username ?? "").toLowerCase(),
-    );
-    if (demo) ids.add(demo.user.id);
-    return ids;
-  }, [activeUser.id, activeUser.username]);
+  const activeUserIds = useMemo(
+    () => getActiveUserIds(activeUser),
+    [activeUser],
+  );
 
   const myGroups = useMemo(
-    () =>
-      groups.filter(
-        (g) =>
-          activeUserIds.has(g.created_by) ||
-          g.member_ids.some((id) => activeUserIds.has(id)),
-      ),
-    [groups, activeUserIds],
+    () => filterGroupsForUser(groups, activeUser),
+    [groups, activeUser],
   );
 
   const activeGroup = useMemo(
@@ -565,10 +556,6 @@ export default function GroupsPage() {
         onClose={() => setChooserOpen(false)}
         onSelect={(ev) => {
           setSelectedEventToAdd(ev.id);
-          if (activeGroup) {
-            addEventToGroup(activeGroup.id, ev.id, pinNote.trim() || undefined);
-            setPinNote("");
-          }
         }}
         title={es ? "Elegir evento para el grupo" : "Choose an event to pin"}
       />
