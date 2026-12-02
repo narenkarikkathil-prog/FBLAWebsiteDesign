@@ -157,8 +157,14 @@ export async function loadEvents(): Promise<{
     if (error || !data || data.length === 0) {
       return { events: snapshot.events, mode: "offline_snapshot", syncedAt: snapshot.syncedAt };
     }
+    const byId = new Map<string, CommunityEvent>();
+    for (const ev of snapshot.events) byId.set(ev.id, ev);
+    for (const ev of data as CommunityEvent[]) byId.set(ev.id, ev);
+    const merged = Array.from(byId.values()).sort(
+      (a, b) => new Date(a.start_time).getTime() - new Date(b.start_time).getTime(),
+    );
     return {
-      events: data as CommunityEvent[],
+      events: merged,
       mode: "supabase",
       syncedAt: new Date().toISOString(),
     };
