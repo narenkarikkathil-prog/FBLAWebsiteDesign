@@ -237,10 +237,7 @@ export default function AccountPage() {
           >
             {/* Left Column: Clean Editorial Sign-In Form */}
             <section className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#D95D24]">
-                {es ? "Bienvenido de Nuevo" : "Welcome Back"}
-              </p>
-              <h1 className="font-display mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#172623] sm:text-4xl">
+              <h1 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[#1E0A3C] sm:text-4xl">
                 {es ? "Iniciar sesión en Sunroom" : "Sign in to Sunroom"}
               </h1>
               <p className="mt-2 text-sm text-[#585163]">
@@ -265,7 +262,7 @@ export default function AccountPage() {
                     enterKeyHint="next"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder={es ? "tu@ejemplo.com o usuario" : "you@example.com or username"}
+                    placeholder="fbla_judge"
                     className="mt-1.5 h-12 w-full rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-4 text-sm text-[#172623] placeholder:text-[#716B7A] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
                   />
                 </div>
@@ -284,7 +281,7 @@ export default function AccountPage() {
                       enterKeyHint="done"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder={es ? "Ingresa tu contraseña" : "Enter password"}
+                      placeholder="SunroomJudge2026!"
                       className="h-12 w-full rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] pl-4 pr-11 text-sm text-[#172623] placeholder:text-[#716B7A] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
                     />
                     <button
@@ -374,7 +371,7 @@ export default function AccountPage() {
                   type="button"
                   disabled={signingInDemo === judgeAccount.username}
                   onClick={() => void handleDemoSignIn(judgeAccount.username, judgeAccount.password)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl bg-[#FFF0EB]/80 p-4 text-left transition-colors hover:bg-[#FFF0EB] disabled:opacity-60"
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 border-[#D1410C] bg-[#FFF0EB] p-4 text-left shadow-[0_4px_14px_rgba(209,65,12,0.12)] transition-all hover:bg-[#FFDE96]/45 disabled:opacity-60"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <UserAvatar
@@ -384,15 +381,15 @@ export default function AccountPage() {
                       size="md"
                     />
                     <div className="min-w-0">
-                      <p className="font-display text-sm font-bold text-[#1E0A3C]">
+                      <p className="font-display text-base font-extrabold text-[#1E0A3C]">
                         {judgeAccount.user.name}
                       </p>
-                      <p className="text-xs text-[#585163]">
+                      <p className="text-xs font-medium text-[#3A3247]">
                         {es ? "Cuenta recomendada · amigos, chats y grupos" : "Recommended · friends, chats & groups"}
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#1E0A3C] px-3.5 py-1.5 text-xs font-semibold text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#D1410C] px-4 py-2 text-xs font-bold text-white shadow-xs">
                     <span>
                       {signingInDemo === judgeAccount.username
                         ? es
