@@ -178,7 +178,7 @@ export function getRegisteredAccounts(): StoredAccountRecord[] {
 export function getAllUsers(): UserProfile[] {
   const registered = getRegisteredAccounts().map((a) => a.user);
   const seen = new Set(DEMO_USERS.map((u) => u.id));
-  return [...DEMO_USERS, ...registered.filter((u) => !seen.has(u.id))];
+  return [...DEMO_USERS, ...registered.filter((u) => !seen.has(u.id))].map(withSavedAvatar);
 }
 
 export function isSessionLoggedOut(): boolean {
@@ -389,26 +389,33 @@ export interface SavedAvatarPrefs {
   avatar_url?: string;
 }
 
-export function getSavedAvatarPrefs(userId: string): SavedAvatarPrefs {
+export function getSavedAvatarPrefs(userId: string, username?: string): SavedAvatarPrefs {
   const map = safeRead<Record<string, SavedAvatarPrefs>>(USER_AVATARS_LS_KEY, {});
-  return map[userId] ?? {};
+  return map[userId] ?? (username ? map[`u:${username.toLowerCase()}`] : undefined) ?? {};
 }
 
-export function saveUserAvatarPrefs(userId: string, prefs: SavedAvatarPrefs): void {
+export function saveUserAvatarPrefs(
+  userId: string,
+  prefs: SavedAvatarPrefs,
+  username?: string,
+): void {
   const map = safeRead<Record<string, SavedAvatarPrefs>>(USER_AVATARS_LS_KEY, {});
-  if (!prefs.avatar_preset && !prefs.avatar_url) {
-    delete map[userId];
-  } else {
-    map[userId] = {
-      avatar_preset: prefs.avatar_preset,
-      avatar_url: prefs.avatar_url,
-    };
+  const keys = [userId, ...(username ? [`u:${username.toLowerCase()}`] : [])];
+  for (const k of keys) {
+    if (!prefs.avatar_preset && !prefs.avatar_url) {
+      delete map[k];
+    } else {
+      map[k] = {
+        avatar_preset: prefs.avatar_preset,
+        avatar_url: prefs.avatar_url,
+      };
+    }
   }
   safeWrite(USER_AVATARS_LS_KEY, map);
 }
 
 export function withSavedAvatar(user: UserProfile): UserProfile {
-  const saved = getSavedAvatarPrefs(user.id);
+  const saved = getSavedAvatarPrefs(user.id, user.username);
   if (!saved.avatar_preset && !saved.avatar_url) return user;
   return {
     ...user,
@@ -422,10 +429,14 @@ export function getActiveUser(): UserProfile {
 }
 
 export function saveActiveUser(user: UserProfile): UserProfile {
-  saveUserAvatarPrefs(user.id, {
-    avatar_preset: user.avatar_preset,
-    avatar_url: user.avatar_url,
-  });
+  saveUserAvatarPrefs(
+    user.id,
+    {
+      avatar_preset: user.avatar_preset,
+      avatar_url: user.avatar_url,
+    },
+    user.username,
+  );
   safeWrite(LS_KEYS.activeUser, user);
   const registered = safeRead<StoredAccountRecord[]>(LS_KEYS.registeredAccounts, []);
   const idx = registered.findIndex((r) => r.user.id === user.id);
@@ -1445,7 +1456,7 @@ export async function loadSupabaseUsers(): Promise<UserProfile[]> {
     const byKey = new Map<string, UserProfile>();
     for (const u of [...DEMO_USERS, ...remoteUsers]) {
       const key = u.email ? `email:${u.email.toLowerCase()}` : `id:${u.id}`;
-      byKey.set(key, u);
+      byKey.set(key, withSavedAvatar(u));
     }
     return Array.from(byKey.values());
   }
@@ -1454,7 +1465,7 @@ export async function loadSupabaseUsers(): Promise<UserProfile[]> {
   const byKey = new Map<string, UserProfile>();
   for (const u of local) {
     const key = u.email ? `email:${u.email.toLowerCase()}` : `id:${u.id}`;
-    byKey.set(key, u);
+    byKey.set(key, withSavedAvatar(u));
   }
   return Array.from(byKey.values());
 }

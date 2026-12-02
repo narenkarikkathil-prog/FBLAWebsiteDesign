@@ -423,7 +423,14 @@ export default function SocialPage() {
                       roundedClass="rounded-t-2xl"
                     />
                     <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF]/95 py-0.5 pl-1 pr-2.5 text-[11px] font-semibold text-[#1E0A3C] shadow-xs">
-                      <UserAvatar name={who.name} userId={who.id} size="xs" />
+                      <UserAvatar
+                        name={who.name}
+                        userId={who.id}
+                        username={who.username}
+                        avatarPreset={who.avatar_preset}
+                        avatarUrl={who.avatar_url}
+                        size="xs"
+                      />
                       <span>{who.name.split(" ")[0]}</span>
                     </span>
                   </div>
@@ -506,7 +513,14 @@ export default function SocialPage() {
                         active ? "bg-[#FFF0EB]/80" : "hover:bg-[#F8F7FA]"
                       }`}
                     >
-                      <UserAvatar name={peer.name} userId={peer.id} size="md" />
+                      <UserAvatar
+                        name={peer.name}
+                        userId={peer.id}
+                        username={peer.username}
+                        avatarPreset={peer.avatar_preset}
+                        avatarUrl={peer.avatar_url}
+                        size="md"
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="truncate text-sm font-bold text-[#1E0A3C]">
@@ -552,7 +566,14 @@ export default function SocialPage() {
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
-                  <UserAvatar name={activeChatPeer.name} userId={activeChatPeer.id} size="sm" />
+                  <UserAvatar
+                    name={activeChatPeer.name}
+                    userId={activeChatPeer.id}
+                    username={activeChatPeer.username}
+                    avatarPreset={activeChatPeer.avatar_preset}
+                    avatarUrl={activeChatPeer.avatar_url}
+                    size="sm"
+                  />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-[#1E0A3C]">{activeChatPeer.name}</p>
                     <p className="truncate text-xs text-[#585163]">
@@ -704,7 +725,14 @@ export default function SocialPage() {
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FFFFFF] px-3.5 py-2.5"
                   >
                     <div className="flex items-center gap-2.5">
-                      <UserAvatar name={sender?.name ?? "Neighbor"} userId={sender?.id} size="sm" />
+                      <UserAvatar
+                        name={sender?.name ?? "Neighbor"}
+                        userId={sender?.id}
+                        username={sender?.username}
+                        avatarPreset={sender?.avatar_preset}
+                        avatarUrl={sender?.avatar_url}
+                        size="sm"
+                      />
                       <p className="text-xs font-semibold text-[#1E0A3C]">
                         {sender?.name ?? (es ? "Un vecino" : "A neighbor")}{" "}
                         {es ? "quiere conectar" : "wants to connect"}
@@ -761,7 +789,14 @@ export default function SocialPage() {
               return (
                 <div key={neighbor.id} className="flex items-center justify-between gap-3 py-3.5">
                   <div className="flex min-w-0 items-center gap-3">
-                    <UserAvatar name={neighbor.name} userId={neighbor.id} size="md" />
+                    <UserAvatar
+                      name={neighbor.name}
+                      userId={neighbor.id}
+                      username={neighbor.username}
+                      avatarPreset={neighbor.avatar_preset}
+                      avatarUrl={neighbor.avatar_url}
+                      size="md"
+                    />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-[#1E0A3C]">{neighbor.name}</p>
                       <p className="truncate text-xs text-[#585163]">

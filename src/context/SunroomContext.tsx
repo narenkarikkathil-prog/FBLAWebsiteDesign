@@ -563,6 +563,13 @@ export function SunroomProvider({ children }: { children: React.ReactNode }) {
   const updateProfile = useCallback((patch: Partial<UserProfile>) => {
     setActiveUser((prev) => {
       const next = saveActiveUser({ ...prev, ...patch });
+      setDemoUsers((users) =>
+        users.map((u) =>
+          u.id === next.id || (u.username && next.username && u.username === next.username)
+            ? { ...u, ...patch }
+            : u,
+        ),
+      );
       return next;
     });
   }, []);
