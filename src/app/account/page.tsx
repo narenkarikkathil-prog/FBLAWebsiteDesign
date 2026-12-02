@@ -356,111 +356,94 @@ export default function AccountPage() {
               </form>
             </section>
 
-            {/* Right Column: Clean FBLA Judge Note + 5 Interconnected Accounts */}
+            {/* Right Column: Minimal Demo Account Switcher */}
             <aside className="space-y-4 lg:col-span-6">
+              <div>
+                <h2 className="font-display text-sm font-bold text-[#1E0A3C]">
+                  {es ? "Cuentas de prueba" : "Try a demo account"}
+                </h2>
+                <p className="mt-0.5 text-xs text-[#585163]">
+                  {es
+                    ? "Entra en un clic para probar chats, grupos y eventos."
+                    : "Sign in with one click to explore chats, groups, and saved pins."}
+                </p>
+              </div>
+
               {judgeAccount && (
-                <div className="rounded-2xl border border-[#F5D0BC] bg-[#FFF8F4] p-5 sm:p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#D95D24] text-white">
-                        <Award className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#D95D24]">
-                          {es ? "Nota para Jueces de FBLA" : "Note for FBLA Judges"}
-                        </p>
-                        <h2 className="font-display text-base font-bold text-[#1E0A3C]">
-                          {es ? `Cuenta Recomendada: @${judgeAccount.username}` : `Recommended Account: @${judgeAccount.username}`}
-                        </h2>
-                      </div>
+                <button
+                  type="button"
+                  disabled={signingInDemo === judgeAccount.username}
+                  onClick={() => void handleDemoSignIn(judgeAccount.username, judgeAccount.password)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl bg-[#FFF0EB]/80 p-4 text-left transition-colors hover:bg-[#FFF0EB] disabled:opacity-60"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <UserAvatar
+                      name={judgeAccount.user.name}
+                      userId={judgeAccount.user.id}
+                      username={judgeAccount.username}
+                      size="md"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-display text-sm font-bold text-[#1E0A3C]">
+                        {judgeAccount.user.name}
+                      </p>
+                      <p className="text-xs text-[#585163]">
+                        {es ? "Cuenta recomendada · amigos, chats y grupos" : "Recommended · friends, chats & groups"}
+                      </p>
                     </div>
                   </div>
-
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#3A3247]">
-                    {es ? "Inicia sesión con " : "Sign in with "}
-                    <code className="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-[#1E0A3C]">
-                      {judgeAccount.username}
-                    </code>{" "}
-                    ({es ? "contraseña" : "password"}:{" "}
-                    <code className="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-[#1E0A3C]">
-                      {judgeAccount.password}
-                    </code>
-                    ){" "}
-                    {es
-                      ? "para explorar amistades conectadas, conversaciones activas, 3 grupos comunitarios y tableros compartidos en la pestaña "
-                      : "to explore pre-connected friendships, active conversations, 3 community groups, and shared event boards in the "}
-                    <strong className="font-semibold text-[#1E0A3C]">{es ? "Comunidad" : "Social"}</strong>
-                    {es ? "." : " tab."}
-                  </p>
-
-                  <button
-                    type="button"
-                    disabled={signingInDemo === judgeAccount.username}
-                    onClick={() => void handleDemoSignIn(judgeAccount.username, judgeAccount.password)}
-                    className="mt-4 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-[#1E0A3C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#31155B] disabled:opacity-60"
-                  >
-                    <Sparkles className="h-3.5 w-3.5 text-[#FFDE96]" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#1E0A3C] px-3.5 py-1.5 text-xs font-semibold text-white">
                     <span>
                       {signingInDemo === judgeAccount.username
                         ? es
-                          ? "Iniciando sesión..."
+                          ? "Entrando..."
                           : "Signing in..."
                         : es
-                          ? "Entrar en un clic como Juez FBLA"
-                          : "One-Click Sign In as FBLA Judge"}
+                          ? "Entrar"
+                          : "Sign in"}
                     </span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
+                  </span>
+                </button>
               )}
 
-              <div className="rounded-2xl border border-[#EEEDF2] bg-[#F8F7FA] p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-display flex items-center gap-2 text-sm font-bold text-[#1E0A3C]">
-                    <Users className="h-4 w-4 text-[#D95D24]" aria-hidden="true" />
-                    <span>{es ? "4 Perfiles de Vecinos Conectados" : "4 Interconnected Neighbor Profiles"}</span>
-                  </h2>
-                  <span className="text-[11px] font-medium text-[#585163]">
-                    {es ? "Clic para cambiar" : "Click to switch perspective"}
-                  </span>
-                </div>
-
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                  {neighborAccounts.map((acc) => (
+              <div className="divide-y divide-[#EEEDF2] rounded-2xl bg-[#FFFFFF] px-4 shadow-[0_2px_10px_rgba(30,10,60,0.05)]">
+                {neighborAccounts.map((acc) => {
+                  const town = acc.user.bio?.split("·")[0]?.trim() || acc.personaLabel;
+                  return (
                     <button
                       key={acc.user.id}
                       type="button"
                       disabled={signingInDemo === acc.username}
                       onClick={() => void handleDemoSignIn(acc.username, acc.password)}
-                      className="group flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#EEEDF2] bg-[#FFFFFF] p-3 text-left transition-all hover:border-[#D95D24]/40 hover:shadow-xs disabled:opacity-60"
+                      className="group flex w-full cursor-pointer items-center justify-between gap-3 py-3 text-left transition-colors disabled:opacity-60"
                     >
-                      <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold"
-                        style={{
-                          backgroundColor: acc.user.avatar_color,
-                          color:
-                            acc.user.avatar_color === "#C93638" || acc.user.avatar_color === "#D1410C"
-                              ? "#FFFFFF"
-                              : "#1E0A3C",
-                        }}
-                        aria-hidden="true"
-                      >
-                        {acc.user.name[0]}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-bold text-[#1E0A3C] group-hover:text-[#D95D24]">
-                          {acc.user.name}
-                        </p>
-                        <p className="truncate text-[11px] font-medium text-[#585163]">
-                          {acc.personaLabel}
-                        </p>
-                        <p className="mt-1 truncate font-mono text-[10px] text-[#716B7A]">
-                          @{acc.username} · {acc.password}
-                        </p>
+                      <div className="flex min-w-0 items-center gap-3">
+                        <UserAvatar
+                          name={acc.user.name}
+                          userId={acc.user.id}
+                          username={acc.username}
+                          avatarPreset={acc.user.avatar_preset}
+                          avatarUrl={acc.user.avatar_url}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-bold text-[#1E0A3C] group-hover:text-[#D1410C]">
+                            {acc.user.name}
+                          </p>
+                          <p className="truncate text-xs text-[#585163]">{town}</p>
+                        </div>
                       </div>
+                      <span className="shrink-0 text-xs font-semibold text-[#D1410C] opacity-80 group-hover:opacity-100">
+                        {signingInDemo === acc.username
+                          ? "..."
+                          : es
+                            ? "Entrar →"
+                            : "Sign in →"}
+                      </span>
                     </button>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
             </aside>
           </motion.div>
