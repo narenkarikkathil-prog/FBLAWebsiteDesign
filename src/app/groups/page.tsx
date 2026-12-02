@@ -379,21 +379,30 @@ export default function GroupsPage() {
                   </div>
                 </div>
 
-                {isOwner && (
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => removeGroup(activeGroup.id)}
-                    className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-[#F8F7FA] px-3.5 text-xs font-semibold text-[#585163] hover:bg-[#FEF2F2] hover:text-[#C93638]"
+                    onClick={() => setChooserOpen(true)}
+                    className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-[#FFF0EB] px-3.5 text-xs font-semibold text-[#D1410C] hover:bg-[#FFDE96]/55"
                   >
-                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{es ? "Eliminar grupo" : "Delete group"}</span>
+                    <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{es ? "Agregar evento" : "Add event"}</span>
                   </button>
-                )}
+                  {isOwner && (
+                    <button
+                      type="button"
+                      onClick={() => removeGroup(activeGroup.id)}
+                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-[#F8F7FA] px-3.5 text-xs font-semibold text-[#585163] hover:bg-[#FEF2F2] hover:text-[#C93638]"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{es ? "Eliminar grupo" : "Delete group"}</span>
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* Pin an Event Bar (uses EventChooserModal) */}
-              {isMember && (
-                <div className="rounded-2xl bg-[#F8F7FA] p-4">
+              <div className="rounded-2xl bg-[#F8F7FA] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-semibold text-[#1E0A3C]">
                       {es ? "Agregar un evento al grupo" : "Pin an event to this group"}
@@ -440,7 +449,6 @@ export default function GroupsPage() {
                     className="mt-2 h-9 w-full rounded-full bg-[#FFFFFF] px-3.5 text-xs text-[#1E0A3C] placeholder:text-[#585163] focus:outline-none focus:ring-1 focus:ring-[#D1410C]"
                   />
                 </div>
-              )}
 
               {/* Pinned Events Uniform Grid */}
               {activeGroupItems.length === 0 ? (
@@ -535,7 +543,13 @@ export default function GroupsPage() {
       <EventChooserModal
         open={chooserOpen}
         onClose={() => setChooserOpen(false)}
-        onSelect={(ev) => setSelectedEventToAdd(ev.id)}
+        onSelect={(ev) => {
+          setSelectedEventToAdd(ev.id);
+          if (activeGroup) {
+            addEventToGroup(activeGroup.id, ev.id, pinNote.trim() || undefined);
+            setPinNote("");
+          }
+        }}
         title={es ? "Elegir evento para el grupo" : "Choose an event to pin"}
       />
     </div>

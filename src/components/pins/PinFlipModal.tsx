@@ -268,33 +268,35 @@ export function PinFlipModal() {
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => toggleStar(ev.id)}
                     aria-pressed={isStarred}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                    aria-label={isStarred ? "Remove star" : "Star event"}
+                    title={isStarred ? "Starred" : "Star"}
+                    className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                       isStarred
-                        ? "border-[#D1410C] bg-[#D1410C] text-[#F8F7FA]"
-                        : "border-[#D2D0D7] bg-[#F8F7FA] text-[#1E0A3C] hover:border-[#D1410C]"
+                        ? "border-[#D1410C] bg-[#D1410C] text-white"
+                        : "border-[#EEEDF2] bg-[#F8F7FA] text-[#1E0A3C] hover:border-[#D1410C] hover:text-[#D1410C]"
                     }`}
                   >
-                    <Star className="h-4 w-4" fill={isStarred ? "currentColor" : "none"} aria-hidden="true" />
-                    <span>{isStarred ? "Starred" : "Star"}</span>
+                    <Star className="h-4.5 w-4.5" fill={isStarred ? "currentColor" : "none"} aria-hidden="true" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => toggleBookmark(ev.id)}
                     aria-pressed={isBookmarked}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                    aria-label={isBookmarked ? "Remove bookmark" : "Bookmark event"}
+                    title={isBookmarked ? "Bookmarked" : "Bookmark"}
+                    className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                       isBookmarked
-                        ? "border-[#FA855A] bg-[#FA855A] text-[#1E0A3C]"
-                        : "border-[#D2D0D7] bg-[#F8F7FA] text-[#1E0A3C] hover:border-[#FA855A]"
+                        ? "border-[#1E0A3C] bg-[#1E0A3C] text-white"
+                        : "border-[#EEEDF2] bg-[#F8F7FA] text-[#1E0A3C] hover:border-[#1E0A3C]"
                     }`}
                   >
-                    <Bookmark className="h-4 w-4" fill={isBookmarked ? "currentColor" : "none"} aria-hidden="true" />
-                    <span>{isBookmarked ? "Bookmarked" : "Bookmark"}</span>
+                    <Bookmark className="h-4.5 w-4.5" fill={isBookmarked ? "currentColor" : "none"} aria-hidden="true" />
                   </button>
 
                   <a
@@ -305,11 +307,28 @@ export function PinFlipModal() {
                       trackMetric("signup_click");
                       setClickedSignup(true);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#D1410C] px-5 py-2 text-sm font-semibold text-[#F8F7FA] hover:bg-[#b02c2e]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#D1410C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B8380A] sm:text-sm"
                   >
-                    <span>Sign up on organizer page</span>
+                    <span>{es ? "Ir al registro" : "Sign up on organizer page"}</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
+
+                  <button
+                    type="button"
+                    aria-pressed={isSignedUp}
+                    onClick={() => {
+                      setSignedUp(ev.id, !isSignedUp);
+                      setClickedSignup(false);
+                    }}
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                      isSignedUp
+                        ? "bg-[#0F766E] text-white"
+                        : "bg-[#FFF0EB] text-[#D1410C] hover:bg-[#FFDE96]/60"
+                    }`}
+                  >
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <span>{isSignedUp ? (es ? "¡Inscrito!" : "Signed up!") : es ? "¡Me inscribí!" : "Signed up!"}</span>
+                  </button>
                 </div>
 
                 {(clickedSignup || isSignedUp) && (
