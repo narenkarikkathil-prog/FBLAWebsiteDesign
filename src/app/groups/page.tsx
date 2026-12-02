@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
+import { DEMO_ACCOUNTS } from "@/data/demo-seed";
 import { UserAvatar } from "@/components/brand/UserAvatar";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { EventChooserModal } from "@/components/pins/EventChooserModal";
@@ -93,9 +94,28 @@ export default function GroupsPage() {
   const [chooserOpen, setChooserOpen] = useState(false);
   const [pinNote, setPinNote] = useState("");
 
+  const activeUserIds = useMemo(() => {
+    const ids = new Set<string>([activeUser.id]);
+    const demo = DEMO_ACCOUNTS.find(
+      (a) => a.username.toLowerCase() === (activeUser.username ?? "").toLowerCase(),
+    );
+    if (demo) ids.add(demo.user.id);
+    return ids;
+  }, [activeUser.id, activeUser.username]);
+
+  const myGroups = useMemo(
+    () =>
+      groups.filter(
+        (g) =>
+          activeUserIds.has(g.created_by) ||
+          g.member_ids.some((id) => activeUserIds.has(id)),
+      ),
+    [groups, activeUserIds],
+  );
+
   const activeGroup = useMemo(
-    () => groups.find((g) => g.id === selectedGroupId) ?? groups[0] ?? null,
-    [groups, selectedGroupId],
+    () => myGroups.find((g) => g.id === selectedGroupId) ?? myGroups[0] ?? null,
+    [myGroups, selectedGroupId],
   );
 
   const chosenEvent = selectedEventToAdd ? eventMap.get(selectedEventToAdd) ?? null : null;
@@ -157,7 +177,7 @@ export default function GroupsPage() {
   const activeMembers = activeGroup
     ? activeGroup.member_ids.filter((id) => id === activeUser.id || userMap.has(id))
     : [];
-  const isOwner = activeGroup ? activeGroup.created_by === activeUser.id : false;
+  const isOwner = activeGroup ? activeUserIds.has(activeGroup.created_by) : false;
   const isMember = activeGroup
     ? activeGroup.member_ids.includes(activeUser.id) || isOwner
     : false;
@@ -291,7 +311,7 @@ export default function GroupsPage() {
         </form>
       )}
 
-      {groups.length === 0 ? (
+      {myGroups.length === 0 ? (
         <EmptyState
           title={es ? "Aún no tienes grupos de eventos" : "No event groups yet"}
           description={
@@ -306,7 +326,7 @@ export default function GroupsPage() {
         <div className="grid gap-6 lg:grid-cols-[280px_1fr] lg:items-start">
           {/* Left Sidebar: Group Switcher */}
           <aside aria-label="Your event groups" className="space-y-2">
-            {groups.map((grp) => {
+            {myGroups.map((grp) => {
               const active = activeGroup?.id === grp.id;
               const count = (eventsByGroupId.get(grp.id) ?? []).length;
               return (
