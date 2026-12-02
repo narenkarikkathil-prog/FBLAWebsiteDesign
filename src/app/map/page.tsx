@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Calendar, MapPin } from "lucide-react";
+import { Calendar, ChevronDown, MapPin, X } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { CATEGORIES } from "@/lib/constants";
 import type { CategoryKey, CountyRegion } from "@/types/sunroom";
@@ -22,7 +22,7 @@ const DynamicDiscoveryMap = dynamic(
   },
 );
 
-type DatePreset = "all" | "today" | "7d" | "30d" | "custom";
+type DatePreset = "all" | "today" | "weekend" | "7d" | "30d" | "60d" | "custom";
 
 export default function MapDiscoveryPage() {
   const { events, services, openEventModal, locale } = useSunroom();
@@ -32,10 +32,34 @@ export default function MapDiscoveryPage() {
   const [datePreset, setDatePreset] = useState<DatePreset>("all");
   const [customStart, setCustomStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
+  const [timeOpen, setTimeOpen] = useState(false);
+  const timeBtnRef = useRef<HTMLButtonElement>(null);
+  const timePopoverRef = useRef<HTMLDivElement>(null);
   const [selectedCategories, setSelectedCategories] = useState<CategoryKey[]>([]);
   const [countyFilter, setCountyFilter] = useState<"all" | CountyRegion>("all");
   const [visibleIds, setVisibleIds] = useState<Set<string> | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!timeOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setTimeOpen(false);
+        timeBtnRef.current?.focus();
+      }
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (timePopoverRef.current && !timePopoverRef.current.contains(e.target as Node)) {
+        setTimeOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [timeOpen]);
 
   function toggleCategory(cat: CategoryKey) {
     setSelectedCategories((prev) =>
@@ -60,15 +84,24 @@ export default function MapDiscoveryPage() {
       const evTime = new Date(ev.start_time).getTime();
       if (datePreset === "today") {
         if (evTime < startOfToday.getTime() || evTime > endOfToday.getTime()) return false;
+      } else if (datePreset === "weekend") {
+        const d = new Date(ev.start_time).getDay();
+        const end10 = startOfToday.getTime() + 10 * 24 * 60 * 60 * 1000;
+        if (evTime < startOfToday.getTime() || evTime > end10 || (d !== 0 && d !== 5 && d !== 6)) {
+          return false;
+        }
       } else if (datePreset === "7d") {
         const end7 = startOfToday.getTime() + 7 * 24 * 60 * 60 * 1000;
         if (evTime < startOfToday.getTime() || evTime > end7) return false;
       } else if (datePreset === "30d") {
         const end30 = startOfToday.getTime() + 30 * 24 * 60 * 60 * 1000;
         if (evTime < startOfToday.getTime() || evTime > end30) return false;
+      } else if (datePreset === "60d") {
+        const end60 = startOfToday.getTime() + 60 * 24 * 60 * 60 * 1000;
+        if (evTime < startOfToday.getTime() || evTime > end60) return false;
       } else if (datePreset === "custom") {
-        if (customStart && evTime < new Date(`${customStart}T00:00:00`).getTime()) return false;
-        if (customEnd && evTime > new Date(`${customEnd}T23:59:59`).getTime()) return false;
+        if (customStart && evTime < new Date(`${customStart}T00:00:00-05:00`).getTime()) return false;
+        if (customEnd && evTime > new Date(`${customEnd}T23:59:59-05:00`).getTime()) return false;
       }
       return true;
     });
@@ -100,23 +133,161 @@ export default function MapDiscoveryPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#EEEDF2] bg-[#FFFFFF] px-3">
-            <Calendar className="h-3.5 w-3.5 text-[#D1410C]" aria-hidden="true" />
-            <label htmlFor="map-when-select" className="visually-hidden">
-              When
-            </label>
-            <select
-              id="map-when-select"
-              value={datePreset}
-              onChange={(e) => setDatePreset(e.target.value as DatePreset)}
-              className="cursor-pointer bg-transparent text-xs font-semibold text-[#1E0A3C] focus:outline-none"
+          {/* Minimal Aesthetic Timeframe & Calendar Popover */}
+          <div className="relative" ref={timePopoverRef}>
+            <button
+              ref={timeBtnRef}
+              type="button"
+              aria-expanded={timeOpen}
+              onClick={() => setTimeOpen((p) => !p)}
+              className={`inline-flex h-[38px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
+                datePreset !== "all"
+                  ? "border-[#D1410C] bg-[#FFF0EB] text-[#D1410C]"
+                  : "border-[#EEEDF2] bg-[#FFFFFF] text-[#1E0A3C] hover:bg-[#F8F7FA]"
+              }`}
             >
-              <option value="all">{es ? "Próximos" : "All upcoming"}</option>
-              <option value="today">{es ? "Hoy" : "Today"}</option>
-              <option value="7d">{es ? "7 días" : "Next 7 days"}</option>
-              <option value="30d">{es ? "30 días" : "Next 30 days"}</option>
-              <option value="custom">{es ? "Fechas" : "Custom dates"}</option>
-            </select>
+              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {datePreset === "all"
+                  ? es
+                    ? "Cualquier fecha"
+                    : "Anytime"
+                  : datePreset === "today"
+                    ? es
+                      ? "Hoy"
+                      : "Today"
+                    : datePreset === "weekend"
+                      ? es
+                        ? "Fin de semana"
+                        : "Weekend"
+                      : datePreset === "7d"
+                        ? es
+                          ? "7 días"
+                          : "7 days"
+                        : datePreset === "30d"
+                          ? es
+                            ? "30 días"
+                            : "30 days"
+                          : datePreset === "60d"
+                            ? es
+                              ? "2 meses"
+                              : "2 months"
+                            : customStart && customEnd
+                              ? `${customStart.slice(5)} – ${customEnd.slice(5)}`
+                              : customStart
+                                ? `From ${customStart.slice(5)}`
+                                : customEnd
+                                  ? `Until ${customEnd.slice(5)}`
+                                  : es
+                                    ? "Fechas"
+                                    : "Custom"}
+              </span>
+              <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+            </button>
+
+            {timeOpen && (
+              <div
+                role="dialog"
+                aria-label={es ? "Filtrar por fecha" : "Filter by date"}
+                className="absolute right-0 top-11 z-[500] w-72 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-4 shadow-[0_14px_34px_rgba(30,10,60,0.14)] sm:w-80"
+              >
+                <div className="flex items-center justify-between pb-2.5">
+                  <span className="font-display text-sm font-bold text-[#1E0A3C]">
+                    {es ? "Cuándo" : "Timeframe"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setTimeOpen(false)}
+                    aria-label="Close"
+                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#585163] hover:bg-[#F8F7FA]"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {/* Quick Pills */}
+                <div className="flex flex-wrap gap-1.5">
+                  {(
+                    [
+                      { id: "all", label: es ? "Cualquier fecha" : "Anytime" },
+                      { id: "today", label: es ? "Hoy" : "Today" },
+                      { id: "weekend", label: es ? "Fin de semana" : "This weekend" },
+                      { id: "7d", label: es ? "7 días" : "Next 7 days" },
+                      { id: "30d", label: es ? "30 días" : "Next 30 days" },
+                      { id: "60d", label: es ? "2 meses" : "Next 2 months" },
+                    ] as const
+                  ).map((opt) => {
+                    const active = datePreset === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          setDatePreset(opt.id);
+                          setTimeOpen(false);
+                        }}
+                        className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                          active
+                            ? "bg-[#1E0A3C] text-white"
+                            : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#FFF0EB] hover:text-[#D1410C]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Minimal Calendar Range Picker */}
+                <div className="mt-3.5 space-y-2 border-t border-[#EEEDF2] pt-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-[#585163]">
+                      {es ? "Rango de calendario" : "Calendar range"}
+                    </span>
+                    {datePreset !== "all" && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDatePreset("all");
+                          setCustomStart("");
+                          setCustomEnd("");
+                        }}
+                        className="cursor-pointer text-[11px] font-semibold text-[#D1410C] hover:underline"
+                      >
+                        {es ? "Limpiar" : "Clear"}
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="block text-[11px] font-medium text-[#585163]">
+                      {es ? "Desde" : "From"}
+                      <input
+                        type="date"
+                        value={customStart}
+                        onChange={(e) => {
+                          setCustomStart(e.target.value);
+                          setDatePreset("custom");
+                        }}
+                        className="mt-1 h-9 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-2.5 text-xs font-medium text-[#1E0A3C] focus:border-[#D1410C] focus:bg-[#FFFFFF] focus:outline-none"
+                      />
+                    </label>
+                    <label className="block text-[11px] font-medium text-[#585163]">
+                      {es ? "Hasta" : "To"}
+                      <input
+                        type="date"
+                        value={customEnd}
+                        onChange={(e) => {
+                          setCustomEnd(e.target.value);
+                          setDatePreset("custom");
+                        }}
+                        className="mt-1 h-9 w-full rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] px-2.5 text-xs font-medium text-[#1E0A3C] focus:border-[#D1410C] focus:bg-[#FFFFFF] focus:outline-none"
+                      />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           <select
@@ -148,31 +319,6 @@ export default function MapDiscoveryPage() {
           </button>
         </div>
       </div>
-
-      {datePreset === "custom" && (
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-[#FFF0EB]/55 p-3">
-          <label htmlFor="map-start-date" className="text-xs font-semibold text-[#1E0A3C]">
-            From:
-            <input
-              id="map-start-date"
-              type="date"
-              value={customStart}
-              onChange={(e) => setCustomStart(e.target.value)}
-              className="ml-2 h-8 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-2 text-xs"
-            />
-          </label>
-          <label htmlFor="map-end-date" className="text-xs font-semibold text-[#1E0A3C]">
-            To:
-            <input
-              id="map-end-date"
-              type="date"
-              value={customEnd}
-              onChange={(e) => setCustomEnd(e.target.value)}
-              className="ml-2 h-8 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-2 text-xs"
-            />
-          </label>
-        </div>
-      )}
 
       {/* Scrollable Category Chips */}
       <div
