@@ -28,7 +28,7 @@ export function SiteFooter() {
               : es
                 ? "Copia local lista sin conexión"
                 : "Offline copy ready"}{" "}
-            · {events.length} {es ? "eventos locales" : "local listings"}
+            · {events.length >= 100 ? "100+" : events.length} {es ? "eventos locales" : "local events"}
           </p>
         </div>
 

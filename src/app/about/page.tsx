@@ -245,7 +245,7 @@ export default function AboutAndMetricsPage() {
           <div className="border-l-2 border-[#0F766E] pl-4">
             <h3 className="font-display text-base font-bold text-[#1E0A3C]">Offline conference backup</h3>
             <p className="mt-1 text-xs leading-relaxed text-[#3A3247]">
-              Pre-geocoded 100-event + 12 ongoing services local snapshot + localStorage persistence ensures uninterrupted demoing if venue Wi-Fi drops.
+              Pre-geocoded 100+ events &amp; 12 ongoing services local snapshot + localStorage persistence ensures uninterrupted demoing if venue Wi-Fi drops.
             </p>
           </div>
         </div>

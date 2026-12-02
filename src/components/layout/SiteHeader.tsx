@@ -29,7 +29,6 @@ const NAV_ITEMS: { href: string; labelKey: TranslationKey }[] = [
   { href: "/map", labelKey: "navMap" },
   { href: "/social", labelKey: "navSocial" },
   { href: "/groups", labelKey: "navGroups" },
-  { href: "/sources", labelKey: "navSources" },
   { href: "/about", labelKey: "navMetrics" },
 ];
 
