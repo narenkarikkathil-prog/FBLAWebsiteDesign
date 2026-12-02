@@ -39,7 +39,7 @@ const LS_KEYS = {
   groups: "sunroom_groups_v1",
   messages: "sunroom_messages_v1",
   friendships: "sunroom_friendships_v1",
-  demoSeedHydrated: "sunroom_demo_seed_hydrated_v2",
+  demoSeedHydrated: "sunroom_demo_seed_hydrated_v3",
 };
 
 function mergeById<T extends { id: string }>(existing: T[], seeded: T[]): T[] {

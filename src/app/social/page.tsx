@@ -64,6 +64,7 @@ export default function SocialPage() {
   const [mobileSocialTab, setMobileSocialTab] = useState<"messages" | "shared">("messages");
   const [mobileChatThreadOpen, setMobileChatThreadOpen] = useState(false);
   const [dmChooserOpen, setDmChooserOpen] = useState(false);
+  const messagesSectionRef = useRef<HTMLElement>(null);
   const dmScrollRef = useRef<HTMLDivElement>(null);
   const prevThreadCountRef = useRef(0);
 
@@ -451,8 +452,9 @@ export default function SocialPage() {
 
       {/* Real Two-Pane Chat Layout */}
       <section
+        ref={messagesSectionRef}
         aria-label={es ? "Mensajes" : "Messages"}
-        className={mobileSocialTab === "messages" ? "block" : "hidden lg:block"}
+        className={`scroll-mt-20 ${mobileSocialTab === "messages" ? "block" : "hidden lg:block"}`}
       >
         <h2 className="font-display mb-3 text-xl font-bold text-[#1E0A3C]">
           {es ? "Mensajes" : "Messages"}
@@ -812,7 +814,14 @@ export default function SocialPage() {
                         type="button"
                         onClick={() => {
                           setSelectedFriendId(neighbor.id);
+                          setMobileSocialTab("messages");
                           setMobileChatThreadOpen(true);
+                          window.requestAnimationFrame(() => {
+                            messagesSectionRef.current?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
+                          });
                         }}
                         className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-[#FFF0EB] px-3 text-xs font-semibold text-[#D1410C] hover:bg-[#FFDE96]/50"
                       >
