@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { filterVisibleUserEventsForViewer } from "@/lib/data-client";
+import { DEMO_ACCOUNTS } from "@/data/demo-seed";
 import { UserAvatar } from "@/components/brand/UserAvatar";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { EventChooserModal } from "@/components/pins/EventChooserModal";
@@ -93,25 +94,46 @@ export default function SocialPage() {
     [demoUsers, activeUser.id, activeUser.email],
   );
 
-  const getFriendship = (peerId: string) =>
-    friendships.find(
-      (f) =>
-        (f.user_a === activeUser.id && f.user_b === peerId) ||
-        (f.user_b === activeUser.id && f.user_a === peerId),
+  const activeUserIds = useMemo(() => {
+    const ids = new Set<string>([activeUser.id]);
+    const demo = DEMO_ACCOUNTS.find(
+      (a) => a.username.toLowerCase() === (activeUser.username ?? "").toLowerCase(),
     );
+    if (demo) ids.add(demo.user.id);
+    return ids;
+  }, [activeUser.id, activeUser.username]);
+
+  const getIdsForUser = (u: { id: string; username?: string }) => {
+    const ids = new Set<string>([u.id]);
+    const demo = DEMO_ACCOUNTS.find(
+      (a) => a.username.toLowerCase() === (u.username ?? "").toLowerCase(),
+    );
+    if (demo) ids.add(demo.user.id);
+    return ids;
+  };
+
+  const getFriendship = (peer: { id: string; username?: string }) => {
+    const peerIds = getIdsForUser(peer);
+    return friendships.find(
+      (f) =>
+        (activeUserIds.has(f.user_a) && peerIds.has(f.user_b)) ||
+        (peerIds.has(f.user_a) && activeUserIds.has(f.user_b)),
+    );
+  };
 
   const acceptedFriends = useMemo(
     () =>
       otherNeighbors.filter((u) => {
+        const peerIds = getIdsForUser(u);
         const rel = friendships.find(
           (f) =>
             f.status === "accepted" &&
-            ((f.user_a === activeUser.id && f.user_b === u.id) ||
-              (f.user_b === activeUser.id && f.user_a === u.id)),
+            ((activeUserIds.has(f.user_a) && peerIds.has(f.user_b)) ||
+              (peerIds.has(f.user_a) && activeUserIds.has(f.user_b))),
         );
         return Boolean(rel);
       }),
-    [otherNeighbors, friendships, activeUser.id],
+    [otherNeighbors, friendships, activeUserIds],
   );
 
   const [dmSearchQuery, setDmSearchQuery] = useState("");
@@ -124,19 +146,20 @@ export default function SocialPage() {
         return peer.name.toLowerCase().includes(q) || (peer.bio ?? "").toLowerCase().includes(q);
       })
       .map((peer) => {
+        const peerIds = getIdsForUser(peer);
         let latestTs = 0;
         let lastPreview = "";
         let lastFromPeer = false;
         for (const m of messages) {
           if (
-            (m.from_user === activeUser.id && m.to_user === peer.id) ||
-            (m.from_user === peer.id && m.to_user === activeUser.id)
+            (activeUserIds.has(m.from_user) && peerIds.has(m.to_user)) ||
+            (peerIds.has(m.from_user) && activeUserIds.has(m.to_user))
           ) {
             const ts = new Date(m.created_at).getTime();
             if (ts >= latestTs) {
               latestTs = ts;
               lastPreview = m.text;
-              lastFromPeer = m.from_user === peer.id;
+              lastFromPeer = peerIds.has(m.from_user);
             }
           }
         }
@@ -145,7 +168,7 @@ export default function SocialPage() {
 
     withLatest.sort((a, b) => b.latestTs - a.latestTs);
     return withLatest;
-  }, [acceptedFriends, messages, activeUser.id, dmSearchQuery]);
+  }, [acceptedFriends, messages, activeUserIds, dmSearchQuery]);
 
   const [selectedFriendId, setSelectedFriendId] = useState<string>("");
   const [dmText, setDmText] = useState("");
@@ -207,13 +230,14 @@ export default function SocialPage() {
   }, [visibleFriendActivity]);
 
   const threadMessages = useMemo(() => {
-    if (!activeChatPeerId) return [];
+    if (!activeChatPeer) return [];
+    const peerIds = getIdsForUser(activeChatPeer);
     return messages.filter(
       (m) =>
-        (m.from_user === activeUser.id && m.to_user === activeChatPeerId) ||
-        (m.from_user === activeChatPeerId && m.to_user === activeUser.id),
+        (activeUserIds.has(m.from_user) && peerIds.has(m.to_user)) ||
+        (peerIds.has(m.from_user) && activeUserIds.has(m.to_user)),
     );
-  }, [messages, activeUser.id, activeChatPeerId]);
+  }, [messages, activeUserIds, activeChatPeer]);
 
   useEffect(() => {
     const el = dmScrollRef.current;
@@ -547,7 +571,7 @@ export default function SocialPage() {
                   </p>
                 ) : (
                   threadMessages.map((msg) => {
-                    const isMine = msg.from_user === activeUser.id;
+                    const isMine = activeUserIds.has(msg.from_user);
                     const sharedEv = msg.shared_event_id ? eventMap.get(msg.shared_event_id) : null;
                     return (
                       <div
@@ -727,7 +751,7 @@ export default function SocialPage() {
           {/* Clean Neighbor Rows */}
           <div className="divide-y divide-[#EEEDF2] rounded-2xl bg-[#FFFFFF] px-4 shadow-[0_2px_10px_rgba(30,10,60,0.05)]">
             {displayedNeighbors.map((neighbor) => {
-              const rel = getFriendship(neighbor.id);
+              const rel = getFriendship(neighbor);
               const connected = rel?.status === "accepted";
               const incomingPending = rel?.status === "pending" && rel.user_b === activeUser.id;
               const outgoingPending = rel?.status === "pending" && rel.user_a === activeUser.id;

@@ -1578,13 +1578,27 @@ export async function loadRemoteSocialState(
     safeWrite(LS_KEYS.notifications, [...remoteNotifs, ...otherNotifs]);
 
     const remoteGroups = data.groups ?? [];
-    safeWrite(LS_KEYS.groups, remoteGroups);
+    const groupMap = new Map<string, CommunityGroup>();
+    for (const g of localGroups.length > 0 ? localGroups : DEMO_GROUPS) groupMap.set(g.id, g);
+    for (const g of remoteGroups) groupMap.set(g.id, g);
+    const mergedGroups = Array.from(groupMap.values());
+    safeWrite(LS_KEYS.groups, mergedGroups);
 
     const remoteBoards = data.boards ?? [];
-    safeWrite(LS_KEYS.boards, remoteBoards);
+    const boardMap = new Map<string, EventBoard>();
+    for (const b of localBoards.length > 0 ? localBoards : DEMO_BOARDS) boardMap.set(b.id, b);
+    for (const b of remoteBoards) boardMap.set(b.id, b);
+    const mergedBoards = Array.from(boardMap.values());
+    safeWrite(LS_KEYS.boards, mergedBoards);
 
     const remoteMessages = data.messages ?? [];
-    safeWrite(LS_KEYS.messages, remoteMessages);
+    const msgMap = new Map<string, DirectMessage>();
+    for (const m of localMessages.length > 0 ? localMessages : DEMO_MESSAGES) msgMap.set(m.id, m);
+    for (const m of remoteMessages) msgMap.set(m.id, m);
+    const mergedMessages = Array.from(msgMap.values()).sort(
+      (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
+    );
+    safeWrite(LS_KEYS.messages, mergedMessages);
 
     const ueMap = new Map<string, UserEventState>();
     for (const ue of localUserEvents) ueMap.set(`${ue.user_id}|${ue.event_id}`, ue);
@@ -1595,9 +1609,9 @@ export async function loadRemoteSocialState(
     return {
       friendships: mergedFriendships,
       notifications: remoteNotifs,
-      groups: remoteGroups,
-      boards: remoteBoards,
-      messages: remoteMessages,
+      groups: mergedGroups,
+      boards: mergedBoards,
+      messages: mergedMessages,
       userEvents: mergedUserEvents,
     };
   } catch {
