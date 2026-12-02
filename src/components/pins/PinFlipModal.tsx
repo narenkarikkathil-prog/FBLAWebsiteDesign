@@ -398,51 +398,50 @@ export function PinFlipModal() {
                     </div>
                   </div>
                 ) : (
-                <div className="space-y-3 rounded-2xl border border-[#EEEDF2] bg-[#F8F7FA] p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label htmlFor="pin-visibility-select" className="flex items-center gap-1.5 text-xs font-semibold text-[#1E0A3C]">
-                      <Lock className="h-3.5 w-3.5 text-[#585163]" aria-hidden="true" />
-                      <span>Visibility</span>
-                    </label>
-                    <select
-                      id="pin-visibility-select"
-                      value={
-                        visibility === "group" && userState?.group_id
-                          ? `group:${userState.group_id}`
-                          : visibility
-                      }
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        if (val.startsWith("group:")) {
-                          setVisibility(ev.id, "group", val.slice("group:".length));
-                        } else {
-                          setVisibility(ev.id, val as EventVisibility, null);
-                        }
-                      }}
-                      className="rounded-full border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#1E0A3C]"
-                    >
-                      <option value="private">Private (only me)</option>
-                      <option value="friends">Friends</option>
-                      {groups.length > 0 && (
-                        <optgroup label="Share to Group">
-                          {groups.map((g) => (
-                            <option key={g.id} value={`group:${g.id}`}>
-                              Group: {g.name}
-                            </option>
-                          ))}
-                        </optgroup>
-                      )}
-                    </select>
+                <div className="space-y-4 border-t border-[#EEEDF2] pt-4">
+                  {/* Visibility segmented control */}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#585163]">
+                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{es ? "Visibilidad" : "Visibility"}</span>
+                    </span>
+                    <div className="inline-flex rounded-full bg-[#F8F7FA] p-1">
+                      <button
+                        type="button"
+                        aria-pressed={visibility === "private"}
+                        onClick={() => setVisibility(ev.id, "private", null)}
+                        className={`cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                          visibility === "private"
+                            ? "bg-[#FFFFFF] text-[#1E0A3C] shadow-xs"
+                            : "text-[#585163] hover:text-[#1E0A3C]"
+                        }`}
+                      >
+                        {es ? "Privado" : "Private"}
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={visibility === "friends"}
+                        onClick={() => setVisibility(ev.id, "friends", null)}
+                        className={`cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                          visibility === "friends"
+                            ? "bg-[#FFFFFF] text-[#1E0A3C] shadow-xs"
+                            : "text-[#585163] hover:text-[#1E0A3C]"
+                        }`}
+                      >
+                        {es ? "Amigos" : "Friends"}
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="grid gap-2 pt-1 sm:grid-cols-2">
+                  {/* Clean Add to Group & Send to Friend rows */}
+                  <div className="grid gap-2.5 sm:grid-cols-2">
                     {groups.length > 0 && (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 rounded-full bg-[#F8F7FA] p-1 pl-3.5">
                         <select
                           aria-label="Choose an event group"
                           value={selectedBoardId}
                           onChange={(e) => setSelectedBoardId(e.target.value)}
-                          className="min-w-0 flex-1 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#1E0A3C]"
+                          className="h-8 min-w-0 flex-1 cursor-pointer bg-transparent py-0 text-xs font-medium text-[#1E0A3C] focus:outline-none"
                         >
                           {groups.map((g) => (
                             <option key={g.id} value={g.id}>
@@ -455,24 +454,24 @@ export function PinFlipModal() {
                           onClick={() => {
                             if (selectedBoardId) {
                               addEventToGroup(selectedBoardId, ev.id);
-                              setActionToast("Added to event group.");
+                              setActionToast(es ? "Agregado al grupo." : "Added to event group.");
                             }
                           }}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#FFF0EB] px-3 py-1.5 text-xs font-semibold text-[#D1410C] hover:bg-[#D1410C] hover:text-white"
+                          className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#FFF0EB] px-3.5 text-xs font-semibold text-[#D1410C] transition-colors hover:bg-[#D1410C] hover:text-white"
                         >
                           <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Add to Group</span>
+                          <span>{es ? "Agregar" : "Add to group"}</span>
                         </button>
                       </div>
                     )}
 
                     {acceptedFriends.length > 0 ? (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 rounded-full bg-[#F8F7FA] p-1 pl-3.5">
                         <select
                           aria-label="Choose friend to message"
                           value={selectedFriendId}
                           onChange={(e) => setSelectedFriendId(e.target.value)}
-                          className="min-w-0 flex-1 rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#1E0A3C]"
+                          className="h-8 min-w-0 flex-1 cursor-pointer bg-transparent py-0 text-xs font-medium text-[#1E0A3C] focus:outline-none"
                         >
                           {acceptedFriends.map((u) => (
                             <option key={u.id} value={u.id}>
@@ -489,23 +488,23 @@ export function PinFlipModal() {
                               `Check out "${ev.title}" in ${ev.county} County!`,
                               ev.id,
                             );
-                            setActionToast("Sent event card in Direct Messages.");
+                            setActionToast(es ? "Enviado por mensaje." : "Sent in messages.");
                           }}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#D1410C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B8380A]"
+                          className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#1E0A3C] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#3A3247]"
                         >
                           <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Share DM</span>
+                          <span>{es ? "Enviar" : "Send"}</span>
                         </button>
                       </div>
                     ) : (
-                      <p className="self-center text-xs text-[#716B7A]">
-                        Add friends in Social to share events via DM.
+                      <p className="self-center text-xs text-[#585163]">
+                        Add friends in Social to send events.
                       </p>
                     )}
                   </div>
 
                   {actionToast && (
-                    <p role="status" className="text-xs font-semibold text-[#D1410C]">
+                    <p role="status" className="text-xs font-semibold text-[#0F766E]">
                       {actionToast}
                     </p>
                   )}
