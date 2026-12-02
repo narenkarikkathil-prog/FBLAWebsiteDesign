@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, SlidersHorizontal, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, SlidersHorizontal, X } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { computeEventScore } from "@/lib/scoring";
 import { CATEGORIES } from "@/lib/constants";
@@ -41,8 +41,28 @@ export default function HomePage() {
   const [freeOnly, setFreeOnly] = useState(false);
   const [accessibleOnly, setAccessibleOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(16);
   const filterBtnRef = useRef<HTMLButtonElement>(null);
   const filterPopoverRef = useRef<HTMLDivElement>(null);
+  const gridTopRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const updatePageSize = () => {
+      const w = window.innerWidth;
+      if (w < 640) setPageSize(8);
+      else if (w < 1024) setPageSize(12);
+      else if (w < 1280) setPageSize(15);
+      else setPageSize(16);
+    };
+    updatePageSize();
+    window.addEventListener("resize", updatePageSize);
+    return () => window.removeEventListener("resize", updatePageSize);
+  }, []);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeTab, selectedCategory, globalCountyFilter, freeOnly, accessibleOnly, globalSearchQuery]);
 
   useEffect(() => {
     if (!filtersOpen) return;
@@ -418,9 +438,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Pinterest-Style Masonry Pin Board */}
+      {/* Uniform Pin Board with Minimalist Pagination */}
       {feedMode === "events" ? (
-        <section aria-label="Community event pins">
+        <section ref={gridTopRef} aria-label="Community event pins">
           {globalSearchQuery.trim() && (
             <p className="mb-3 text-xs text-[#585163]">
               {scoredEvents.length} {es ? "resultados para" : "results for"} “{globalSearchQuery.trim()}”
@@ -442,11 +462,102 @@ export default function HomePage() {
               }}
             />
           ) : (
-            <div className="uniform-grid">
-              {scoredEvents.map((scored, idx) => (
-                <EventPinCard key={scored.event.id} scored={scored} rank={idx} />
-              ))}
-            </div>
+            (() => {
+              const totalPages = Math.max(1, Math.ceil(scoredEvents.length / pageSize));
+              const safePage = Math.min(currentPage, totalPages);
+              const startIdx = (safePage - 1) * pageSize;
+              const pageItems = scoredEvents.slice(startIdx, startIdx + pageSize);
+
+              const goToPage = (p: number) => {
+                setCurrentPage(p);
+                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                gridTopRef.current?.scrollIntoView({
+                  behavior: reduced ? "auto" : "smooth",
+                  block: "start",
+                });
+              };
+
+              const pageNumbers: (number | "ellipsis")[] = [];
+              for (let p = 1; p <= totalPages; p++) {
+                if (
+                  p === 1 ||
+                  p === totalPages ||
+                  (p >= safePage - 1 && p <= safePage + 1)
+                ) {
+                  pageNumbers.push(p);
+                } else if (pageNumbers[pageNumbers.length - 1] !== "ellipsis") {
+                  pageNumbers.push("ellipsis");
+                }
+              }
+
+              return (
+                <>
+                  <div className="uniform-grid">
+                    {pageItems.map((scored, idx) => (
+                      <EventPinCard
+                        key={scored.event.id}
+                        scored={scored}
+                        rank={startIdx + idx}
+                      />
+                    ))}
+                  </div>
+
+                  {totalPages > 1 && (
+                    <nav
+                      aria-label={es ? "Paginación de eventos" : "Event pages"}
+                      className="no-print mt-10 flex items-center justify-center gap-1.5"
+                    >
+                      <button
+                        type="button"
+                        disabled={safePage <= 1}
+                        onClick={() => goToPage(safePage - 1)}
+                        aria-label={es ? "Página anterior" : "Previous page"}
+                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#585163] transition-colors hover:bg-[#FFF0EB] hover:text-[#D1410C] disabled:cursor-not-allowed disabled:opacity-35"
+                      >
+                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                      </button>
+
+                      {pageNumbers.map((item, i) =>
+                        item === "ellipsis" ? (
+                          <span
+                            key={`e-${i}`}
+                            className="px-1 text-xs font-medium text-[#585163]"
+                            aria-hidden="true"
+                          >
+                            ···
+                          </span>
+                        ) : (
+                          <button
+                            key={item}
+                            type="button"
+                            onClick={() => goToPage(item)}
+                            aria-current={item === safePage ? "page" : undefined}
+                            aria-label={`${es ? "Página" : "Page"} ${item}`}
+                            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-xs font-semibold transition-colors ${
+                              item === safePage
+                                ? "bg-[#1E0A3C] text-white"
+                                : "bg-[#F8F7FA] text-[#585163] hover:bg-[#FFF0EB] hover:text-[#D1410C]"
+                            }`}
+                          >
+                            {item}
+                          </button>
+                        ),
+                      )}
+
+                      <button
+                        type="button"
+                        disabled={safePage >= totalPages}
+                        onClick={() => goToPage(safePage + 1)}
+                        aria-label={es ? "Página siguiente" : "Next page"}
+                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#585163] transition-colors hover:bg-[#FFF0EB] hover:text-[#D1410C] disabled:cursor-not-allowed disabled:opacity-35"
+                      >
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </nav>
+                  )}
+                </>
+              );
+            })()
           )}
         </section>
       ) : (
