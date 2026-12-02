@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Check } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 
 const CONTRAST_PAIRS = [
@@ -42,30 +43,46 @@ export default function AboutAndMetricsPage() {
           </p>
         </div>
 
-        {/* Survey Stat Callout */}
+        {/* Accessibility Features + Sources CTA */}
         <div className="rounded-2xl bg-[#FFF0EB] p-6">
           <p className="text-xs font-semibold text-[#D1410C]">
-            Local discovery survey (n = 18)
+            {es ? "Accesibilidad integrada" : "Built-in accessibility"}
           </p>
-          <div className="mt-4 grid grid-cols-3 gap-3">
-            <div>
-              <p className="font-display text-2xl font-extrabold text-[#1E0A3C] sm:text-3xl">83%</p>
-              <p className="mt-1 text-xs leading-snug text-[#3A3247]">
-                struggled with fragmented calendars
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-2xl font-extrabold text-[#1E0A3C] sm:text-3xl">78%</p>
-              <p className="mt-1 text-xs leading-snug text-[#3A3247]">
-                needed upfront date, time &amp; price
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-2xl font-extrabold text-[#1E0A3C] sm:text-3xl">72%</p>
-              <p className="mt-1 text-xs leading-snug text-[#3A3247]">
-                preferred private-by-default saves
-              </p>
-            </div>
+          <ul className="mt-3.5 grid gap-2 text-xs text-[#3A3247] sm:grid-cols-2">
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <span>{es ? "Tamaño de texto: Normal, Grande y XL" : "Text scale: Default, Large & XL"}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <span>{es ? "Modo de alto contraste" : "High-contrast mode"}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <span>{es ? "Espaciado para dislexia" : "Dyslexia-friendly spacing"}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <span>{es ? "Reducción de movimiento" : "Reduced motion toggle"}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <span>{es ? "Interfaz bilingüe EN / ES" : "Bilingual EN / ES interface"}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" aria-hidden="true" />
+              <span>{es ? "Navegación por teclado y diálogos nativos" : "Keyboard nav & native <dialog> modals"}</span>
+            </li>
+          </ul>
+          <div className="mt-5">
+            <Link
+              href="/sources"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#D1410C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#B8380A]"
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{es ? "Ver fuentes de eventos y arte" : "View event & art sources"}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -77,33 +94,42 @@ export default function AboutAndMetricsPage() {
         </h2>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Nightly Sync Flow Diagram */}
+          {/* Real Community & Accessibility Data */}
           <div className="rounded-2xl bg-[#FFFFFF] p-6 shadow-[0_2px_12px_rgba(30,10,60,0.06)]">
             <h3 className="font-display text-base font-bold text-[#1E0A3C]">
-              Nightly sync pipeline
+              {es ? "Por qué importa el acceso local" : "Why local access matters"}
             </h3>
             <p className="mt-1 text-xs text-[#585163]">
-              Scheduled Vercel Cron keeps listings fresh and backs them up to a static offline snapshot.
+              {es
+                ? "Datos nacionales y de Florida que guían nuestro diseño accesible y centrado en vecinos."
+                : "Published national and Florida benchmarks shaping Sunroom's neighbor-first, accessible design."}
             </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="flex-1 rounded-xl bg-[#FFF0EB]/70 p-3.5">
-                <p className="text-xs font-bold text-[#D1410C]">1. Local feeds</p>
-                <p className="mt-1 text-xs text-[#3A3247]">
-                  Ticketmaster, Pasco/HCPLC library iCal feeds &amp; 90+ curated listings
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl bg-[#FFF0EB]/70 p-3.5">
+                <p className="font-display text-2xl font-extrabold text-[#D1410C]">73%</p>
+                <p className="mt-1 text-xs leading-snug text-[#3A3247]">
+                  of U.S. adults get local info from friends, family &amp; neighbors
+                </p>
+                <p className="mt-2 text-[10px] font-medium text-[#585163]">
+                  Pew Research Center, 2024
                 </p>
               </div>
-              <ArrowRight className="hidden h-4 w-4 shrink-0 text-[#585163] sm:block" aria-hidden="true" />
-              <div className="flex-1 rounded-xl bg-[#FFDE96]/40 p-3.5">
-                <p className="text-xs font-bold text-[#1E0A3C]">2. Normalize &amp; geocode</p>
-                <p className="mt-1 text-xs text-[#3A3247]">
-                  Deduplicate, tag access needs, and map across 6 counties
+              <div className="rounded-xl bg-[#FFDE96]/40 p-3.5">
+                <p className="font-display text-2xl font-extrabold text-[#1E0A3C]">28%</p>
+                <p className="mt-1 text-xs leading-snug text-[#3A3247]">
+                  of Florida adults live with a functional disability
+                </p>
+                <p className="mt-2 text-[10px] font-medium text-[#585163]">
+                  CDC BRFSS / DHDS
                 </p>
               </div>
-              <ArrowRight className="hidden h-4 w-4 shrink-0 text-[#585163] sm:block" aria-hidden="true" />
-              <div className="flex-1 rounded-xl bg-[#F6FFEA] p-3.5">
-                <p className="text-xs font-bold text-[#0F766E]">3. Supabase + offline</p>
-                <p className="mt-1 text-xs text-[#3A3247]">
-                  Live feed with instant offline snapshot fallback
+              <div className="rounded-xl bg-[#F6FFEA] p-3.5">
+                <p className="font-display text-2xl font-extrabold text-[#0F766E]">20.4%</p>
+                <p className="mt-1 text-xs leading-snug text-[#3A3247]">
+                  Florida formal volunteering rate (vs. 28.3% U.S. avg)
+                </p>
+                <p className="mt-2 text-[10px] font-medium text-[#585163]">
+                  AmeriCorps &amp; U.S. Census, 2023 CEV
                 </p>
               </div>
             </div>

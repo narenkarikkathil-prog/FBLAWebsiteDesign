@@ -123,6 +123,18 @@ export default function SourcesPage() {
           </div>
         </div>
 
+        {/* Copyright & Licensing Compliance */}
+        <div className="rounded-2xl border border-[#EEEDF2] bg-[#F8F7FA] p-5 text-xs leading-relaxed text-[#3A3247]">
+          <p className="font-display text-sm font-bold text-[#1E0A3C]">
+            {es ? "Cumplimiento de derechos de autor y licencias" : "Copyright & licensing compliance"}
+          </p>
+          <p className="mt-1.5">
+            {es
+              ? "Todo el contenido de Sunroom cumple con las normas de derechos de autor: las fotografías provienen de colecciones de dominio público o licencias abiertas (Wikimedia Commons, CC0 y Unsplash) con crédito explícito, las 8 ilustraciones de respaldo son obras SVG originales creadas por nuestro equipo, y los datos de eventos (fechas, horarios y lugares) son hechos públicos enlazados directamente al sitio oficial de cada organizador."
+              : "All media and listings on Sunroom comply with copyright and fair-attribution standards: event photos are sourced from public-domain or open-license collections (Wikimedia Commons, CC0, and Unsplash) with per-card attribution; all 8 category fallback illustrations and abstract avatars are original SVGs created by our team; and event listings contain only factual public-calendar metadata (dates, times, venues) with direct links back to each organizer's official page."}
+          </p>
+        </div>
+
         {/* Filter & Search Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EEEDF2] pb-4">
           <div className="flex flex-wrap gap-5" role="group" aria-label="Filter by ingestion source">
