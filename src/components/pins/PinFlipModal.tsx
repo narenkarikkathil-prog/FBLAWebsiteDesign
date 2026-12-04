@@ -195,7 +195,7 @@ export function PinFlipModal() {
                         key={c}
                         className="rounded-full bg-[#EEEDF2] px-2.5 py-0.5 text-xs font-semibold text-[#1E0A3C]"
                       >
-                        {getCategoryLabel(c)}
+                        {getCategoryLabel(c, locale)}
                       </span>
                     ))}
                     <span className="rounded-full bg-[#62C4DA]/30 px-2.5 py-0.5 text-xs font-semibold text-[#1E0A3C]">
@@ -282,8 +282,24 @@ export function PinFlipModal() {
                     type="button"
                     onClick={() => toggleStar(ev.id)}
                     aria-pressed={isStarred}
-                    aria-label={isStarred ? "Remove star" : "Star event"}
-                    title={isStarred ? "Starred" : "Star"}
+                    aria-label={
+                      isStarred
+                        ? es
+                          ? "Quitar destacado"
+                          : "Remove star"
+                        : es
+                          ? "Destacar evento"
+                          : "Star event"
+                    }
+                    title={
+                      isStarred
+                        ? es
+                          ? "Destacado"
+                          : "Starred"
+                        : es
+                          ? "Destacar"
+                          : "Star"
+                    }
                     className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                       isStarred
                         ? "border-[#D1410C] bg-[#D1410C] text-white"
@@ -297,8 +313,24 @@ export function PinFlipModal() {
                     type="button"
                     onClick={() => toggleBookmark(ev.id)}
                     aria-pressed={isBookmarked}
-                    aria-label={isBookmarked ? "Remove bookmark" : "Bookmark event"}
-                    title={isBookmarked ? "Bookmarked" : "Bookmark"}
+                    aria-label={
+                      isBookmarked
+                        ? es
+                          ? "Quitar marcador"
+                          : "Remove bookmark"
+                        : es
+                          ? "Guardar evento"
+                          : "Bookmark event"
+                    }
+                    title={
+                      isBookmarked
+                        ? es
+                          ? "Guardado"
+                          : "Bookmarked"
+                        : es
+                          ? "Guardar"
+                          : "Bookmark"
+                    }
                     className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                       isBookmarked
                         ? "border-[#1E0A3C] bg-[#1E0A3C] text-white"
@@ -356,11 +388,13 @@ export function PinFlipModal() {
                     {isSignedUp ? (
                       <p className="flex items-center gap-2 text-sm font-semibold text-[#1E0A3C]">
                         <CheckCircle2 className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
-                        Marked as Going in My Stuff
+                        {es ? "Marcado como Asistiré en Mis Guardados" : "Marked as Going in My Stuff"}
                       </p>
                     ) : (
                       <p className="text-sm font-semibold text-[#1E0A3C]">
-                        Did you finish signing up on {ev.org}&apos;s site?
+                        {es
+                          ? `¿Terminaste de inscribirte en el sitio de ${ev.org}?`
+                          : `Did you finish signing up on ${ev.org}'s site?`}
                       </p>
                     )}
                     <div className="flex items-center gap-2">
@@ -371,14 +405,14 @@ export function PinFlipModal() {
                             onClick={() => setSignedUp(ev.id, true)}
                             className="rounded-full bg-[#D1410C] px-3.5 py-1 text-xs font-semibold text-[#F8F7FA]"
                           >
-                            Yes, I signed up
+                            {es ? "Sí, me inscribí" : "Yes, I signed up"}
                           </button>
                           <button
                             type="button"
                             onClick={() => setClickedSignup(false)}
                             className="rounded-full border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#1E0A3C]"
                           >
-                            Not yet
+                            {es ? "Todavía no" : "Not yet"}
                           </button>
                         </>
                       ) : (
@@ -387,7 +421,7 @@ export function PinFlipModal() {
                           onClick={() => setSignedUp(ev.id, false)}
                           className="rounded-full border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1 text-xs font-medium text-[#1E0A3C]"
                         >
-                          Undo
+                          {es ? "Deshacer" : "Undo"}
                         </button>
                       )}
                     </div>
@@ -398,7 +432,11 @@ export function PinFlipModal() {
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F8F7FA] p-4">
                     <div className="flex items-center gap-2 text-xs text-[#585163]">
                       <Lock className="h-4 w-4 shrink-0 text-[#D1410C]" aria-hidden="true" />
-                      <span>Sign in to share events with friends or add to event groups.</span>
+                      <span>
+                        {es
+                          ? "Inicia sesión para compartir eventos con amigos o agregarlos a grupos."
+                          : "Sign in to share events with friends or add to event groups."}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Link
@@ -406,14 +444,14 @@ export function PinFlipModal() {
                         onClick={() => closeEventModal()}
                         className="rounded-lg border border-[#D2D0D7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#1E0A3C] hover:bg-[#EEEDF2]"
                       >
-                        Sign In
+                        {es ? "Iniciar Sesión" : "Sign In"}
                       </Link>
                       <Link
                         href="/account?mode=signup"
                         onClick={() => closeEventModal()}
                         className="rounded-lg bg-[#D1410C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B8380A]"
                       >
-                        Sign Up
+                        {es ? "Crear Cuenta" : "Sign Up"}
                       </Link>
                     </div>
                   </div>
@@ -518,7 +556,9 @@ export function PinFlipModal() {
                       </div>
                     ) : (
                       <p className="self-center text-xs text-[#585163]">
-                        Add friends in Social to send events.
+                        {es
+                          ? "Agrega amigos en Social para enviar eventos."
+                          : "Add friends in Social to send events."}
                       </p>
                     )}
                   </div>
@@ -532,7 +572,7 @@ export function PinFlipModal() {
                 )}
 
                 <p className="text-xs text-[#585163]">
-                  Verified Source:{" "}
+                  {es ? "Fuente verificada:" : "Verified Source:"}{" "}
                   <a
                     href={ev.source_url}
                     target="_blank"
@@ -541,7 +581,7 @@ export function PinFlipModal() {
                   >
                     {ev.source_url}
                   </a>
-                  {ev.image_credit ? ` · Photo: ${ev.image_credit}` : ""}
+                  {ev.image_credit ? ` · ${es ? "Foto:" : "Photo:"} ${ev.image_credit}` : ""}
                 </p>
               </div>
             </div>

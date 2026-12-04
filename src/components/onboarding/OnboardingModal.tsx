@@ -375,7 +375,10 @@ export function OnboardingModal() {
                   {step === 1 && (
                     <div className="space-y-4">
                       <p className="rounded-xl border border-[#EEEDF2] bg-[#F8F7FA] p-3 text-xs text-[#585163]">
-                        <strong className="text-[#1E0A3C]">Optional:</strong> Used only to bring age-relevant programs like teen clubs or seniors (60+) socials near the top.
+                        <strong className="text-[#1E0A3C]">{es ? "Opcional:" : "Optional:"}</strong>{" "}
+                        {es
+                          ? "Se usa solo para mostrar primero programas relevantes para tu edad."
+                          : "Used only to bring age-relevant programs like teen clubs or seniors (60+) socials near the top."}
                       </p>
                       <div className="grid gap-2.5 sm:grid-cols-2">
                         {AGE_RANGES.map((opt, idx) => {
@@ -397,7 +400,7 @@ export function OnboardingModal() {
                                   : "border-[#EEEDF2] bg-[#F8F7FA] text-[#1E0A3C] hover:bg-[#EEEDF2]"
                               }`}
                             >
-                              <span>{opt.label}</span>
+                              <span>{es ? opt.labelEs : opt.label}</span>
                               {active && (
                                 <motion.span
                                   initial={{ scale: 0.5, opacity: 0 }}
@@ -418,10 +421,12 @@ export function OnboardingModal() {
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-sm text-[#585163]">
-                          Selected categories guide how your community listings are ranked.
+                          {es
+                            ? "Las categorías seleccionadas ordenan tus listados locales."
+                            : "Selected categories guide how your community listings are ranked."}
                         </p>
                         <span className="shrink-0 rounded-full bg-[#FFF0EB] px-2.5 py-0.5 text-[11px] font-bold text-[#D1410C]">
-                          {interests.length} selected
+                          {es ? `${interests.length} seleccionados` : `${interests.length} selected`}
                         </span>
                       </div>
                       <div className="grid gap-2.5 sm:grid-cols-2">
@@ -445,7 +450,9 @@ export function OnboardingModal() {
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="font-display text-base font-bold text-[#1E0A3C]">{cat.label}</span>
+                                <span className="font-display text-base font-bold text-[#1E0A3C]">
+                                  {es ? cat.labelEs : cat.label}
+                                </span>
                                 <span className="flex items-center gap-1.5">
                                   {selected && (
                                     <motion.span
@@ -463,7 +470,9 @@ export function OnboardingModal() {
                                   />
                                 </span>
                               </div>
-                              <p className="mt-1 text-xs text-[#585163]">{cat.description}</p>
+                              <p className="mt-1 text-xs text-[#585163]">
+                                {es ? cat.descriptionEs : cat.description}
+                              </p>
                             </motion.button>
                           );
                         })}
@@ -474,7 +483,9 @@ export function OnboardingModal() {
                   {step === 3 && (
                     <div className="space-y-4">
                       <p className="text-sm text-[#585163]">
-                        Optional: Pick hobbies or add your own to surface matching workshops.
+                        {es
+                          ? "Opcional: Elige pasatiempos o agrega los tuyos para encontrar talleres."
+                          : "Optional: Pick hobbies or add your own to surface matching workshops."}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {HOBBY_SUGGESTIONS.map((h, idx) => {
@@ -520,14 +531,14 @@ export function OnboardingModal() {
                           type="text"
                           value={customHobby}
                           onChange={(e) => setCustomHobby(e.target.value)}
-                          placeholder="Add another hobby (e.g., Astronomy)..."
+                          placeholder={es ? "Agrega otro pasatiempo (ej., Astronomía)..." : "Add another hobby (e.g., Astronomy)..."}
                           className="flex-1 rounded-full border border-[#D2D0D7] bg-[#F8F7FA] px-4 py-2 text-sm text-[#1E0A3C] focus:border-[#D95D24] focus:bg-white focus:outline-none"
                         />
                         <button
                           type="submit"
                           className="cursor-pointer rounded-full border border-[#D2D0D7] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#1E0A3C] transition-colors hover:border-[#D1410C] hover:text-[#D1410C]"
                         >
-                          Add
+                          {es ? "Agregar" : "Add"}
                         </button>
                       </form>
                     </div>
@@ -537,10 +548,15 @@ export function OnboardingModal() {
                     <div className="space-y-5">
                       <div>
                         <h2 className="font-display text-base font-semibold text-[#1E0A3C]">
-                          I am a... <span className="text-xs font-normal text-[#585163]">(Optional)</span>
+                          {es ? "Soy..." : "I am a..."}{" "}
+                          <span className="text-xs font-normal text-[#585163]">
+                            ({es ? "Opcional" : "Optional"})
+                          </span>
                         </h2>
                         <p className="mt-0.5 text-xs text-[#585163]">
-                          Helps organize student volunteer opportunities, parent outings, or seniors (60+) meetups.
+                          {es
+                            ? "Ayuda a destacar oportunidades de voluntariado estudiantil, salidas familiares o reuniones 60+."
+                            : "Helps organize student volunteer opportunities, parent outings, or seniors (60+) meetups."}
                         </p>
                         <div className="mt-2.5 flex flex-wrap gap-2">
                           {AUDIENCE_CHIPS.map((chip) => {
@@ -559,7 +575,7 @@ export function OnboardingModal() {
                                 }`}
                               >
                                 {selected && <Check className="h-3 w-3" aria-hidden="true" />}
-                                <span>{chip.label}</span>
+                                <span>{es ? chip.labelEs : chip.label}</span>
                               </motion.button>
                             );
                           })}
@@ -568,10 +584,15 @@ export function OnboardingModal() {
 
                       <div>
                         <h2 className="font-display text-base font-semibold text-[#1E0A3C]">
-                          Accessibility needs <span className="text-xs font-normal text-[#585163]">(Optional)</span>
+                          {es ? "Necesidades de accesibilidad" : "Accessibility needs"}{" "}
+                          <span className="text-xs font-normal text-[#585163]">
+                            ({es ? "Opcional" : "Optional"})
+                          </span>
                         </h2>
                         <p className="mt-0.5 text-xs text-[#585163]">
-                          Surfaces venues with wheelchair access, ASL/captions, sensory-friendly hours, or large print.
+                          {es
+                            ? "Destaca lugares con acceso en silla de ruedas, ASL/subtítulos, horarios sensoriales o letra grande."
+                            : "Surfaces venues with wheelchair access, ASL/captions, sensory-friendly hours, or large print."}
                         </p>
                         <div className="mt-2.5 flex flex-wrap gap-2">
                           {ACCESS_NEEDS_CHIPS.map((chip) => {
@@ -590,7 +611,7 @@ export function OnboardingModal() {
                                 }`}
                               >
                                 {selected && <Check className="h-3 w-3" aria-hidden="true" />}
-                                <span>{chip.label}</span>
+                                <span>{es ? chip.labelEs : chip.label}</span>
                               </motion.button>
                             );
                           })}

@@ -651,7 +651,7 @@ export default function AccountPage() {
                 >
                   {AGE_RANGES.map((opt) => (
                     <option key={opt.value} value={opt.value}>
-                      {opt.label}
+                      {es ? opt.labelEs : opt.label}
                     </option>
                   ))}
                 </select>
@@ -718,7 +718,7 @@ export default function AccountPage() {
                     }`}
                   >
                     {active && <Check className="h-3 w-3" aria-hidden="true" />}
-                    <span>{cat.label}</span>
+                    <span>{es ? cat.labelEs : cat.label}</span>
                   </button>
                 );
               })}
@@ -744,7 +744,7 @@ export default function AccountPage() {
                       }`}
                     >
                       {active && <Check className="h-3 w-3" aria-hidden="true" />}
-                      <span>{chip.label}</span>
+                      <span>{es ? chip.labelEs : chip.label}</span>
                     </button>
                   );
                 })}
@@ -778,7 +778,7 @@ export default function AccountPage() {
                     }`}
                   >
                     {active && <Check className="h-3 w-3" aria-hidden="true" />}
-                    <span>{chip.label}</span>
+                    <span>{es ? chip.labelEs : chip.label}</span>
                   </button>
                 );
               })}

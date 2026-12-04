@@ -93,7 +93,11 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
     }
     if (clean.length < 3) {
       setUsernameStatus("invalid");
-      setUsernameReason("Use at least 3 characters (letters, numbers, or underscores).");
+      setUsernameReason(
+        es
+          ? "Usa al menos 3 caracteres (letras, números o guiones bajos)."
+          : "Use at least 3 characters (letters, numbers, or underscores).",
+      );
       return;
     }
 
@@ -105,21 +109,22 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
         setUsernameReason("");
       } else {
         setUsernameStatus("taken");
-        setUsernameReason(res.reason ?? "That username is already taken");
+        setUsernameReason(res.reason ?? (es ? "Ese usuario ya está en uso" : "That username is already taken"));
       }
     }, 300);
 
     return () => window.clearTimeout(timer);
-  }, [username]);
+  }, [username, es]);
 
   // Password strength helper
   const passwordStrength = (() => {
     if (!password) return { label: "", level: 0 };
-    if (password.length < 6) return { label: "Too short (min 6 chars)", level: 1 };
+    if (password.length < 6)
+      return { label: es ? "Muy corta (mín. 6 caracteres)" : "Too short (min 6 chars)", level: 1 };
     const hasNumOrSym = /[0-9!@#$%^&*]/.test(password);
-    if (password.length >= 10 && hasNumOrSym) return { label: "Strong", level: 3 };
-    if (password.length >= 8 || hasNumOrSym) return { label: "Good", level: 2 };
-    return { label: "Fair", level: 1 };
+    if (password.length >= 10 && hasNumOrSym) return { label: es ? "Fuerte" : "Strong", level: 3 };
+    if (password.length >= 8 || hasNumOrSym) return { label: es ? "Buena" : "Good", level: 2 };
+    return { label: es ? "Aceptable" : "Fair", level: 1 };
   })();
 
   const goToStep = (next: 1 | 2 | 3 | 4) => {
@@ -135,11 +140,11 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
     setResetStatus(null);
 
     if (!email.trim() || !email.includes("@")) {
-      setSubmitError("Please enter a valid email address.");
+      setSubmitError(es ? "Ingresa un correo electrónico válido." : "Please enter a valid email address.");
       return;
     }
     if (password.length < 6) {
-      setSubmitError("Password must be at least 6 characters.");
+      setSubmitError(es ? "La contraseña debe tener al menos 6 caracteres." : "Password must be at least 6 characters.");
       return;
     }
 
@@ -149,7 +154,9 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
 
     if (exists) {
       setEmailAlreadyExists(true);
-      setSubmitError("An account with this email already exists.");
+      setSubmitError(
+        es ? "Ya existe una cuenta con este correo." : "An account with this email already exists.",
+      );
       return;
     }
 
@@ -164,11 +171,15 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
   const handleStep2Continue = (e: React.FormEvent) => {
     e.preventDefault();
     if (!displayName.trim()) {
-      setSubmitError("Please enter your display name.");
+      setSubmitError(es ? "Ingresa tu nombre para mostrar." : "Please enter your display name.");
       return;
     }
     if (usernameStatus !== "available") {
-      setSubmitError("Please choose an available @username before continuing.");
+      setSubmitError(
+        es
+          ? "Elige un @usuario disponible antes de continuar."
+          : "Please choose an available @username before continuing.",
+      );
       return;
     }
     goToStep(3);
@@ -209,18 +220,18 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
     setSubmitting(false);
 
     if (!res.ok) {
-      setSubmitError(res.error ?? "Could not create your account.");
+      setSubmitError(res.error ?? (es ? "No se pudo crear tu cuenta." : "Could not create your account."));
       return;
     }
 
-    const finalName = displayName.trim() || "Neighbor";
+    const finalName = displayName.trim() || (es ? "Vecino" : "Neighbor");
     triggerWelcomeWipe(finalName, () => {
       setSignupFlowActive(false);
       router.push("/");
     });
   }
 
-  const normalizedHandle = normalizeUsername(username) || "your_handle";
+  const normalizedHandle = normalizeUsername(username) || (es ? "tu_usuario" : "your_handle");
   const progressPct = (step / 4) * 100;
 
   return (
@@ -234,7 +245,7 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
 
           <div className="flex items-center gap-3">
             <span className="text-xs font-semibold tracking-wide text-[#585163]">
-              Step {step} of 4
+              {es ? `Paso ${step} de 4` : `Step ${step} of 4`}
             </span>
           </div>
 
@@ -302,20 +313,22 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
               <form onSubmit={handleStep1Continue} className="space-y-6">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#D95D24]">
-                    Join Tampa Bay&apos;s Community Hub
+                    {es ? "Únete al Centro Comunitario de Tampa Bay" : "Join Tampa Bay's Community Hub"}
                   </p>
                   <h1 className="font-display mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#172623] sm:text-4xl">
-                    Create your account
+                    {es ? "Crea tu cuenta" : "Create your account"}
                   </h1>
                   <p className="mt-2 text-sm text-[#585163]">
-                    Discover local events, ongoing services, and neighborhood circles in the Greater Tampa Bay area.
+                    {es
+                      ? "Descubre eventos locales, servicios continuos y círculos vecinales en el área metropolitana de Tampa Bay."
+                      : "Discover local events, ongoing services, and neighborhood circles in the Greater Tampa Bay area."}
                   </p>
                 </div>
 
                 <div className="space-y-4">
                   <div>
                     <label htmlFor="onboard-email" className="block text-xs font-semibold text-[#172623]">
-                      Email address
+                      {es ? "Correo electrónico" : "Email address"}
                     </label>
                     <input
                       id="onboard-email"
@@ -329,14 +342,14 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                         setResetStatus(null);
                         setSubmitError(null);
                       }}
-                      placeholder="you@example.com"
+                      placeholder={es ? "tu@ejemplo.com" : "you@example.com"}
                       className="mt-1.5 h-12 w-full rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-4 text-sm text-[#172623] placeholder:text-[#716B7A] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="onboard-password" className="block text-xs font-semibold text-[#172623]">
-                      Password
+                      {es ? "Contraseña" : "Password"}
                     </label>
                     <div className="relative mt-1.5">
                       <input
@@ -347,13 +360,21 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                         autoComplete="new-password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="At least 6 characters"
+                        placeholder={es ? "Mínimo 6 caracteres" : "At least 6 characters"}
                         className="h-12 w-full rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] pl-4 pr-11 text-sm text-[#172623] placeholder:text-[#716B7A] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        aria-label={
+                          showPassword
+                            ? es
+                              ? "Ocultar contraseña"
+                              : "Hide password"
+                            : es
+                              ? "Mostrar contraseña"
+                              : "Show password"
+                        }
                         className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-md p-1 text-[#585163] hover:text-[#172623]"
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -408,14 +429,14 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                           onClick={() => void handleSendPasswordReset()}
                           className="cursor-pointer rounded-md bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#172623] shadow-2xs hover:bg-[#F7F8F7]"
                         >
-                          Send password reset link
+                          {es ? "Enviar enlace de recuperación" : "Send password reset link"}
                         </button>
                         <button
                           type="button"
                           onClick={onSwitchToSignIn}
                           className="cursor-pointer text-xs font-semibold text-[#D95D24] underline underline-offset-2"
                         >
-                          Sign in instead
+                          {es ? "Iniciar sesión en su lugar" : "Sign in instead"}
                         </button>
                       </div>
                     )}
@@ -439,11 +460,11 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                   {checkingEmail ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      <span>Checking email...</span>
+                      <span>{es ? "Verificando correo..." : "Checking email..."}</span>
                     </>
                   ) : (
                     <>
-                      <span>Continue</span>
+                      <span>{es ? "Continuar" : "Continue"}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </>
                   )}
@@ -456,20 +477,22 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
               <form onSubmit={handleStep2Continue} className="space-y-6">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#D95D24]">
-                    Neighbor Identity
+                    {es ? "Identidad de Vecino" : "Neighbor Identity"}
                   </p>
                   <h1 className="font-display mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#172623]">
-                    How should neighbors see you?
+                    {es ? "¿Cómo te verán tus vecinos?" : "How should neighbors see you?"}
                   </h1>
                   <p className="mt-2 text-sm text-[#585163]">
-                    Choose a display name, a unique @handle, and an optional short bio.
+                    {es
+                      ? "Elige un nombre para mostrar, un @usuario único y una biografía corta opcional."
+                      : "Choose a display name, a unique @handle, and an optional short bio."}
                   </p>
                 </div>
 
                 <div className="space-y-4">
                   <div>
                     <label htmlFor="onboard-name" className="block text-xs font-semibold text-[#172623]">
-                      Display Name
+                      {es ? "Nombre para mostrar" : "Display Name"}
                     </label>
                     <input
                       id="onboard-name"
@@ -477,14 +500,14 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                       required
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
-                      placeholder="e.g., Jordan Rivera"
+                      placeholder={es ? "ej., Jordan Rivera" : "e.g., Jordan Rivera"}
                       className="mt-1.5 h-12 w-full rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-4 text-sm text-[#172623] placeholder:text-[#716B7A] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="onboard-username" className="block text-xs font-semibold text-[#172623]">
-                      Unique Username
+                      {es ? "Usuario único" : "Unique Username"}
                     </label>
                     <div className="relative mt-1.5 flex h-12 items-center rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-3.5 focus-within:border-[#D95D24] focus-within:ring-2 focus-within:ring-[#D95D24]/20">
                       <span className="mr-1 text-sm font-semibold text-[#716B7A]">@</span>
@@ -506,7 +529,9 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                       {usernameStatus === "available" && (
                         <p className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E6F5E]">
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>@{normalizedHandle} is available</span>
+                          <span>
+                            @{normalizedHandle} {es ? "está disponible" : "is available"}
+                          </span>
                         </p>
                       )}
                       {(usernameStatus === "taken" || usernameStatus === "invalid") && (
@@ -521,7 +546,10 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                   <div>
                     <div className="flex items-center justify-between">
                       <label htmlFor="onboard-bio" className="block text-xs font-semibold text-[#172623]">
-                        Short Biography <span className="font-normal text-[#716B7A]">(Optional)</span>
+                        {es ? "Biografía corta" : "Short Biography"}{" "}
+                        <span className="font-normal text-[#716B7A]">
+                          ({es ? "Opcional" : "Optional"})
+                        </span>
                       </label>
                       <span className="text-[11px] font-medium text-[#716B7A]">
                         {bio.length}/160
@@ -533,7 +561,11 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                       maxLength={160}
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
-                      placeholder="New Sunroom neighbor in Pasco & Hillsborough."
+                      placeholder={
+                        es
+                          ? "Nuevo vecino de Sunroom en Tampa Bay."
+                          : "New Sunroom neighbor in Pasco & Hillsborough."
+                      }
                       className="mt-1.5 w-full resize-none rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-4 py-3 text-sm text-[#172623] placeholder:text-[#716B7A] focus:border-[#D95D24] focus:outline-none focus:ring-2 focus:ring-[#D95D24]/20"
                     />
                   </div>
@@ -542,7 +574,7 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                 {/* Live Mini Preview Card */}
                 <div className="rounded-xl bg-[#F7F8F7] p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#716B7A]">
-                    Community Circles Preview
+                    {es ? "Vista previa en Círculos" : "Community Circles Preview"}
                   </p>
                   <div className="mt-2.5 flex items-start gap-3 rounded-lg bg-[#FFFFFF] p-3.5 shadow-2xs">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D95D24] text-sm font-bold text-white">
@@ -554,7 +586,10 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                       </p>
                       <p className="text-xs font-medium text-[#2E6F5E]">@{normalizedHandle}</p>
                       <p className="mt-1 text-xs text-[#585163]">
-                        {bio.trim() || "New Sunroom neighbor in Pasco & Hillsborough."}
+                        {bio.trim() ||
+                          (es
+                            ? "Nuevo vecino de Sunroom en Tampa Bay."
+                            : "New Sunroom neighbor in Pasco & Hillsborough.")}
                       </p>
                     </div>
                   </div>
@@ -573,14 +608,14 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                     className="inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#172623] hover:bg-[#F7F8F7]"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    <span>Back</span>
+                    <span>{es ? "Atrás" : "Back"}</span>
                   </button>
                   <button
                     type="submit"
                     disabled={usernameStatus !== "available" || !displayName.trim()}
                     className="inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-[#D95D24] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#C24E1A] disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    <span>Continue</span>
+                    <span>{es ? "Continuar" : "Continue"}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -592,13 +627,15 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
               <div className="space-y-6">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#D95D24]">
-                    Personalize Your Feed
+                    {es ? "Personaliza tu feed" : "Personalize Your Feed"}
                   </p>
                   <h1 className="font-display mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#172623]">
-                    What brings you to Sunroom?
+                    {es ? "¿Qué te trae a Sunroom?" : "What brings you to Sunroom?"}
                   </h1>
                   <p className="mt-2 text-sm text-[#585163]">
-                    Pick a few topics to personalize your Tampa Bay feed.
+                    {es
+                      ? "Elige algunos temas para personalizar tu feed de Tampa Bay."
+                      : "Pick a few topics to personalize your Tampa Bay feed."}
                   </p>
                 </div>
 
@@ -618,8 +655,12 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                         }`}
                       >
                         <div>
-                          <p className="font-display text-sm font-bold text-[#172623]">{cat.label}</p>
-                          <p className="mt-0.5 text-xs text-[#585163]">{cat.description}</p>
+                          <p className="font-display text-sm font-bold text-[#172623]">
+                            {es ? cat.labelEs : cat.label}
+                          </p>
+                          <p className="mt-0.5 text-xs text-[#585163]">
+                            {es ? cat.descriptionEs : cat.description}
+                          </p>
                         </div>
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
@@ -642,14 +683,14 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                     className="inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#172623] hover:bg-[#F7F8F7]"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    <span>Back</span>
+                    <span>{es ? "Atrás" : "Back"}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => goToStep(4)}
                     className="inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-[#D95D24] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#C24E1A]"
                   >
-                    <span>Continue</span>
+                    <span>{es ? "Continuar" : "Continue"}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -662,10 +703,12 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#D95D24]">
-                      Optional Preferences
+                      {es ? "Preferencias opcionales" : "Optional Preferences"}
                     </p>
                     <h1 className="font-display mt-2 text-3xl font-extrabold tracking-[-0.02em] text-[#172623]">
-                      Tailor accessibility &amp; local recommendations
+                      {es
+                        ? "Adapta la accesibilidad y recomendaciones locales"
+                        : "Tailor accessibility & local recommendations"}
                     </h1>
                   </div>
                   <button
@@ -674,22 +717,29 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                     onClick={() => void completeSignup(true)}
                     className="mt-2 shrink-0 cursor-pointer text-xs font-semibold text-[#585163] underline underline-offset-2 hover:text-[#172623]"
                   >
-                    Skip for now
+                    {es ? "Omitir por ahora" : "Skip for now"}
                   </button>
                 </div>
 
                 <div className="flex items-center gap-2.5 rounded-xl bg-[#F7F8F7] px-4 py-3 text-xs text-[#585163]">
                   <Lock className="h-4 w-4 shrink-0 text-[#2E6F5E]" aria-hidden="true" />
                   <span>
-                    <strong className="font-semibold text-[#172623]">Private by default:</strong>{" "}
-                    These details only rank local programs and accessibility tags for you—never shared publicly.
+                    <strong className="font-semibold text-[#172623]">
+                      {es ? "Privado por defecto:" : "Private by default:"}
+                    </strong>{" "}
+                    {es
+                      ? "Estos detalles solo ordenan programas locales y etiquetas de accesibilidad para ti—nunca se comparten públicamente."
+                      : "These details only rank local programs and accessibility tags for you—never shared publicly."}
                   </span>
                 </div>
 
                 {/* Age Range */}
                 <div>
                   <label htmlFor="onboard-age" className="block text-xs font-semibold text-[#172623]">
-                    Age Range <span className="font-normal text-[#716B7A]">(Optional)</span>
+                    {es ? "Rango de edad" : "Age Range"}{" "}
+                    <span className="font-normal text-[#716B7A]">
+                      ({es ? "Opcional" : "Optional"})
+                    </span>
                   </label>
                   <select
                     id="onboard-age"
@@ -699,7 +749,7 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                   >
                     {AGE_RANGES.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        {opt.label}
+                        {es ? opt.labelEs : opt.label}
                       </option>
                     ))}
                   </select>
@@ -708,7 +758,10 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                 {/* I am a... */}
                 <div>
                   <p className="text-xs font-semibold text-[#172623]">
-                    I am a... <span className="font-normal text-[#716B7A]">(Optional)</span>
+                    {es ? "Soy..." : "I am a..."}{" "}
+                    <span className="font-normal text-[#716B7A]">
+                      ({es ? "Opcional" : "Optional"})
+                    </span>
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {AUDIENCE_CHIPS.map((chip) => {
@@ -725,7 +778,7 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                               : "bg-[#F7F8F7] text-[#3A3247] hover:bg-[#EEEDF2]"
                           }`}
                         >
-                          {chip.label}
+                          {es ? chip.labelEs : chip.label}
                         </button>
                       );
                     })}
@@ -735,7 +788,10 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                 {/* Accessibility Needs */}
                 <div>
                   <p className="text-xs font-semibold text-[#172623]">
-                    Accessibility Needs <span className="font-normal text-[#716B7A]">(Optional)</span>
+                    {es ? "Necesidades de accesibilidad" : "Accessibility Needs"}{" "}
+                    <span className="font-normal text-[#716B7A]">
+                      ({es ? "Opcional" : "Optional"})
+                    </span>
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {ACCESS_NEEDS_CHIPS.map((chip) => {
@@ -752,7 +808,7 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                               : "bg-[#F7F8F7] text-[#3A3247] hover:bg-[#EEEDF2]"
                           }`}
                         >
-                          {chip.label}
+                          {es ? chip.labelEs : chip.label}
                         </button>
                       );
                     })}
@@ -772,7 +828,7 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                     className="inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#D2D0D7] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#172623] hover:bg-[#F7F8F7]"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    <span>Back</span>
+                    <span>{es ? "Atrás" : "Back"}</span>
                   </button>
                   <button
                     type="button"
@@ -785,7 +841,15 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                     ) : (
                       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     )}
-                    <span>{submitting ? "Creating your Sunroom..." : "Enter Sunroom"}</span>
+                    <span>
+                      {submitting
+                        ? es
+                          ? "Creando tu Sunroom..."
+                          : "Creating your Sunroom..."
+                        : es
+                          ? "Entrar a Sunroom"
+                          : "Enter Sunroom"}
+                    </span>
                   </button>
                 </div>
               </div>

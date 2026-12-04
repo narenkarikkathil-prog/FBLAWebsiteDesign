@@ -321,7 +321,7 @@ export default function HomePage() {
                         : "bg-[#F8F7FA] text-[#3A3247] hover:bg-[#EEEDF2]"
                     }`}
                   >
-                    {cat.label}
+                    {es ? cat.labelEs : cat.label}
                   </button>
                 );
               })}
