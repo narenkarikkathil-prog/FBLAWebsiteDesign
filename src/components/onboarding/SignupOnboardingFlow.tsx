@@ -308,7 +308,7 @@ export function SignupOnboardingFlow({ onSwitchToSignIn }: SignupOnboardingFlowP
                     Create your account
                   </h1>
                   <p className="mt-2 text-sm text-[#585163]">
-                    Discover local events, ongoing services, and neighborhood circles across 6 Tampa Bay counties.
+                    Discover local events, ongoing services, and neighborhood circles in the Greater Tampa Bay area.
                   </p>
                 </div>
 

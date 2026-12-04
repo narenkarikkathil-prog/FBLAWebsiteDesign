@@ -76,7 +76,7 @@ export default function SourcesPage() {
           <p className="mt-2 text-sm text-[#585163]">
             {es
               ? "Cada listado enlaza con un calendario oficial en los 6 condados de Tampa Bay. Última sincronización: "
-              : "Every listing links back to an official calendar across 6 Tampa Bay counties. Last synced "}
+              : "Every listing links back to an official calendar in the Greater Tampa Bay area. Last synced "}
             <strong className="font-semibold text-[#1E0A3C]">
               {new Date(syncedAt).toLocaleDateString(es ? "es-US" : "en-US", {
                 timeZone: TAMPA_BAY_TIMEZONE,

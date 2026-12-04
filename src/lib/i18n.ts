@@ -73,7 +73,7 @@ const DICT = {
     resetA11y: "Reset Accessibility Settings",
     heroWelcomePrefix: "Welcome back,",
     heroGuestTitle: "Your neighborhood community hub",
-    heroSubtitle: "Events, ongoing local services, and 24/7 support across 6 Tampa Bay counties.",
+    heroSubtitle: "Events, ongoing local services, and 24/7 support in the Greater Tampa Bay area.",
     tuneInterests: "Tune Interests",
     suggestResource: "Suggest a Resource",
     tabEvents: "Upcoming Events",

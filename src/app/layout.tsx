@@ -24,9 +24,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Sunroom | Tampa Bay 6-County Community Hub (FBLA 2026–2027)",
+  title: "Sunroom",
   description:
-    "Discover local events, ongoing community services, 24/7 helplines, senior (60+) programs, and sensory-friendly outings across 6 Tampa Bay & surrounding Florida counties.",
+    "Discover local events, ongoing community services, 24/7 helplines, senior (60+) programs, and sensory-friendly outings in the Greater Tampa Bay area.",
 };
 
 export default function RootLayout({

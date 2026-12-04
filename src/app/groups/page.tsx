@@ -184,7 +184,7 @@ export default function GroupsPage() {
           <p className="mt-1 text-sm text-[#585163]">
             {es
               ? "Reúne salidas con amigos, añade notas y arma planes en los 6 condados."
-              : "Collect outings with friends, leave notes, and plan together across 6 counties."}
+              : "Collect outings with friends, leave notes, and plan together in the Greater Tampa Bay area."}
           </p>
         </div>
 

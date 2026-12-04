@@ -271,7 +271,7 @@ export function OnboardingModal() {
             >
               {es
                 ? `Personalizando ${interests.length || 4} intereses en 6 condados de Tampa Bay.`
-                : `Curating ${interests.length || 4} interests across 6 Tampa Bay counties.`}
+                : `Curating ${interests.length || 4} interests in the Greater Tampa Bay area.`}
             </motion.p>
 
             {/* Sleek Shimmer Progress Bar */}

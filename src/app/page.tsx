@@ -230,7 +230,7 @@ export default function HomePage() {
           <p className="mt-1 text-sm text-[#585163]">
             {es
               ? "Reuniones vecinales, clases y apoyo local en los 6 condados."
-              : "Neighborhood gatherings, classes, and local help across 6 counties."}
+              : "Neighborhood gatherings, classes, and local help in the Greater Tampa Bay area."}
           </p>
         </div>
 

@@ -56,7 +56,7 @@ export function SunroomIntroPage() {
       icon: Compass,
       bg: "#FFF0EB",
       color: "#D1410C",
-      title: locale === "es" ? "Eventos y Servicios en 6 Condados" : "Events & Services Across 6 Counties",
+      title: locale === "es" ? "Eventos y Servicios en Tampa Bay" : "Events & Services in the Greater Tampa Bay Area",
       body:
         locale === "es"
           ? `Explora ${events.length}+ eventos locales y ${services.length}+ organizaciones continuas (despensas, clínicas, ayuda legal y adultos mayores).`

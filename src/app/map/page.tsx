@@ -128,7 +128,7 @@ export default function MapDiscoveryPage() {
           <p className="text-xs font-medium text-[#585163] sm:text-sm">
             {es
               ? `${filteredEvents.length} eventos y ${filteredServices.length} servicios en 6 condados`
-              : `${filteredEvents.length} events & ${filteredServices.length} services across 6 counties`}
+              : `${filteredEvents.length} events & ${filteredServices.length} services in the Greater Tampa Bay area`}
           </p>
         </div>
 
