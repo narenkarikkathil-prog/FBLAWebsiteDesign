@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Bookmark, CalendarDays, CalendarPlus, ExternalLink, LayoutGrid, List, Lock, Printer, Star } from "lucide-react";
+import { Bookmark, CalendarDays, Download, ExternalLink, LayoutGrid, List, Lock, Printer, Star } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { filterGroupsForUser } from "@/lib/data-client";
 import type { CommunityEvent, EventVisibility } from "@/types/sunroom";
@@ -270,7 +270,7 @@ export default function MyStuffPage() {
             onClick={() => downloadEventsIcs(exportableEvents)}
             className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#D1410C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#B8380A] disabled:cursor-not-allowed disabled:opacity-45"
           >
-            <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+            <Download className="h-4 w-4" aria-hidden="true" />
             <span>{t("exportIcs")}</span>
           </button>
         </div>
