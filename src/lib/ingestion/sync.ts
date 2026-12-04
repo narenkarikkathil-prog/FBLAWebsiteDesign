@@ -15,14 +15,21 @@ export interface SyncReport {
 }
 
 export function deduplicateEvents(events: CommunityEvent[]): CommunityEvent[] {
-  const seen = new Map<string, CommunityEvent>();
+  const seenIds = new Set<string>();
+  const seenTitleDate = new Set<string>();
+  const result: CommunityEvent[] = [];
   for (const ev of events) {
-    const key = `${ev.id}|${ev.title.toLowerCase().trim()}`;
-    if (!seen.has(key)) {
-      seen.set(key, ev);
+    const idKey = ev.id.trim();
+    const normTitle = ev.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const dateKey = `${normTitle}|${ev.start_time.slice(0, 10)}`;
+    if (seenIds.has(idKey) || seenTitleDate.has(dateKey)) {
+      continue;
     }
+    seenIds.add(idKey);
+    seenTitleDate.add(dateKey);
+    result.push(ev);
   }
-  return Array.from(seen.values()).sort(
+  return result.sort(
     (a, b) => new Date(a.start_time).getTime() - new Date(b.start_time).getTime(),
   );
 }

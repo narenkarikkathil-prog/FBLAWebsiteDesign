@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-28T16:15:27.496Z",
+  "syncedAt": "2026-12-04T20:03:30.228Z",
   "events": [
     {
       "id": "cur-elfers-senior-social",
@@ -232,41 +232,6 @@
       "status_updated_at": "2026-11-28T16:15:26.505Z",
       "image_url": "/images/events/coding_js.jpg",
       "image_credit": "Wikimedia Commons (Web Development Study Jam, CC BY-SA 2.0)"
-    },
-    {
-      "id": "cur-curtis-hixon-sunset-yoga",
-      "title": "Curtis Hixon Waterfront Sunset Community Yoga",
-      "org": "City of Tampa Parks & Recreation",
-      "description": "Bring a mat for a breezy all-levels community flow overlooking the Hillsborough River. Temporarily postponed due to forecast rain.",
-      "category": [
-        "sports"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "new_resident",
-        "student"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "start_time": "2026-11-29T23:00:00.000Z",
-      "end_time": "2026-11-30T00:00:00.000Z",
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9491,
-      "lng": -82.4609,
-      "source_url": "https://www.tampa.gov/parks-and-recreation",
-      "signup_url": "https://www.tampa.gov/parks-and-recreation",
-      "source_type": "hand_curated",
-      "status": "postponed",
-      "status_note": "Postponed to next Tuesday at 6:00 PM due to evening coastal showers.",
-      "status_updated_at": "2026-11-28T16:15:26.505Z",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)"
     },
     {
       "id": "cur-nami-pasco-connection",
@@ -609,40 +574,6 @@
       "image_credit": "Grace Family Church (gfcflorida.com)"
     },
     {
-      "id": "cur-polk-lakeland-farmers-market",
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Weekly Saturday morning curb market along Kentucky Avenue with Polk County citrus, plants, coffee, and live music.",
-      "category": [
-        "food",
-        "music"
-      ],
-      "audience_tags": [
-        "family",
-        "new_resident",
-        "seniors_60_plus"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "start_time": "2026-12-01T13:00:00.000Z",
-      "end_time": "2026-12-01T19:00:00.000Z",
-      "price": 0,
-      "price_label": "Free",
-      "location": "Downtown Lakeland Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0445,
-      "lng": -81.9547,
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "source_url": "https://downtownlkld.com/",
-      "signup_url": "https://downtownlkld.com/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z"
-    },
-    {
       "id": "cur-hillsborough-riverwalk-cleanup",
       "title": "Keep Tampa Bay Beautiful Riverwalk Volunteer Cleanup",
       "org": "Keep Tampa Bay Beautiful",
@@ -709,77 +640,6 @@
       "status_updated_at": "2026-11-28T16:15:26.505Z",
       "image_url": "/images/events/metromin_campus.jpg",
       "image_credit": "Metropolitan Ministries (metromin.org)"
-    },
-    {
-      "id": "cur-pinellas-stpete-saturday-market",
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market St. Pete",
-      "description": "One of the largest fresh-air markets in the Southeast with local Florida produce, baked goods, artisan crafts, and live acoustic music at Al Lang Stadium lot.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "family",
-        "new_resident",
-        "seniors_60_plus"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "start_time": "2026-12-01T14:00:00.000Z",
-      "end_time": "2026-12-01T19:00:00.000Z",
-      "price": 0,
-      "price_label": "Free",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7681,
-      "lng": -82.6333,
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z"
-    },
-    {
-      "id": "cur-manatee-bradenton-market",
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Saturday community market on Old Main Street with local produce, chef demos, free kids' crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "family",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "start_time": "2026-12-01T14:00:00.000Z",
-      "end_time": "2026-12-01T19:00:00.000Z",
-      "price": 0,
-      "price_label": "Free",
-      "location": "Old Main Street Bradenton",
-      "address": "400 12th St W, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4974,
-      "lng": -82.5736,
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z"
     },
     {
       "id": "cur-lol-senior-tech-help",
@@ -1022,76 +882,6 @@
       "status_updated_at": "2026-11-28T16:15:26.505Z",
       "image_url": "/images/events/yuengling_center.jpg",
       "image_credit": "Wikimedia Commons (Yuengling Center USF, Public Domain)"
-    },
-    {
-      "id": "cur-pinellas-dunedin-market",
-      "title": "Dunedin Downtown Market at John R. Lawrence Pioneer Park",
-      "org": "Tampa Bay Markets",
-      "description": "Weekly neighborhood market featuring local honey, fresh citrus, artisan breads, and shaded park seating.",
-      "category": [
-        "food",
-        "music"
-      ],
-      "audience_tags": [
-        "family",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "start_time": "2026-12-02T14:00:00.000Z",
-      "end_time": "2026-12-02T18:00:00.000Z",
-      "price": 0,
-      "price_label": "Free",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "source_url": "https://www.dunedin.gov/",
-      "signup_url": "https://www.dunedin.gov/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z"
-    },
-    {
-      "id": "cur-pinellas-gulfport-fresh-market",
-      "title": "Gulfport Tuesday Fresh Market on Beach Boulevard",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly open-air market steps from Boca Ciega Bay featuring local produce, handmade soaps, and acoustic street performers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "new_resident",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "start_time": "2026-12-02T14:00:00.000Z",
-      "end_time": "2026-12-02T19:00:00.000Z",
-      "price": 0,
-      "price_label": "Free",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7077,
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "source_url": "https://visitgulfportflorida.com/",
-      "signup_url": "https://visitgulfportflorida.com/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z"
     },
     {
       "id": "cur-ftb-pasco-pantry",
@@ -1364,75 +1154,6 @@
       "image_credit": "St. Timothy Catholic Church (sainttims.org)"
     },
     {
-      "id": "cur-glazer-sunshine-sunday",
-      "title": "Sunshine Sunday: Sensory-Friendly Museum Morning",
-      "org": "Glazer Children's Museum",
-      "description": "Early-morning low-sensory access with dimmed lights, lowered volume, capped attendance, and quiet calm-down spaces for neurodivergent kids.",
-      "category": [
-        "kids",
-        "learning"
-      ],
-      "audience_tags": [
-        "parent",
-        "student"
-      ],
-      "access_needs": [
-        "sensory_friendly",
-        "wheelchair"
-      ],
-      "start_time": "2026-12-03T13:00:00.000Z",
-      "end_time": "2026-12-03T15:00:00.000Z",
-      "price": 5,
-      "price_label": "$5 Reduced",
-      "location": "Glazer Children's Museum",
-      "address": "110 W Gasparilla Plaza, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4622,
-      "source_url": "https://glazermuseum.org/",
-      "signup_url": "https://glazermuseum.org/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z",
-      "image_url": "/images/events/glazer_museum.jpg",
-      "image_credit": "Wikimedia Commons (Glazer Children's Museum Tampa, CC BY-SA 2.0)"
-    },
-    {
-      "id": "cur-fumc-npr-breakfast",
-      "title": "Saturday Community Breakfast & Fresh Pantry Walk-Up",
-      "org": "First United Methodist Church of New Port Richey",
-      "description": "Free hot pancake breakfast and take-home produce bags open to every neighbor in West Pasco—no ID or registration required.",
-      "category": [
-        "food",
-        "volunteering"
-      ],
-      "audience_tags": [
-        "all_ages",
-        "seniors_60_plus",
-        "volunteer"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "start_time": "2026-12-03T13:30:00.000Z",
-      "end_time": "2026-12-03T16:00:00.000Z",
-      "price": 0,
-      "price_label": "Free",
-      "location": "FUMC Fellowship Hall",
-      "address": "5901 Indiana Ave, New Port Richey, FL 34652",
-      "county": "Pasco",
-      "lat": 28.2449,
-      "lng": -82.7185,
-      "source_url": "https://www.cityofnewportrichey.org/",
-      "signup_url": "https://www.cityofnewportrichey.org/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z",
-      "image_url": "/images/events/npr_corner.jpg",
-      "image_credit": "Wikimedia Commons (Downtown New Port Richey, CC BY-SA 4.0)"
-    },
-    {
       "id": "cur-wesley-chapel-pickleball",
       "title": "Wesley Chapel District Park Open Pickleball Ladder",
       "org": "Pasco County Parks & Recreation",
@@ -1532,40 +1253,6 @@
       "status_updated_at": "2026-11-28T16:15:26.505Z",
       "image_url": "/images/events/yoga_park.jpg",
       "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)"
-    },
-    {
-      "id": "cur-plant-city-strawberry-market",
-      "title": "Plant City Saturday Farmers Market & Fiddle Jam",
-      "org": "Plant City Main Street",
-      "description": "Locally grown Hillsborough strawberries, raw honey, fresh bread, and live bluegrass fiddling on the brick plaza.",
-      "category": [
-        "food",
-        "music"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "start_time": "2026-12-03T14:00:00.000Z",
-      "end_time": "2026-12-03T18:00:00.000Z",
-      "price": 0,
-      "price_label": "Free Entry",
-      "location": "McCall Park Downtown",
-      "address": "100 N Collins St, Plant City, FL 33563",
-      "county": "Hillsborough",
-      "lat": 28.0156,
-      "lng": -82.1228,
-      "source_url": "https://www.plantcitygov.com/",
-      "signup_url": "https://www.plantcitygov.com/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z",
-      "image_url": "/images/events/plant_city.jpg",
-      "image_credit": "Wikimedia Commons (Plant City Depot, CC BY 2.5)"
     },
     {
       "id": "cur-hillsborough-lettuce-lake",
@@ -1808,41 +1495,6 @@
       "image_credit": "Wikimedia Commons (USDA Food Bank Volunteers, Public Domain)"
     },
     {
-      "id": "cur-ybor-saturday-market",
-      "title": "Ybor City Saturday Fresh Market & Local Crafts",
-      "org": "Ybor City Chamber & Centennial Park",
-      "description": "Year-round open-air market featuring handmade ceramics, Cuban pastries, plants, and neighborhood musicians.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "start_time": "2026-12-04T14:00:00.000Z",
-      "end_time": "2026-12-04T19:00:00.000Z",
-      "price": 0,
-      "price_label": "Free Entry",
-      "location": "Centennial Park Ybor City",
-      "address": "1800 E 8th Ave, Tampa, FL 33605",
-      "county": "Hillsborough",
-      "lat": 27.9606,
-      "lng": -82.439,
-      "source_url": "https://ybormarket.com/",
-      "signup_url": "https://ybormarket.com/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z",
-      "image_url": "/images/events/ybor_city.jpg",
-      "image_credit": "Wikimedia Commons (Historic Ybor City, CC BY 2.0)"
-    },
-    {
       "id": "cur-pinellas-weedon-island-kayak",
       "title": "Weedon Island Mangrove Paddling Trail",
       "org": "Pinellas County Parks & Conservation",
@@ -2077,6 +1729,181 @@
       "image_credit": "Wikimedia Commons (Community Peer Group, CC BY-SA 4.0)"
     },
     {
+      "id": "cur-polk-lakeland-farmers-market",
+      "title": "Downtown Lakeland Farmers Curb Market",
+      "org": "Downtown Lakeland Partnership",
+      "description": "Weekly Saturday morning curb market along Kentucky Avenue with Polk County citrus, plants, coffee, and live music.",
+      "category": [
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "family",
+        "new_resident",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-05T13:00:00.000Z",
+      "end_time": "2026-12-05T19:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Downtown Lakeland Kentucky Ave",
+      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
+      "county": "Polk",
+      "lat": 28.0445,
+      "lng": -81.9547,
+      "image_url": "/images/events/farmers_market_2.jpg",
+      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
+      "source_url": "https://downtownlkld.com/",
+      "signup_url": "https://downtownlkld.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
+      "id": "cur-fumc-npr-breakfast",
+      "title": "Saturday Community Breakfast & Fresh Pantry Walk-Up",
+      "org": "First United Methodist Church of New Port Richey",
+      "description": "Free hot pancake breakfast and take-home produce bags open to every neighbor in West Pasco—no ID or registration required.",
+      "category": [
+        "food",
+        "volunteering"
+      ],
+      "audience_tags": [
+        "all_ages",
+        "seniors_60_plus",
+        "volunteer"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-05T13:30:00.000Z",
+      "end_time": "2026-12-05T15:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "FUMC Fellowship Hall",
+      "address": "5901 Indiana Ave, New Port Richey, FL 34652",
+      "county": "Pasco",
+      "lat": 28.2449,
+      "lng": -82.7185,
+      "source_url": "https://www.cityofnewportrichey.org/",
+      "signup_url": "https://www.cityofnewportrichey.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z",
+      "image_url": "/images/events/npr_corner.jpg",
+      "image_credit": "Wikimedia Commons (Downtown New Port Richey, CC BY-SA 4.0)"
+    },
+    {
+      "id": "cur-pinellas-stpete-saturday-market",
+      "title": "St. Petersburg Saturday Morning Market",
+      "org": "Saturday Morning Market St. Pete",
+      "description": "One of the largest fresh-air markets in the Southeast with local Florida produce, baked goods, artisan crafts, and live acoustic music at Al Lang Stadium lot.",
+      "category": [
+        "food",
+        "music",
+        "arts"
+      ],
+      "audience_tags": [
+        "family",
+        "new_resident",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-05T14:00:00.000Z",
+      "end_time": "2026-12-05T19:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Al Lang Stadium Lot",
+      "address": "230 1st St SE, St. Petersburg, FL 33701",
+      "county": "Pinellas",
+      "lat": 27.7681,
+      "lng": -82.6333,
+      "image_url": "/images/events/farmers_market.jpg",
+      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
+      "source_url": "https://saturdaymorningmarket.com/",
+      "signup_url": "https://saturdaymorningmarket.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
+      "id": "cur-manatee-bradenton-market",
+      "title": "Bradenton Public Market on Old Main Street",
+      "org": "Realize Bradenton",
+      "description": "Saturday community market on Old Main Street with local produce, chef demos, free kids' crafts, and live music.",
+      "category": [
+        "food",
+        "arts",
+        "kids"
+      ],
+      "audience_tags": [
+        "family",
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-05T14:00:00.000Z",
+      "end_time": "2026-12-05T19:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Old Main Street Bradenton",
+      "address": "400 12th St W, Bradenton, FL 34205",
+      "county": "Manatee",
+      "lat": 27.4974,
+      "lng": -82.5736,
+      "image_url": "/images/events/farmers_market.jpg",
+      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
+      "source_url": "https://www.realizebradenton.com/",
+      "signup_url": "https://www.realizebradenton.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
+      "id": "cur-ybor-saturday-market",
+      "title": "Ybor City Saturday Fresh Market & Local Crafts",
+      "org": "Ybor City Chamber & Centennial Park",
+      "description": "Year-round open-air market featuring handmade ceramics, Cuban pastries, plants, and neighborhood musicians.",
+      "category": [
+        "food",
+        "arts"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "parent",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-05T14:00:00.000Z",
+      "end_time": "2026-12-05T18:00:00.000Z",
+      "price": 0,
+      "price_label": "Free Entry",
+      "location": "Centennial Park Ybor City",
+      "address": "1800 E 8th Ave, Tampa, FL 33605",
+      "county": "Hillsborough",
+      "lat": 27.9606,
+      "lng": -82.439,
+      "source_url": "https://ybormarket.com/",
+      "signup_url": "https://ybormarket.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z",
+      "image_url": "/images/events/ybor_city.jpg",
+      "image_credit": "Wikimedia Commons (Historic Ybor City, CC BY 2.0)"
+    },
+    {
       "id": "cur-idlewild-night-to-shine",
       "title": "Special-Needs Buddy Volunteer Orientation (Night to Shine)",
       "org": "Idlewild Special Needs Ministry",
@@ -2251,6 +2078,42 @@
       "image_credit": "Wikimedia Commons (Ukulele Music, CC BY-SA 3.0)"
     },
     {
+      "id": "cur-pinellas-flbg-holiday-lights",
+      "title": "Holiday Lights in the Gardens",
+      "org": "Florida Botanical Gardens Foundation",
+      "description": "Walk through over a million twinkling holiday lights, laser projections, and festive displays across 30 acres of the Florida Botanical Gardens (nightly through Jan 3, 2027).",
+      "category": [
+        "arts",
+        "kids"
+      ],
+      "audience_tags": [
+        "family",
+        "seniors_60_plus",
+        "young_adult",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-12-05T22:30:00.000Z",
+      "end_time": "2026-12-06T02:30:00.000Z",
+      "price": 0,
+      "price_label": "Free ($10 suggested donation 12+)",
+      "location": "Florida Botanical Gardens",
+      "address": "12520 Ulmerton Rd, Largo, FL 33774",
+      "county": "Pinellas",
+      "lat": 27.8831,
+      "lng": -82.8087,
+      "image_url": "/images/events/garden.jpg",
+      "image_credit": "Wikimedia Commons (Community Garden, CC0)",
+      "source_url": "https://www.flbgfoundation.org/",
+      "signup_url": "https://www.flbgfoundation.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
+    },
+    {
       "id": "cur-aaapp-shine-workshop",
       "title": "AAAPP Medicare SHINE & Healthy Aging Workshop",
       "org": "Area Agency on Aging of Pasco-Pinellas",
@@ -2322,6 +2185,42 @@
       "status_updated_at": "2026-11-28T16:15:26.505Z"
     },
     {
+      "id": "cur-manatee-bishop-free-weekend",
+      "title": "The Bishop Museum Manatee County Free Resident Weekend",
+      "org": "The Bishop Museum of Science and Nature",
+      "description": "Manatee County residents receive free general admission to the museum, Parker Manatee Rehabilitation Habitat, and Planetarium shows (also offered Jan 9-10, 2027).",
+      "category": [
+        "learning",
+        "arts"
+      ],
+      "audience_tags": [
+        "family",
+        "student",
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "sensory_friendly"
+      ],
+      "start_time": "2026-12-06T17:00:00.000Z",
+      "end_time": "2026-12-06T22:00:00.000Z",
+      "price": 0,
+      "price_label": "Free (Manatee residents)",
+      "location": "The Bishop Museum of Science and Nature",
+      "address": "201 10th St W, Bradenton, FL 34205",
+      "county": "Manatee",
+      "lat": 27.4983,
+      "lng": -82.5717,
+      "image_url": "/images/events/aquarium_atrium.jpg",
+      "image_credit": "Wikimedia Commons (Florida Aquarium Atrium, CC BY-SA 3.0)",
+      "source_url": "https://bishopscience.org/",
+      "signup_url": "https://bishopscience.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
+    },
+    {
       "id": "cur-pinellas-tarpon-sponge-docks",
       "title": "Tarpon Springs Sponge Docks Heritage & Music Stroll",
       "org": "City of Tarpon Springs",
@@ -2355,6 +2254,41 @@
       "source_type": "hand_curated",
       "status": "active",
       "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
+      "id": "cur-curtis-hixon-sunset-yoga",
+      "title": "Curtis Hixon Waterfront Sunset Community Yoga",
+      "org": "City of Tampa Parks & Recreation",
+      "description": "Bring a mat for a breezy all-levels community flow overlooking the Hillsborough River. Temporarily postponed due to forecast rain.",
+      "category": [
+        "sports"
+      ],
+      "audience_tags": [
+        "young_adult",
+        "new_resident",
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-06T23:00:00.000Z",
+      "end_time": "2026-12-07T00:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Curtis Hixon Waterfront Park",
+      "address": "600 N Ashley Dr, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9491,
+      "lng": -82.4609,
+      "source_url": "https://www.tampa.gov/parks-and-recreation",
+      "signup_url": "https://www.tampa.gov/parks-and-recreation",
+      "source_type": "hand_curated",
+      "status": "postponed",
+      "status_note": "Postponed to next Tuesday at 6:00 PM due to evening coastal showers.",
+      "status_updated_at": "2026-11-28T16:15:26.505Z",
+      "image_url": "/images/events/curtis_hixon.jpg",
+      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)"
     },
     {
       "id": "tm-tampa-theatre-jazz",
@@ -2566,6 +2500,41 @@
       "image_credit": "Richey Suncoast Theatre (richeysuncoasttheatre.com)"
     },
     {
+      "id": "cur-pinellas-gulfport-fresh-market",
+      "title": "Gulfport Tuesday Fresh Market on Beach Boulevard",
+      "org": "Gulfport Merchants Chamber",
+      "description": "Weekly open-air market steps from Boca Ciega Bay featuring local produce, handmade soaps, and acoustic street performers.",
+      "category": [
+        "food",
+        "arts"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "new_resident",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-08T14:00:00.000Z",
+      "end_time": "2026-12-08T19:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Beach Boulevard South",
+      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
+      "county": "Pinellas",
+      "lat": 27.7418,
+      "lng": -82.7077,
+      "image_url": "/images/events/farmers_market.jpg",
+      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
+      "source_url": "https://visitgulfportflorida.com/",
+      "signup_url": "https://visitgulfportflorida.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
       "id": "cur-polk-bonnet-springs-park",
       "title": "Bonnet Springs Park Botanical Walk & Children's Treehouse",
       "org": "Bonnet Springs Park",
@@ -2668,41 +2637,6 @@
       "image_credit": "Wikimedia Commons (Community Quilt, CC BY-SA 3.0)",
       "source_url": "https://pinellas.gov/parks/heritage-village/",
       "signup_url": "https://pinellas.gov/parks/heritage-village/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z"
-    },
-    {
-      "id": "cur-pasco-pioneer-museum",
-      "title": "Pioneer Florida Museum & Village Heritage Saturday",
-      "org": "Pioneer Florida Museum & Village",
-      "description": "Explore historic Pasco County buildings, blacksmithing demonstrations, and a 1913 locomotive on 20 shaded acres.",
-      "category": [
-        "learning",
-        "kids",
-        "seniors"
-      ],
-      "audience_tags": [
-        "family",
-        "seniors_60_plus",
-        "student"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "start_time": "2026-12-08T15:00:00.000Z",
-      "end_time": "2026-12-08T20:00:00.000Z",
-      "price": 12,
-      "price_label": "$12",
-      "location": "Pioneer Florida Museum & Village",
-      "address": "15602 Pioneer Museum Rd, Dade City, FL 33523",
-      "county": "Pasco",
-      "lat": 28.3788,
-      "lng": -82.1986,
-      "image_url": "/images/events/dade_historic.jpg",
-      "image_credit": "Wikimedia Commons (Historic Pasco Courthouse, CC BY-SA 4.0)",
-      "source_url": "https://www.pioneerfloridamuseum.org/",
-      "signup_url": "https://www.pioneerfloridamuseum.org/",
       "source_type": "hand_curated",
       "status": "active",
       "status_updated_at": "2026-11-28T16:15:26.505Z"
@@ -2983,41 +2917,6 @@
       "status_updated_at": "2026-11-28T16:15:26.505Z"
     },
     {
-      "id": "cur-wesley-chapel-grove-market",
-      "title": "The Grove Community Makers & Acoustic Saturday",
-      "org": "Wesley Chapel Community Collective",
-      "description": "Browse local Pasco candle makers, baked goods, and live acoustic guitar while kids enjoy face painting.",
-      "category": [
-        "arts",
-        "food",
-        "music"
-      ],
-      "audience_tags": [
-        "parent",
-        "young_adult",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "start_time": "2026-12-10T16:00:00.000Z",
-      "end_time": "2026-12-10T21:00:00.000Z",
-      "price": 0,
-      "price_label": "Free Entry",
-      "location": "The Grove at Wesley Chapel",
-      "address": "6105 Wesley Grove Blvd, Wesley Chapel, FL 33544",
-      "county": "Pasco",
-      "lat": 28.2454,
-      "lng": -82.3497,
-      "source_url": "https://www.pascocountyfl.gov/",
-      "signup_url": "https://www.pascocountyfl.gov/",
-      "source_type": "hand_curated",
-      "status": "active",
-      "status_updated_at": "2026-11-28T16:15:26.505Z",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)"
-    },
-    {
       "id": "cur-hillsborough-carrollwood-cultural",
       "title": "Carrollwood Cultural Center Community Jazz Matinee",
       "org": "Carrollwood Cultural Center",
@@ -3085,6 +2984,41 @@
       "status_updated_at": "2026-11-28T16:15:26.505Z"
     },
     {
+      "id": "cur-pinellas-dunedin-market",
+      "title": "Dunedin Downtown Market at John R. Lawrence Pioneer Park",
+      "org": "Tampa Bay Markets",
+      "description": "Weekly neighborhood market featuring local honey, fresh citrus, artisan breads, and shaded park seating.",
+      "category": [
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "family",
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-11T14:00:00.000Z",
+      "end_time": "2026-12-11T18:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "John R. Lawrence Pioneer Park",
+      "address": "420 Main St, Dunedin, FL 34698",
+      "county": "Pinellas",
+      "lat": 28.0124,
+      "lng": -82.7897,
+      "image_url": "/images/events/farmers_market_2.jpg",
+      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
+      "source_url": "https://www.dunedin.gov/",
+      "signup_url": "https://www.dunedin.gov/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
       "id": "cur-hillsborough-hillsborough-river-park",
       "title": "Hillsborough River State Park Rapids Trail Walk",
       "org": "Florida State Parks",
@@ -3115,6 +3049,43 @@
       "source_type": "hand_curated",
       "status": "active",
       "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
+      "id": "cur-hillsborough-winter-village",
+      "title": "Winter Village at Curtis Hixon Park",
+      "org": "Tampa Downtown Partnership",
+      "description": "Outdoor holiday market along the Tampa Riverwalk with local artisan shops, seasonal cafe treats, nightly music, and an open-air ice rink (open daily through Jan 3, 2027).",
+      "category": [
+        "arts",
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "family",
+        "young_adult",
+        "student",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-11T17:00:00.000Z",
+      "end_time": "2026-12-12T02:00:00.000Z",
+      "price": 0,
+      "price_label": "Free (skating extra)",
+      "location": "Curtis Hixon Waterfront Park",
+      "address": "600 N Ashley Dr, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9491,
+      "lng": -82.4609,
+      "image_url": "/images/events/curtis_hixon.jpg",
+      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
+      "source_url": "https://wintervillagetampa.com/",
+      "signup_url": "https://wintervillagetampa.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
     },
     {
       "id": "tm-amalie-community-skate",
@@ -3152,6 +3123,40 @@
       "image_credit": "Wikimedia Commons (Amalie Arena, CC BY-SA 4.0)"
     },
     {
+      "id": "cur-plant-city-strawberry-market",
+      "title": "Plant City Saturday Farmers Market & Fiddle Jam",
+      "org": "Plant City Main Street",
+      "description": "Locally grown Hillsborough strawberries, raw honey, fresh bread, and live bluegrass fiddling on the brick plaza.",
+      "category": [
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "parent",
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-12T13:30:00.000Z",
+      "end_time": "2026-12-12T18:00:00.000Z",
+      "price": 0,
+      "price_label": "Free Entry",
+      "location": "McCall Park Downtown",
+      "address": "100 N Collins St, Plant City, FL 33563",
+      "county": "Hillsborough",
+      "lat": 28.0156,
+      "lng": -82.1228,
+      "source_url": "https://www.plantcitygov.com/",
+      "signup_url": "https://www.plantcitygov.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z",
+      "image_url": "/images/events/plant_city.jpg",
+      "image_credit": "Wikimedia Commons (Plant City Depot, CC BY 2.5)"
+    },
+    {
       "id": "cur-pasco-werner-boyce-trail",
       "title": "Werner-Boyce Salt Springs Nature Walk",
       "org": "Florida State Parks",
@@ -3182,6 +3187,76 @@
       "source_type": "hand_curated",
       "status": "active",
       "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
+      "id": "cur-pasco-pioneer-museum",
+      "title": "Pioneer Florida Museum & Village Heritage Saturday",
+      "org": "Pioneer Florida Museum & Village",
+      "description": "Explore historic Pasco County buildings, blacksmithing demonstrations, and a 1913 locomotive on 20 shaded acres.",
+      "category": [
+        "learning",
+        "kids",
+        "seniors"
+      ],
+      "audience_tags": [
+        "family",
+        "seniors_60_plus",
+        "student"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-12T15:00:00.000Z",
+      "end_time": "2026-12-12T21:00:00.000Z",
+      "price": 12,
+      "price_label": "$12",
+      "location": "Pioneer Florida Museum & Village",
+      "address": "15602 Pioneer Museum Rd, Dade City, FL 33523",
+      "county": "Pasco",
+      "lat": 28.3788,
+      "lng": -82.1986,
+      "image_url": "/images/events/dade_historic.jpg",
+      "image_credit": "Wikimedia Commons (Historic Pasco Courthouse, CC BY-SA 4.0)",
+      "source_url": "https://www.pioneerfloridamuseum.org/",
+      "signup_url": "https://www.pioneerfloridamuseum.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
+      "id": "cur-wesley-chapel-grove-market",
+      "title": "The Grove Community Makers & Acoustic Saturday",
+      "org": "Wesley Chapel Community Collective",
+      "description": "Browse local Pasco candle makers, baked goods, and live acoustic guitar while kids enjoy face painting.",
+      "category": [
+        "arts",
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "parent",
+        "young_adult",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-12T15:00:00.000Z",
+      "end_time": "2026-12-12T19:00:00.000Z",
+      "price": 0,
+      "price_label": "Free Entry",
+      "location": "The Grove at Wesley Chapel",
+      "address": "6105 Wesley Grove Blvd, Wesley Chapel, FL 33544",
+      "county": "Pasco",
+      "lat": 28.2454,
+      "lng": -82.3497,
+      "source_url": "https://www.pascocountyfl.gov/",
+      "signup_url": "https://www.pascocountyfl.gov/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z",
+      "image_url": "/images/events/farmers_market_2.jpg",
+      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)"
     },
     {
       "id": "cur-hillsborough-tampa-history-center",
@@ -3255,6 +3330,40 @@
       "image_credit": "Wikimedia Commons (Straz Center Tampa, CC BY 3.0)"
     },
     {
+      "id": "cur-pasco-celebration-of-lights",
+      "title": "Pasco Celebration of Lights at The Concourse",
+      "org": "The Concourse Council",
+      "description": "Drive-through holiday light display in Shady Hills with festive music, seasonal scenes, and weekend Santa Village access (train rides available separately).",
+      "category": [
+        "arts",
+        "music"
+      ],
+      "audience_tags": [
+        "family",
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-12T22:00:00.000Z",
+      "end_time": "2026-12-13T02:00:00.000Z",
+      "price": 25,
+      "price_label": "$25/carload",
+      "location": "The Concourse",
+      "address": "11919 Alric Pottberg Rd, Shady Hills, FL 34610",
+      "county": "Pasco",
+      "lat": 28.3326,
+      "lng": -82.5604,
+      "image_url": "/images/events/outdoor_movie.jpg",
+      "image_credit": "Wikimedia Commons (Outdoor Movie Screening, CC BY-SA 4.0)",
+      "source_url": "https://pascocelebrationoflights.com/",
+      "signup_url": "https://pascocelebrationoflights.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
+    },
+    {
       "id": "cur-pasco-suncoast-trail-ride",
       "title": "Suncoast Trail Community Bike Ride (Starkey Park)",
       "org": "Pasco County Parks & Recreation",
@@ -3284,6 +3393,40 @@
       "source_type": "hand_curated",
       "status": "active",
       "status_updated_at": "2026-11-28T16:15:26.505Z"
+    },
+    {
+      "id": "cur-glazer-sunshine-sunday",
+      "title": "Sunshine Sunday: Sensory-Friendly Museum Morning",
+      "org": "Glazer Children's Museum",
+      "description": "Early-morning low-sensory access with dimmed lights, lowered volume, capped attendance, and quiet calm-down spaces for neurodivergent kids.",
+      "category": [
+        "kids",
+        "learning"
+      ],
+      "audience_tags": [
+        "parent",
+        "student"
+      ],
+      "access_needs": [
+        "sensory_friendly",
+        "wheelchair"
+      ],
+      "start_time": "2026-12-13T15:00:00.000Z",
+      "end_time": "2026-12-13T17:00:00.000Z",
+      "price": 5,
+      "price_label": "$5 Reduced",
+      "location": "Glazer Children's Museum",
+      "address": "110 W Gasparilla Plaza, Tampa, FL 33602",
+      "county": "Hillsborough",
+      "lat": 27.9498,
+      "lng": -82.4622,
+      "source_url": "https://glazermuseum.org/",
+      "signup_url": "https://glazermuseum.org/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-11-28T16:15:26.505Z",
+      "image_url": "/images/events/glazer_museum.jpg",
+      "image_credit": "Wikimedia Commons (Glazer Children's Museum Tampa, CC BY-SA 2.0)"
     },
     {
       "id": "cur-tarpon-pasco-band",
@@ -3390,6 +3533,77 @@
       "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)"
     },
     {
+      "id": "cur-polk-light-up-bsp",
+      "title": "Light Up BSP at Bonnet Springs Park",
+      "org": "Bonnet Springs Park",
+      "description": "Free evening walk-through holiday light displays along the Crenshaw Canopy Walk and Heritage Gardens with live music and seasonal family activities (Dec 18-31 excluding Dec 25).",
+      "category": [
+        "arts",
+        "music"
+      ],
+      "audience_tags": [
+        "family",
+        "young_adult",
+        "seniors_60_plus",
+        "new_resident"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "start_time": "2026-12-18T22:30:00.000Z",
+      "end_time": "2026-12-19T01:30:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Bonnet Springs Park",
+      "address": "400 Bonnet Springs Blvd, Lakeland, FL 33815",
+      "county": "Polk",
+      "lat": 28.046,
+      "lng": -81.9675,
+      "image_url": "/images/events/family_garden.jpg",
+      "image_credit": "Wikimedia Commons (Family Gardening, Public Domain)",
+      "source_url": "https://bonnetspringspark.com/",
+      "signup_url": "https://bonnetspringspark.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
+    },
+    {
+      "id": "cur-pinellas-coachman-jingle-bell",
+      "title": "Jingle Bell Family Fun Fest at Coachman Park",
+      "org": "Clearwater Downtown Development Board",
+      "description": "Free waterfront holiday festival featuring local artisan booths, a gingerbread-eating contest, pet holiday outfit parade, stilt walkers, and family activities.",
+      "category": [
+        "arts",
+        "food",
+        "music"
+      ],
+      "audience_tags": [
+        "family",
+        "new_resident",
+        "seniors_60_plus"
+      ],
+      "access_needs": [
+        "wheelchair",
+        "free_transit"
+      ],
+      "start_time": "2026-12-19T15:00:00.000Z",
+      "end_time": "2026-12-19T22:00:00.000Z",
+      "price": 0,
+      "price_label": "Free",
+      "location": "Coachman Park",
+      "address": "300 Cleveland St, Clearwater, FL 33755",
+      "county": "Pinellas",
+      "lat": 27.9656,
+      "lng": -82.8023,
+      "image_url": "/images/events/concert_band.jpg",
+      "image_credit": "Wikimedia Commons (Concert Band, CC BY 2.0)",
+      "source_url": "https://www.myclearwatercra.com/",
+      "signup_url": "https://www.myclearwatercra.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
+    },
+    {
       "id": "cur-tampa-waterworks-drum",
       "title": "Water Works Park Sunset Drum & Brass Circle",
       "org": "Tampa Heights Community Arts",
@@ -3425,14 +3639,16 @@
       "image_credit": "Wikimedia Commons (Outdoor Drum Circle, CC BY 2.0)"
     },
     {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
+      "id": "cur-hillsborough-lighted-boat-parade",
+      "title": "Tampa Riverwalk Holiday Lighted Boat Parade",
+      "org": "Friends of the Riverwalk",
+      "description": "Annual illuminated boat parade cruising the Hillsborough River from Sparkman Wharf past the Convention Center and Curtis Hixon Park to Armature Works, free to watch along the Riverwalk.",
       "category": [
-        "sports",
-        "seniors"
+        "arts",
+        "music"
       ],
       "audience_tags": [
+        "family",
         "young_adult",
         "seniors_60_plus",
         "new_resident"
@@ -3441,2417 +3657,22 @@
         "wheelchair",
         "free_transit"
       ],
+      "start_time": "2026-12-19T23:15:00.000Z",
+      "end_time": "2026-12-20T01:30:00.000Z",
       "price": 0,
       "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
+      "location": "Tampa Riverwalk",
       "address": "600 N Ashley Dr, Tampa, FL 33602",
       "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2026-12-20",
-      "start_time": "2026-12-20T23:00:00.000Z",
-      "end_time": "2026-12-21T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2026-12-27",
-      "start_time": "2026-12-27T23:00:00.000Z",
-      "end_time": "2026-12-28T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-01-03",
-      "start_time": "2027-01-03T23:00:00.000Z",
-      "end_time": "2027-01-04T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-01-10",
-      "start_time": "2027-01-10T23:00:00.000Z",
-      "end_time": "2027-01-11T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-01-17",
-      "start_time": "2027-01-17T23:00:00.000Z",
-      "end_time": "2027-01-18T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-01-24",
-      "start_time": "2027-01-24T23:00:00.000Z",
-      "end_time": "2027-01-25T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-01-31",
-      "start_time": "2027-01-31T23:00:00.000Z",
-      "end_time": "2027-02-01T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-02-07",
-      "start_time": "2027-02-07T23:00:00.000Z",
-      "end_time": "2027-02-08T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-02-14",
-      "start_time": "2027-02-14T23:00:00.000Z",
-      "end_time": "2027-02-15T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-02-21",
-      "start_time": "2027-02-21T23:00:00.000Z",
-      "end_time": "2027-02-22T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Curtis Hixon Waterfront Park Yoga",
-      "org": "Tampa Downtown Partnership",
-      "description": "Free open-air community yoga class along the Hillsborough Riverfront. Bring your own mat and water.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free",
-      "location": "Curtis Hixon Waterfront Park",
-      "address": "600 N Ashley Dr, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9498,
-      "lng": -82.4608,
-      "source_url": "https://www.tampasdowntown.com/",
-      "signup_url": "https://www.tampasdowntown.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/curtis_hixon.jpg",
-      "image_credit": "Wikimedia Commons (Curtis Hixon Park, CC BY-SA 4.0)",
-      "id": "cur-curtis-hixon-yoga-2027-02-28",
-      "start_time": "2027-02-28T23:00:00.000Z",
-      "end_time": "2027-03-01T00:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2026-12-26",
-      "start_time": "2026-12-26T14:00:00.000Z",
-      "end_time": "2026-12-26T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-01-02",
-      "start_time": "2027-01-02T14:00:00.000Z",
-      "end_time": "2027-01-02T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-01-09",
-      "start_time": "2027-01-09T14:00:00.000Z",
-      "end_time": "2027-01-09T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-01-16",
-      "start_time": "2027-01-16T14:00:00.000Z",
-      "end_time": "2027-01-16T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-01-23",
-      "start_time": "2027-01-23T14:00:00.000Z",
-      "end_time": "2027-01-23T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-01-30",
-      "start_time": "2027-01-30T14:00:00.000Z",
-      "end_time": "2027-01-30T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-02-06",
-      "start_time": "2027-02-06T14:00:00.000Z",
-      "end_time": "2027-02-06T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-02-13",
-      "start_time": "2027-02-13T14:00:00.000Z",
-      "end_time": "2027-02-13T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-02-20",
-      "start_time": "2027-02-20T14:00:00.000Z",
-      "end_time": "2027-02-20T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "St. Petersburg Saturday Morning Market",
-      "org": "Saturday Morning Market",
-      "description": "Open-air community farmers market with local Florida produce, baked goods, crafts, and live music in downtown St. Pete.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Al Lang Stadium Lot",
-      "address": "230 1st St SE, St. Petersburg, FL 33701",
-      "county": "Pinellas",
-      "lat": 27.7685,
-      "lng": -82.6334,
-      "source_url": "https://saturdaymorningmarket.com/",
-      "signup_url": "https://saturdaymorningmarket.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-stpete-sat-market-2027-02-27",
-      "start_time": "2027-02-27T14:00:00.000Z",
-      "end_time": "2027-02-27T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2026-12-26",
-      "start_time": "2026-12-26T14:00:00.000Z",
-      "end_time": "2026-12-26T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-01-02",
-      "start_time": "2027-01-02T14:00:00.000Z",
-      "end_time": "2027-01-02T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-01-09",
-      "start_time": "2027-01-09T14:00:00.000Z",
-      "end_time": "2027-01-09T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-01-16",
-      "start_time": "2027-01-16T14:00:00.000Z",
-      "end_time": "2027-01-16T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-01-23",
-      "start_time": "2027-01-23T14:00:00.000Z",
-      "end_time": "2027-01-23T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-01-30",
-      "start_time": "2027-01-30T14:00:00.000Z",
-      "end_time": "2027-01-30T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-02-06",
-      "start_time": "2027-02-06T14:00:00.000Z",
-      "end_time": "2027-02-06T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-02-13",
-      "start_time": "2027-02-13T14:00:00.000Z",
-      "end_time": "2027-02-13T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-02-20",
-      "start_time": "2027-02-20T14:00:00.000Z",
-      "end_time": "2027-02-20T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Bradenton Public Market on Old Main Street",
-      "org": "Realize Bradenton",
-      "description": "Weekly downtown market featuring local Manatee County growers, fresh food, family crafts, and live music.",
-      "category": [
-        "food",
-        "arts",
-        "kids"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Old Main Street",
-      "address": "400 Old Main St, Bradenton, FL 34205",
-      "county": "Manatee",
-      "lat": 27.4959,
-      "lng": -82.5707,
-      "source_url": "https://www.realizebradenton.com/",
-      "signup_url": "https://www.realizebradenton.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-bradenton-market-2027-02-27",
-      "start_time": "2027-02-27T14:00:00.000Z",
-      "end_time": "2027-02-27T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2026-12-26",
-      "start_time": "2026-12-26T13:00:00.000Z",
-      "end_time": "2026-12-26T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-01-02",
-      "start_time": "2027-01-02T13:00:00.000Z",
-      "end_time": "2027-01-02T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-01-09",
-      "start_time": "2027-01-09T13:00:00.000Z",
-      "end_time": "2027-01-09T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-01-16",
-      "start_time": "2027-01-16T13:00:00.000Z",
-      "end_time": "2027-01-16T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-01-23",
-      "start_time": "2027-01-23T13:00:00.000Z",
-      "end_time": "2027-01-23T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-01-30",
-      "start_time": "2027-01-30T13:00:00.000Z",
-      "end_time": "2027-01-30T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-02-06",
-      "start_time": "2027-02-06T13:00:00.000Z",
-      "end_time": "2027-02-06T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-02-13",
-      "start_time": "2027-02-13T13:00:00.000Z",
-      "end_time": "2027-02-13T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-02-20",
-      "start_time": "2027-02-20T13:00:00.000Z",
-      "end_time": "2027-02-20T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Downtown Lakeland Farmers Curb Market",
-      "org": "Downtown Lakeland Partnership",
-      "description": "Polk County Saturday morning curb market with fresh produce, local honey, artisan breads, and neighborhood makers.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "N. Kentucky Ave",
-      "address": "200 N Kentucky Ave, Lakeland, FL 33801",
-      "county": "Polk",
-      "lat": 28.0442,
-      "lng": -81.9557,
-      "source_url": "https://downtownlkld.com/farmers-curb-market/",
-      "signup_url": "https://downtownlkld.com/farmers-curb-market/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-lakeland-curb-market-2027-02-27",
-      "start_time": "2027-02-27T13:00:00.000Z",
-      "end_time": "2027-02-27T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Dunedin Downtown Market at Pioneer Park",
-      "org": "City of Dunedin & Tampa Bay Markets",
-      "description": "Friday neighborhood market under the oaks in Pioneer Park with fresh Florida produce, plants, and local vendors.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "source_url": "https://www.dunedingov.com/",
-      "signup_url": "https://www.dunedingov.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-dunedin-market-2027-01-08",
-      "start_time": "2027-01-08T14:00:00.000Z",
-      "end_time": "2027-01-08T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Dunedin Downtown Market at Pioneer Park",
-      "org": "City of Dunedin & Tampa Bay Markets",
-      "description": "Friday neighborhood market under the oaks in Pioneer Park with fresh Florida produce, plants, and local vendors.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "source_url": "https://www.dunedingov.com/",
-      "signup_url": "https://www.dunedingov.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-dunedin-market-2027-01-15",
-      "start_time": "2027-01-15T14:00:00.000Z",
-      "end_time": "2027-01-15T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Dunedin Downtown Market at Pioneer Park",
-      "org": "City of Dunedin & Tampa Bay Markets",
-      "description": "Friday neighborhood market under the oaks in Pioneer Park with fresh Florida produce, plants, and local vendors.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "source_url": "https://www.dunedingov.com/",
-      "signup_url": "https://www.dunedingov.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-dunedin-market-2027-01-22",
-      "start_time": "2027-01-22T14:00:00.000Z",
-      "end_time": "2027-01-22T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Dunedin Downtown Market at Pioneer Park",
-      "org": "City of Dunedin & Tampa Bay Markets",
-      "description": "Friday neighborhood market under the oaks in Pioneer Park with fresh Florida produce, plants, and local vendors.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "source_url": "https://www.dunedingov.com/",
-      "signup_url": "https://www.dunedingov.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-dunedin-market-2027-01-29",
-      "start_time": "2027-01-29T14:00:00.000Z",
-      "end_time": "2027-01-29T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Dunedin Downtown Market at Pioneer Park",
-      "org": "City of Dunedin & Tampa Bay Markets",
-      "description": "Friday neighborhood market under the oaks in Pioneer Park with fresh Florida produce, plants, and local vendors.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "source_url": "https://www.dunedingov.com/",
-      "signup_url": "https://www.dunedingov.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-dunedin-market-2027-02-05",
-      "start_time": "2027-02-05T14:00:00.000Z",
-      "end_time": "2027-02-05T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Dunedin Downtown Market at Pioneer Park",
-      "org": "City of Dunedin & Tampa Bay Markets",
-      "description": "Friday neighborhood market under the oaks in Pioneer Park with fresh Florida produce, plants, and local vendors.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "source_url": "https://www.dunedingov.com/",
-      "signup_url": "https://www.dunedingov.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-dunedin-market-2027-02-12",
-      "start_time": "2027-02-12T14:00:00.000Z",
-      "end_time": "2027-02-12T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Dunedin Downtown Market at Pioneer Park",
-      "org": "City of Dunedin & Tampa Bay Markets",
-      "description": "Friday neighborhood market under the oaks in Pioneer Park with fresh Florida produce, plants, and local vendors.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "source_url": "https://www.dunedingov.com/",
-      "signup_url": "https://www.dunedingov.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-dunedin-market-2027-02-19",
-      "start_time": "2027-02-19T14:00:00.000Z",
-      "end_time": "2027-02-19T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Dunedin Downtown Market at Pioneer Park",
-      "org": "City of Dunedin & Tampa Bay Markets",
-      "description": "Friday neighborhood market under the oaks in Pioneer Park with fresh Florida produce, plants, and local vendors.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "seniors_60_plus",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "John R. Lawrence Pioneer Park",
-      "address": "420 Main St, Dunedin, FL 34698",
-      "county": "Pinellas",
-      "lat": 28.0124,
-      "lng": -82.7897,
-      "source_url": "https://www.dunedingov.com/",
-      "signup_url": "https://www.dunedingov.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-dunedin-market-2027-02-26",
-      "start_time": "2027-02-26T14:00:00.000Z",
-      "end_time": "2027-02-26T19:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2026-12-22",
-      "start_time": "2026-12-22T14:00:00.000Z",
-      "end_time": "2026-12-22T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2026-12-29",
-      "start_time": "2026-12-29T14:00:00.000Z",
-      "end_time": "2026-12-29T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2027-01-05",
-      "start_time": "2027-01-05T14:00:00.000Z",
-      "end_time": "2027-01-05T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2027-01-12",
-      "start_time": "2027-01-12T14:00:00.000Z",
-      "end_time": "2027-01-12T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2027-01-19",
-      "start_time": "2027-01-19T14:00:00.000Z",
-      "end_time": "2027-01-19T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2027-01-26",
-      "start_time": "2027-01-26T14:00:00.000Z",
-      "end_time": "2027-01-26T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2027-02-02",
-      "start_time": "2027-02-02T14:00:00.000Z",
-      "end_time": "2027-02-02T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2027-02-09",
-      "start_time": "2027-02-09T14:00:00.000Z",
-      "end_time": "2027-02-09T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2027-02-16",
-      "start_time": "2027-02-16T14:00:00.000Z",
-      "end_time": "2027-02-16T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Gulfport Tuesday Fresh Market on Beach Blvd",
-      "org": "Gulfport Merchants Chamber",
-      "description": "Weekly waterfront district market with fresh produce, baked goods, crafts, and community booths along Beach Boulevard.",
-      "category": [
-        "food",
-        "arts",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Beach Boulevard South",
-      "address": "3101 Beach Blvd S, Gulfport, FL 33707",
-      "county": "Pinellas",
-      "lat": 27.7418,
-      "lng": -82.7075,
-      "source_url": "https://www.sikpromotions.com/",
-      "signup_url": "https://www.sikpromotions.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-gulfport-tue-market-2027-02-23",
-      "start_time": "2027-02-23T14:00:00.000Z",
-      "end_time": "2027-02-23T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Sunken Gardens Outdoor Morning Yoga",
-      "org": "Sunken Gardens St. Petersburg",
-      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 15,
-      "price_label": "Garden admission",
-      "location": "Sunken Gardens",
-      "address": "1825 4th St N, St. Petersburg, FL 33704",
-      "county": "Pinellas",
-      "lat": 27.7894,
-      "lng": -82.6383,
-      "source_url": "https://sunkengardens.org/",
-      "signup_url": "https://sunkengardens.org/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/yoga_park.jpg",
-      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
-      "id": "cur-sunken-gardens-yoga-2027-01-07",
-      "start_time": "2027-01-07T15:30:00.000Z",
-      "end_time": "2027-01-07T16:30:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Sunken Gardens Outdoor Morning Yoga",
-      "org": "Sunken Gardens St. Petersburg",
-      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 15,
-      "price_label": "Garden admission",
-      "location": "Sunken Gardens",
-      "address": "1825 4th St N, St. Petersburg, FL 33704",
-      "county": "Pinellas",
-      "lat": 27.7894,
-      "lng": -82.6383,
-      "source_url": "https://sunkengardens.org/",
-      "signup_url": "https://sunkengardens.org/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/yoga_park.jpg",
-      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
-      "id": "cur-sunken-gardens-yoga-2027-01-14",
-      "start_time": "2027-01-14T15:30:00.000Z",
-      "end_time": "2027-01-14T16:30:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Sunken Gardens Outdoor Morning Yoga",
-      "org": "Sunken Gardens St. Petersburg",
-      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 15,
-      "price_label": "Garden admission",
-      "location": "Sunken Gardens",
-      "address": "1825 4th St N, St. Petersburg, FL 33704",
-      "county": "Pinellas",
-      "lat": 27.7894,
-      "lng": -82.6383,
-      "source_url": "https://sunkengardens.org/",
-      "signup_url": "https://sunkengardens.org/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/yoga_park.jpg",
-      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
-      "id": "cur-sunken-gardens-yoga-2027-01-21",
-      "start_time": "2027-01-21T15:30:00.000Z",
-      "end_time": "2027-01-21T16:30:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Sunken Gardens Outdoor Morning Yoga",
-      "org": "Sunken Gardens St. Petersburg",
-      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 15,
-      "price_label": "Garden admission",
-      "location": "Sunken Gardens",
-      "address": "1825 4th St N, St. Petersburg, FL 33704",
-      "county": "Pinellas",
-      "lat": 27.7894,
-      "lng": -82.6383,
-      "source_url": "https://sunkengardens.org/",
-      "signup_url": "https://sunkengardens.org/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/yoga_park.jpg",
-      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
-      "id": "cur-sunken-gardens-yoga-2027-01-28",
-      "start_time": "2027-01-28T15:30:00.000Z",
-      "end_time": "2027-01-28T16:30:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Sunken Gardens Outdoor Morning Yoga",
-      "org": "Sunken Gardens St. Petersburg",
-      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 15,
-      "price_label": "Garden admission",
-      "location": "Sunken Gardens",
-      "address": "1825 4th St N, St. Petersburg, FL 33704",
-      "county": "Pinellas",
-      "lat": 27.7894,
-      "lng": -82.6383,
-      "source_url": "https://sunkengardens.org/",
-      "signup_url": "https://sunkengardens.org/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/yoga_park.jpg",
-      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
-      "id": "cur-sunken-gardens-yoga-2027-02-04",
-      "start_time": "2027-02-04T15:30:00.000Z",
-      "end_time": "2027-02-04T16:30:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Sunken Gardens Outdoor Morning Yoga",
-      "org": "Sunken Gardens St. Petersburg",
-      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 15,
-      "price_label": "Garden admission",
-      "location": "Sunken Gardens",
-      "address": "1825 4th St N, St. Petersburg, FL 33704",
-      "county": "Pinellas",
-      "lat": 27.7894,
-      "lng": -82.6383,
-      "source_url": "https://sunkengardens.org/",
-      "signup_url": "https://sunkengardens.org/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/yoga_park.jpg",
-      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
-      "id": "cur-sunken-gardens-yoga-2027-02-11",
-      "start_time": "2027-02-11T15:30:00.000Z",
-      "end_time": "2027-02-11T16:30:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Sunken Gardens Outdoor Morning Yoga",
-      "org": "Sunken Gardens St. Petersburg",
-      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 15,
-      "price_label": "Garden admission",
-      "location": "Sunken Gardens",
-      "address": "1825 4th St N, St. Petersburg, FL 33704",
-      "county": "Pinellas",
-      "lat": 27.7894,
-      "lng": -82.6383,
-      "source_url": "https://sunkengardens.org/",
-      "signup_url": "https://sunkengardens.org/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/yoga_park.jpg",
-      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
-      "id": "cur-sunken-gardens-yoga-2027-02-18",
-      "start_time": "2027-02-18T15:30:00.000Z",
-      "end_time": "2027-02-18T16:30:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Sunken Gardens Outdoor Morning Yoga",
-      "org": "Sunken Gardens St. Petersburg",
-      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
-      "category": [
-        "sports",
-        "seniors"
-      ],
-      "audience_tags": [
-        "seniors_60_plus",
-        "young_adult"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 15,
-      "price_label": "Garden admission",
-      "location": "Sunken Gardens",
-      "address": "1825 4th St N, St. Petersburg, FL 33704",
-      "county": "Pinellas",
-      "lat": 27.7894,
-      "lng": -82.6383,
-      "source_url": "https://sunkengardens.org/",
-      "signup_url": "https://sunkengardens.org/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/yoga_park.jpg",
-      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
-      "id": "cur-sunken-gardens-yoga-2027-02-25",
-      "start_time": "2027-02-25T15:30:00.000Z",
-      "end_time": "2027-02-25T16:30:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Fresh Market at Hyde Park Village",
-      "org": "Hyde Park Village & Tampa Bay Markets",
-      "description": "First-Sunday neighborhood market with Florida farm stands, artisan foods, and live acoustic music.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "young_adult",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Hyde Park Village",
-      "address": "742 S Village Cir, Tampa, FL 33606",
-      "county": "Hillsborough",
-      "lat": 27.9372,
-      "lng": -82.4765,
-      "source_url": "https://hydeparkvillage.com/",
-      "signup_url": "https://hydeparkvillage.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-hyde-park-market-2027-01-03",
-      "start_time": "2027-01-03T15:00:00.000Z",
-      "end_time": "2027-01-03T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Fresh Market at Hyde Park Village",
-      "org": "Hyde Park Village & Tampa Bay Markets",
-      "description": "First-Sunday neighborhood market with Florida farm stands, artisan foods, and live acoustic music.",
-      "category": [
-        "food",
-        "music",
-        "arts"
-      ],
-      "audience_tags": [
-        "parent",
-        "young_adult",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Hyde Park Village",
-      "address": "742 S Village Cir, Tampa, FL 33606",
-      "county": "Hillsborough",
-      "lat": 27.9372,
-      "lng": -82.4765,
-      "source_url": "https://hydeparkvillage.com/",
-      "signup_url": "https://hydeparkvillage.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-hyde-park-market-2027-02-07",
-      "start_time": "2027-02-07T15:00:00.000Z",
-      "end_time": "2027-02-07T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
+      "lat": 27.9465,
+      "lng": -82.4596,
+      "image_url": "/images/events/sims_river.jpg",
+      "image_credit": "Wikimedia Commons (Sims Park Cotee River, CC BY-SA 3.0)",
+      "source_url": "https://thetampariverwalk.com/",
+      "signup_url": "https://thetampariverwalk.com/",
+      "source_type": "hand_curated",
+      "status": "active",
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
     },
     {
       "title": "Water Street Tampa Sunday Market",
@@ -5885,76 +3706,6 @@
       "id": "cur-water-street-market-2026-12-20",
       "start_time": "2026-12-20T15:00:00.000Z",
       "end_time": "2026-12-20T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Water Street Tampa Sunday Market",
-      "org": "Tampa Bay Markets",
-      "description": "Third-Sunday community market featuring local growers, bakers, and Tampa Bay makers along Water Street.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Water Street Tampa",
-      "address": "1001 Water St, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9438,
-      "lng": -82.4517,
-      "source_url": "https://tampabaymarkets.com/",
-      "signup_url": "https://tampabaymarkets.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-water-street-market-2027-01-17",
-      "start_time": "2027-01-17T15:00:00.000Z",
-      "end_time": "2027-01-17T20:00:00.000Z",
-      "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
-    },
-    {
-      "title": "Water Street Tampa Sunday Market",
-      "org": "Tampa Bay Markets",
-      "description": "Third-Sunday community market featuring local growers, bakers, and Tampa Bay makers along Water Street.",
-      "category": [
-        "food",
-        "arts"
-      ],
-      "audience_tags": [
-        "young_adult",
-        "parent",
-        "new_resident"
-      ],
-      "access_needs": [
-        "wheelchair",
-        "free_transit"
-      ],
-      "price": 0,
-      "price_label": "Free entry",
-      "location": "Water Street Tampa",
-      "address": "1001 Water St, Tampa, FL 33602",
-      "county": "Hillsborough",
-      "lat": 27.9438,
-      "lng": -82.4517,
-      "source_url": "https://tampabaymarkets.com/",
-      "signup_url": "https://tampabaymarkets.com/",
-      "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market.jpg",
-      "image_credit": "Wikimedia Commons (Farmers Market, CC BY-SA 4.0)",
-      "id": "cur-water-street-market-2027-02-21",
-      "start_time": "2027-02-21T15:00:00.000Z",
-      "end_time": "2027-02-21T20:00:00.000Z",
       "status": "active",
       "status_updated_at": "2026-12-01T19:20:00.000Z"
     },
@@ -5994,74 +3745,107 @@
       "status_updated_at": "2026-12-01T19:20:00.000Z"
     },
     {
-      "title": "Midtown Tampa Sunshine Market",
-      "org": "Midtown Tampa & Tampa Bay Markets",
-      "description": "Fourth-Saturday outdoor market in The Commons at Midtown with local food, crafts, and community lawn seating.",
+      "id": "cur-pinellas-tarpon-epiphany",
+      "title": "121st Annual Tarpon Springs Epiphany Celebration",
+      "org": "St. Nicholas Greek Orthodox Cathedral",
+      "description": "Historic Greek Orthodox Epiphany procession from St. Nicholas Cathedral to Spring Bayou, followed by the Blessing of the Waters, cross dive, and free Glendi festival at Craig Park.",
       "category": [
-        "food",
         "arts",
-        "kids"
+        "music",
+        "food"
       ],
       "audience_tags": [
-        "parent",
-        "young_adult",
+        "family",
+        "seniors_60_plus",
         "new_resident"
       ],
       "access_needs": [
         "wheelchair"
       ],
+      "start_time": "2027-01-06T13:00:00.000Z",
+      "end_time": "2027-01-06T20:00:00.000Z",
       "price": 0,
-      "price_label": "Free entry",
-      "location": "Midtown Tampa Commons",
-      "address": "3659 Midtown Dr, Tampa, FL 33607",
-      "county": "Hillsborough",
-      "lat": 27.9585,
-      "lng": -82.5051,
-      "source_url": "https://midtowntampa.com/",
-      "signup_url": "https://midtowntampa.com/",
+      "price_label": "Free",
+      "location": "Spring Bayou & Craig Park",
+      "address": "5 Beekman Ln, Tarpon Springs, FL 34689",
+      "county": "Pinellas",
+      "lat": 28.1461,
+      "lng": -82.7582,
+      "image_url": "/images/events/npr_bridge.jpg",
+      "image_credit": "Wikimedia Commons (NPR Bridge Pavilion, CC BY-SA 3.0)",
+      "source_url": "https://www.stnicholasts.org/",
+      "signup_url": "https://www.stnicholasts.org/",
       "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-midtown-sunshine-market-2027-01-23",
-      "start_time": "2027-01-23T16:00:00.000Z",
-      "end_time": "2027-01-23T20:00:00.000Z",
+      "status": "active",
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
+    },
+    {
+      "title": "Sunken Gardens Outdoor Morning Yoga",
+      "org": "Sunken Gardens St. Petersburg",
+      "description": "Outdoor morning yoga session in the tropical garden amphitheater beside the waterfalls. Regular garden admission applies.",
+      "category": [
+        "sports",
+        "seniors"
+      ],
+      "audience_tags": [
+        "seniors_60_plus",
+        "young_adult"
+      ],
+      "access_needs": [
+        "wheelchair"
+      ],
+      "price": 15,
+      "price_label": "Garden admission",
+      "location": "Sunken Gardens",
+      "address": "1825 4th St N, St. Petersburg, FL 33704",
+      "county": "Pinellas",
+      "lat": 27.7894,
+      "lng": -82.6383,
+      "source_url": "https://sunkengardens.org/",
+      "signup_url": "https://sunkengardens.org/",
+      "source_type": "hand_curated",
+      "image_url": "/images/events/yoga_park.jpg",
+      "image_credit": "Wikimedia Commons (Outdoor Park Yoga, CC BY-SA 3.0)",
+      "id": "cur-sunken-gardens-yoga-2027-01-07",
+      "start_time": "2027-01-07T15:30:00.000Z",
+      "end_time": "2027-01-07T16:30:00.000Z",
       "status": "active",
       "status_updated_at": "2026-12-01T19:20:00.000Z"
     },
     {
-      "title": "Midtown Tampa Sunshine Market",
-      "org": "Midtown Tampa & Tampa Bay Markets",
-      "description": "Fourth-Saturday outdoor market in The Commons at Midtown with local food, crafts, and community lawn seating.",
+      "id": "cur-hernando-booksville-2027",
+      "title": "Booksville Festival Volume 3: Mythology",
+      "org": "Florida's Adventure Coast",
+      "description": "Free community literature and mythology festival at the Hernando County Fairgrounds featuring author booths, storytelling, folklore activities, and local vendors.",
       "category": [
-        "food",
-        "arts",
-        "kids"
+        "learning",
+        "arts"
       ],
       "audience_tags": [
-        "parent",
+        "family",
+        "student",
         "young_adult",
         "new_resident"
       ],
       "access_needs": [
         "wheelchair"
       ],
+      "start_time": "2027-01-16T15:00:00.000Z",
+      "end_time": "2027-01-16T21:00:00.000Z",
       "price": 0,
-      "price_label": "Free entry",
-      "location": "Midtown Tampa Commons",
-      "address": "3659 Midtown Dr, Tampa, FL 33607",
-      "county": "Hillsborough",
-      "lat": 27.9585,
-      "lng": -82.5051,
-      "source_url": "https://midtowntampa.com/",
-      "signup_url": "https://midtowntampa.com/",
+      "price_label": "Free",
+      "location": "Hernando County Fairgrounds",
+      "address": "6436 Broad St, Brooksville, FL 34601",
+      "county": "Hernando",
+      "lat": 28.5657,
+      "lng": -82.3768,
+      "image_url": "/images/events/library_books.jpg",
+      "image_credit": "Wikimedia Commons (Public Library Bookshelves, CC BY-SA 3.0)",
+      "source_url": "https://floridasadventurecoast.com/",
+      "signup_url": "https://floridasadventurecoast.com/",
       "source_type": "hand_curated",
-      "image_url": "/images/events/farmers_market_2.jpg",
-      "image_credit": "Wikimedia Commons (Fresh Produce Stand, CC BY-SA 4.0)",
-      "id": "cur-midtown-sunshine-market-2027-02-27",
-      "start_time": "2027-02-27T16:00:00.000Z",
-      "end_time": "2027-02-27T20:00:00.000Z",
       "status": "active",
-      "status_updated_at": "2026-12-01T19:20:00.000Z"
+      "status_updated_at": "2026-12-04T20:03:30.228Z"
     }
   ]
 }
