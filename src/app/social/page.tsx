@@ -946,7 +946,7 @@ export default function SocialPage() {
                   required
                   value={friendEmail}
                   onChange={(e) => setFriendEmail(e.target.value)}
-                  placeholder="neighbor@example.com"
+                  placeholder={es ? "vecino@ejemplo.com" : "neighbor@example.com"}
                   className="h-10 w-full rounded-full bg-[#FFFFFF] pl-9 pr-4 text-sm text-[#1E0A3C] placeholder:text-[#585163] focus:outline-none focus:ring-2 focus:ring-[#D1410C]"
                 />
               </div>

@@ -9,6 +9,7 @@ import { EventMedia } from "@/components/pins/EventMedia";
 import { MyStuffCalendar } from "@/components/my-stuff/MyStuffCalendar";
 import { trackMetric } from "@/lib/analytics";
 import { downloadEventsIcs } from "@/lib/ics-export";
+import { translateCardText, translatePriceLabel } from "@/lib/i18n";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
   formatEventDate,
@@ -356,13 +357,13 @@ export default function MyStuffPage() {
                           </div>
                           <div className="min-w-0">
                             <p className="text-xs font-semibold text-[#D1410C]">
-                              {timeSticker} · {ev.price_label}
+                              {timeSticker} · {translatePriceLabel(ev.price_label, ev.price, locale)}
                             </p>
                             <h3 className="font-display mt-0.5 line-clamp-2 text-base font-bold text-[#1E0A3C] hover:text-[#D1410C]">
-                              {ev.title}
+                              {translateCardText(ev.title, locale)}
                             </h3>
                             <p className="mt-0.5 line-clamp-1 text-xs text-[#585163]">
-                              {ev.org} · {ev.location} ({ev.county})
+                              {translateCardText(ev.org, locale)} · {ev.location} ({ev.county})
                             </p>
                           </div>
                         </button>
@@ -428,7 +429,7 @@ export default function MyStuffPage() {
                         />
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3.5 pr-24">
                           <h2 className="font-display line-clamp-2 text-[16px] font-bold leading-snug text-white">
-                            {ev.title}
+                            {translateCardText(ev.title, locale)}
                           </h2>
                         </div>
                       </button>
@@ -469,7 +470,7 @@ export default function MyStuffPage() {
                       className="block w-full cursor-pointer p-3.5 text-left"
                     >
                       <p className="line-clamp-2 text-[13px] font-medium text-[#3A3247]">
-                        {ev.org} · {ev.county}
+                        {translateCardText(ev.org, locale)} · {ev.county}
                       </p>
                       <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
                         <span className="rounded-full bg-[#FFF0EB] px-2.5 py-1 text-[#D1410C]">
@@ -482,7 +483,7 @@ export default function MyStuffPage() {
                               : "bg-[#F8F7FA] text-[#3A3247]"
                           }`}
                         >
-                          {ev.price_label}
+                          {translatePriceLabel(ev.price_label, ev.price, locale)}
                         </span>
                       </div>
                     </button>

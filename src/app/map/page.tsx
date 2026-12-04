@@ -7,6 +7,7 @@ import { useSunroom } from "@/context/SunroomContext";
 import { CATEGORIES } from "@/lib/constants";
 import type { CategoryKey, CountyRegion } from "@/types/sunroom";
 import { formatEventDate, formatEventTime } from "@/lib/time";
+import { translateCardText } from "@/lib/i18n";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { COUNTY_COLORS } from "@/components/map/DiscoveryMap";
 
@@ -127,7 +128,7 @@ export default function MapDiscoveryPage() {
           </h1>
           <p className="text-xs font-medium text-[#585163] sm:text-sm">
             {es
-              ? `${filteredEvents.length} eventos y ${filteredServices.length} servicios en 6 condados`
+              ? `${filteredEvents.length} eventos y ${filteredServices.length} servicios en el área de Tampa Bay`
               : `${filteredEvents.length} events & ${filteredServices.length} services in the Greater Tampa Bay area`}
           </p>
         </div>
@@ -425,7 +426,7 @@ export default function MapDiscoveryPage() {
                         </span>
                       </div>
                       <p className="font-display mt-1 line-clamp-2 text-sm font-bold text-[#1E0A3C]">
-                        {ev.title}
+                        {translateCardText(ev.title, locale)}
                       </p>
                       <p className="mt-1 flex items-center gap-1 text-xs text-[#585163]">
                         <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />

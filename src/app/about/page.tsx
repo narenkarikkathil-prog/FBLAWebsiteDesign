@@ -6,20 +6,65 @@ import { ArrowRight, BookOpen, Check, Monitor, Smartphone, Tablet } from "lucide
 import { useSunroom } from "@/context/SunroomContext";
 
 const CONTRAST_PAIRS = [
-  { fgLabel: "#1E0A3C (Deep Ink)", fgHex: "#1E0A3C", bgLabel: "#FFFFFF (Primary Canvas)", bgHex: "#FFFFFF", ratio: "16.82 : 1", level: "WCAG AAA" },
-  { fgLabel: "#3A3247 (Body Ink)", fgHex: "#3A3247", bgLabel: "#FFFFFF (Primary Canvas)", bgHex: "#FFFFFF", ratio: "11.94 : 1", level: "WCAG AAA" },
-  { fgLabel: "#1E0A3C (Deep Ink)", fgHex: "#1E0A3C", bgLabel: "#F8F7FA (Secondary Surface)", bgHex: "#F8F7FA", ratio: "15.78 : 1", level: "WCAG AAA" },
-  { fgLabel: "#585163 (Secondary Meta)", fgHex: "#585163", bgLabel: "#FFFFFF (Primary Canvas)", bgHex: "#FFFFFF", ratio: "7.62 : 1", level: "WCAG AAA" },
-  { fgLabel: "#FFFFFF (White Text)", fgHex: "#FFFFFF", bgLabel: "#D1410C (Primary Coral CTA)", bgHex: "#D1410C", ratio: "5.04 : 1", level: "WCAG AA" },
+  {
+    fgLabel: "#1E0A3C (Deep Ink)",
+    fgLabelEs: "#1E0A3C (Tinta Oscura)",
+    fgHex: "#1E0A3C",
+    bgLabel: "#FFFFFF (Primary Canvas)",
+    bgLabelEs: "#FFFFFF (Fondo Principal)",
+    bgHex: "#FFFFFF",
+    ratio: "16.82 : 1",
+    level: "WCAG AAA",
+  },
+  {
+    fgLabel: "#3A3247 (Body Ink)",
+    fgLabelEs: "#3A3247 (Texto Principal)",
+    fgHex: "#3A3247",
+    bgLabel: "#FFFFFF (Primary Canvas)",
+    bgLabelEs: "#FFFFFF (Fondo Principal)",
+    bgHex: "#FFFFFF",
+    ratio: "11.94 : 1",
+    level: "WCAG AAA",
+  },
+  {
+    fgLabel: "#1E0A3C (Deep Ink)",
+    fgLabelEs: "#1E0A3C (Tinta Oscura)",
+    fgHex: "#1E0A3C",
+    bgLabel: "#F8F7FA (Secondary Surface)",
+    bgLabelEs: "#F8F7FA (Superficie Secundaria)",
+    bgHex: "#F8F7FA",
+    ratio: "15.78 : 1",
+    level: "WCAG AAA",
+  },
+  {
+    fgLabel: "#585163 (Secondary Meta)",
+    fgLabelEs: "#585163 (Meta Secundaria)",
+    fgHex: "#585163",
+    bgLabel: "#FFFFFF (Primary Canvas)",
+    bgLabelEs: "#FFFFFF (Fondo Principal)",
+    bgHex: "#FFFFFF",
+    ratio: "7.62 : 1",
+    level: "WCAG AAA",
+  },
+  {
+    fgLabel: "#FFFFFF (White Text)",
+    fgLabelEs: "#FFFFFF (Texto Blanco)",
+    fgHex: "#FFFFFF",
+    bgLabel: "#D1410C (Primary Coral CTA)",
+    bgLabelEs: "#D1410C (Botón Principal Coral)",
+    bgHex: "#D1410C",
+    ratio: "5.04 : 1",
+    level: "WCAG AA",
+  },
 ];
 
 const SCORING_WEIGHTS = [
-  { label: "Interest match", pct: 40, color: "#D1410C" },
-  { label: "Audience & access fit", pct: 20, color: "#F05537" },
-  { label: "Date proximity", pct: 15, color: "#62C4DA" },
-  { label: "Price fit", pct: 10, color: "#FFDE96" },
-  { label: "Friends going", pct: 10, color: "#0F766E" },
-  { label: "Star boost", pct: 5, color: "#1E0A3C" },
+  { label: "Interest match", labelEs: "Afinidad de intereses", pct: 40, color: "#D1410C" },
+  { label: "Audience & access fit", labelEs: "Público y accesibilidad", pct: 20, color: "#F05537" },
+  { label: "Date proximity", labelEs: "Proximidad de fecha", pct: 15, color: "#62C4DA" },
+  { label: "Price fit", labelEs: "Precio accesible", pct: 10, color: "#FFDE96" },
+  { label: "Friends going", labelEs: "Amigos que asisten", pct: 10, color: "#0F766E" },
+  { label: "Star boost", labelEs: "Impulso por destacado", pct: 5, color: "#1E0A3C" },
 ];
 
 export default function AboutAndMetricsPage() {
@@ -108,7 +153,9 @@ export default function AboutAndMetricsPage() {
               <div className="rounded-xl bg-[#FFF0EB]/70 p-3.5">
                 <p className="font-display text-2xl font-extrabold text-[#D1410C]">73%</p>
                 <p className="mt-1 text-xs leading-snug text-[#3A3247]">
-                  of U.S. adults get local info from friends, family &amp; neighbors
+                  {es
+                    ? "de los adultos en EE. UU. obtienen información local de amigos, familia y vecinos"
+                    : "of U.S. adults get local info from friends, family & neighbors"}
                 </p>
                 <p className="mt-2 text-[10px] font-medium text-[#585163]">
                   Pew Research Center, 2024
@@ -117,7 +164,9 @@ export default function AboutAndMetricsPage() {
               <div className="rounded-xl bg-[#FFDE96]/40 p-3.5">
                 <p className="font-display text-2xl font-extrabold text-[#1E0A3C]">28%</p>
                 <p className="mt-1 text-xs leading-snug text-[#3A3247]">
-                  of Florida adults live with a functional disability
+                  {es
+                    ? "de los adultos en Florida viven con alguna discapacidad funcional"
+                    : "of Florida adults live with a functional disability"}
                 </p>
                 <p className="mt-2 text-[10px] font-medium text-[#585163]">
                   CDC BRFSS / DHDS
@@ -126,7 +175,9 @@ export default function AboutAndMetricsPage() {
               <div className="rounded-xl bg-[#F6FFEA] p-3.5">
                 <p className="font-display text-2xl font-extrabold text-[#0F766E]">20.4%</p>
                 <p className="mt-1 text-xs leading-snug text-[#3A3247]">
-                  Florida formal volunteering rate (vs. 28.3% U.S. avg)
+                  {es
+                    ? "tasa de voluntariado formal en Florida (vs. 28.3% promedio nacional)"
+                    : "Florida formal volunteering rate (vs. 28.3% U.S. avg)"}
                 </p>
                 <p className="mt-2 text-[10px] font-medium text-[#585163]">
                   AmeriCorps &amp; U.S. Census, 2023 CEV
@@ -138,17 +189,19 @@ export default function AboutAndMetricsPage() {
           {/* Score-Sorted Masonry Grid Weights Visual */}
           <div className="rounded-2xl bg-[#FFFFFF] p-6 shadow-[0_2px_12px_rgba(30,10,60,0.06)]">
             <h3 className="font-display text-base font-bold text-[#1E0A3C]">
-              Score-Sorted Masonry Grid
+              {es ? "Cuadrícula ordenada por relevancia" : "Score-Sorted Masonry Grid"}
             </h3>
             <p className="mt-1 text-xs text-[#585163]">
-              Higher-scoring pins appear larger in the masonry board so the best local fits stand out first.
+              {es
+                ? "Los pines con mayor puntuación aparecen más grandes para destacar las mejores opciones locales."
+                : "Higher-scoring pins appear larger in the masonry board so the best local fits stand out first."}
             </p>
             <div className="mt-4 flex h-3.5 w-full overflow-hidden rounded-full bg-[#F8F7FA]">
               {SCORING_WEIGHTS.map((w) => (
                 <div
                   key={w.label}
                   style={{ width: `${w.pct}%`, backgroundColor: w.color }}
-                  title={`${w.label}: ${w.pct}%`}
+                  title={`${es ? w.labelEs : w.label}: ${w.pct}%`}
                 />
               ))}
             </div>
@@ -161,7 +214,7 @@ export default function AboutAndMetricsPage() {
                       style={{ backgroundColor: w.color }}
                       aria-hidden="true"
                     />
-                    {w.label}
+                    {es ? w.labelEs : w.label}
                   </span>
                   <span className="font-semibold text-[#1E0A3C]">{w.pct}%</span>
                 </div>
@@ -175,10 +228,12 @@ export default function AboutAndMetricsPage() {
       <section className="space-y-4">
         <div>
           <h2 className="font-display text-2xl font-bold text-[#1E0A3C]">
-            Accessibility &amp; WCAG 2.1 contrast
+            {es ? "Accesibilidad y contraste WCAG 2.1" : "Accessibility & WCAG 2.1 contrast"}
           </h2>
           <p className="mt-1 text-sm text-[#585163]">
-            Palette tokens verified for WCAG AA/AAA readability across all surfaces, plus user-controlled text scale, dyslexia spacing, high contrast, and reduced motion.
+            {es
+              ? "Colores verificados para legibilidad WCAG AA/AAA en todas las superficies, además de escala de texto, espaciado para dislexia, alto contraste y movimiento reducido."
+              : "Palette tokens verified for WCAG AA/AAA readability across all surfaces, plus user-controlled text scale, dyslexia spacing, high contrast, and reduced motion."}
           </p>
         </div>
 
@@ -197,8 +252,12 @@ export default function AboutAndMetricsPage() {
                   Aa
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-[#1E0A3C]">{row.fgLabel}</p>
-                  <p className="truncate text-[11px] text-[#585163]">{row.bgLabel}</p>
+                  <p className="truncate text-xs font-semibold text-[#1E0A3C]">
+                    {es ? row.fgLabelEs : row.fgLabel}
+                  </p>
+                  <p className="truncate text-[11px] text-[#585163]">
+                    {es ? row.bgLabelEs : row.bgLabel}
+                  </p>
                 </div>
               </div>
               <div className="shrink-0 text-right">
@@ -216,11 +275,11 @@ export default function AboutAndMetricsPage() {
           <table className="w-full border-collapse text-left text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-[#EEEDF2] bg-[#FFF0EB]/45 font-semibold text-[#585163]">
-                <th scope="col" className="px-4 py-3.5">Sample</th>
-                <th scope="col" className="px-4 py-3.5">Foreground</th>
-                <th scope="col" className="px-4 py-3.5">Background</th>
-                <th scope="col" className="px-4 py-3.5">Ratio</th>
-                <th scope="col" className="px-4 py-3.5">Status</th>
+                <th scope="col" className="px-4 py-3.5">{es ? "Muestra" : "Sample"}</th>
+                <th scope="col" className="px-4 py-3.5">{es ? "Primer plano" : "Foreground"}</th>
+                <th scope="col" className="px-4 py-3.5">{es ? "Fondo" : "Background"}</th>
+                <th scope="col" className="px-4 py-3.5">{es ? "Relación" : "Ratio"}</th>
+                <th scope="col" className="px-4 py-3.5">{es ? "Estado" : "Status"}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EEEDF2]">
@@ -234,8 +293,12 @@ export default function AboutAndMetricsPage() {
                       Aa
                     </span>
                   </td>
-                  <td className="px-4 py-3.5 font-semibold text-[#1E0A3C]">{row.fgLabel}</td>
-                  <td className="px-4 py-3.5 text-[#585163]">{row.bgLabel}</td>
+                  <td className="px-4 py-3.5 font-semibold text-[#1E0A3C]">
+                    {es ? row.fgLabelEs : row.fgLabel}
+                  </td>
+                  <td className="px-4 py-3.5 text-[#585163]">
+                    {es ? row.bgLabelEs : row.bgLabel}
+                  </td>
                   <td className="px-4 py-3.5">
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#F6FFEA] px-2.5 py-0.5 font-mono text-xs font-bold text-[#0F766E]">
                       <Check className="h-3 w-3" aria-hidden="true" />
@@ -283,14 +346,16 @@ export default function AboutAndMetricsPage() {
               <div className="mt-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 font-display text-base font-bold text-[#1E0A3C]">
                   <Monitor className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
-                  Desktop
+                  {es ? "Escritorio" : "Desktop"}
                 </span>
                 <span className="rounded-full bg-[#FFF0EB] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#D1410C]">
                   1280–1536px
                 </span>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-[#585163]">
-                Multi-column masonry board, keyboard shortcuts, and side-by-side calendar view.
+                {es
+                  ? "Tablero de múltiples columnas, atajos de teclado y vista de calendario lado a lado."
+                  : "Multi-column masonry board, keyboard shortcuts, and side-by-side calendar view."}
               </p>
             </div>
           </div>
@@ -313,14 +378,16 @@ export default function AboutAndMetricsPage() {
               <div className="mt-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 font-display text-base font-bold text-[#1E0A3C]">
                   <Tablet className="h-4 w-4 text-[#0E7490]" aria-hidden="true" />
-                  Tablet
+                  {es ? "Tableta" : "Tablet"}
                 </span>
                 <span className="rounded-full bg-[#E0F5F9] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0E7490]">
                   768–1024px
                 </span>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-[#585163]">
-                Balanced two-column grids and spacious tap targets for iPad portrait and landscape.
+                {es
+                  ? "Cuadrículas equilibradas de dos columnas y áreas táctiles amplias en iPad vertical y horizontal."
+                  : "Balanced two-column grids and spacious tap targets for iPad portrait and landscape."}
               </p>
             </div>
           </div>
@@ -340,14 +407,16 @@ export default function AboutAndMetricsPage() {
               <div className="mt-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 font-display text-base font-bold text-[#1E0A3C]">
                   <Smartphone className="h-4 w-4 text-[#0F766E]" aria-hidden="true" />
-                  Mobile
+                  {es ? "Móvil" : "Mobile"}
                 </span>
                 <span className="rounded-full bg-[#E6F4F1] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0F766E]">
                   375–430px
                 </span>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-[#585163]">
-                Thumb-friendly controls, clean single-column cards, and edge-safe menus on iPhone.
+                {es
+                  ? "Controles cómodos para el pulgar, tarjetas limpias de una columna y menús sin cortes en iPhone."
+                  : "Thumb-friendly controls, clean single-column cards, and edge-safe menus on iPhone."}
               </p>
             </div>
           </div>

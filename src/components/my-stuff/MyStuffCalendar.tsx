@@ -5,6 +5,7 @@ import { Bookmark, ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-
 import type { CommunityEvent, LocaleCode, UserEventState } from "@/types/sunroom";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { trackMetric } from "@/lib/analytics";
+import { translateCardText, translatePriceLabel } from "@/lib/i18n";
 import {
   formatEventTime,
   getEventDateKey,
@@ -312,13 +313,13 @@ export function MyStuffCalendar({
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-semibold text-[#D1410C]">
-                        {timeSticker} · {ev.price_label}
+                        {timeSticker} · {translatePriceLabel(ev.price_label, ev.price, locale)}
                       </p>
                       <h4 className="font-display mt-0.5 line-clamp-2 text-sm font-bold text-[#1E0A3C] hover:text-[#D1410C] sm:text-base">
-                        {ev.title}
+                        {translateCardText(ev.title, locale)}
                       </h4>
                       <p className="mt-0.5 line-clamp-1 text-xs text-[#585163]">
-                        {ev.org} · {ev.location} ({ev.county})
+                        {translateCardText(ev.org, locale)} · {ev.location} ({ev.county})
                       </p>
                     </div>
                   </button>
