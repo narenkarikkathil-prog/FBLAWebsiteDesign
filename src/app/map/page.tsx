@@ -189,7 +189,7 @@ export default function MapDiscoveryPage() {
               <div
                 role="dialog"
                 aria-label={es ? "Filtrar por fecha" : "Filter by date"}
-                className="absolute right-0 top-11 z-[500] w-72 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-4 shadow-[0_14px_34px_rgba(30,10,60,0.14)] sm:w-80"
+                className="fixed left-4 right-4 z-[500] mt-2 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-4 shadow-[0_14px_34px_rgba(30,10,60,0.14)] sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:mt-0 sm:w-80"
               >
                 <div className="flex items-center justify-between pb-2.5">
                   <span className="font-display text-sm font-bold text-[#1E0A3C]">

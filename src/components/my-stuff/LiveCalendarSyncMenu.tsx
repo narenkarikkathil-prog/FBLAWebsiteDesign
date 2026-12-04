@@ -86,7 +86,7 @@ export function LiveCalendarSyncMenu({
         <div
           role="menu"
           aria-label={es ? "Opciones de calendario" : "Calendar export options"}
-          className="absolute right-0 z-30 mt-2 w-60 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_rgba(30,10,60,0.14)]"
+          className="absolute left-0 z-30 mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_rgba(30,10,60,0.14)] lg:left-auto lg:right-0"
         >
           <a
             role="menuitem"

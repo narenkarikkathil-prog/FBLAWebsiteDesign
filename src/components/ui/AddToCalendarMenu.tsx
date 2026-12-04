@@ -66,8 +66,8 @@ export function AddToCalendarMenu({
         <div
           role="menu"
           aria-label={label}
-          className={`absolute z-30 mt-1.5 w-48 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-1.5 shadow-[0_10px_28px_rgba(30,10,60,0.14)] ${
-            align === "left" ? "left-0" : "right-0"
+          className={`absolute z-30 mt-1.5 w-48 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-1.5 shadow-[0_10px_28px_rgba(30,10,60,0.14)] ${
+            align === "left" ? "left-0" : "left-0 sm:left-auto sm:right-0"
           }`}
         >
           <a

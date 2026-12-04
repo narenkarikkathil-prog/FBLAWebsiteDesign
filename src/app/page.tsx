@@ -392,7 +392,7 @@ export default function HomePage() {
               <div
                 role="dialog"
                 aria-label={es ? "Filtros adicionales" : "More filters"}
-                className="absolute right-0 top-11 z-40 w-72 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-4 shadow-[0_12px_32px_rgba(30,10,60,0.12)]"
+                className="fixed left-4 right-4 z-40 mt-2 rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-4 shadow-[0_12px_32px_rgba(30,10,60,0.12)] sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:mt-0 sm:w-72"
               >
                 <div className="flex items-center justify-between pb-2.5">
                   <h2 className="font-display text-sm font-bold text-[#1E0A3C]">
