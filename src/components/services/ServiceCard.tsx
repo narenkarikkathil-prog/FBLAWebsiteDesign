@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { MapPin, Clock, Phone, Copy, Check, ShieldCheck, ExternalLink, Globe2 } from "lucide-react";
 import type { CommunityService } from "@/types/sunroom";
 import { SERVICE_CATEGORY_META, translateAccessTag, translateCardText } from "@/lib/i18n";
+import { getTranslatedService } from "@/lib/i18n-services";
 import { useSunroom } from "@/context/SunroomContext";
 
 export function ServiceCard({ service }: { service: CommunityService }) {
@@ -11,6 +12,7 @@ export function ServiceCard({ service }: { service: CommunityService }) {
   const [copiedPhone, setCopiedPhone] = useState(false);
 
   const meta = SERVICE_CATEGORY_META[service.service_category];
+  const localized = getTranslatedService(service, locale);
 
   const handleCopyPhone = async () => {
     try {
@@ -39,7 +41,7 @@ export function ServiceCard({ service }: { service: CommunityService }) {
         </div>
 
         <h3 className="mt-3 font-display text-base font-bold leading-snug text-[#1E0A3C]">
-          {translateCardText(service.name, locale)}
+          {localized.name}
         </h3>
         <p className="mt-0.5 text-xs font-medium text-[#585163]">
           {translateCardText(service.org, locale)} ·{" "}
@@ -47,7 +49,7 @@ export function ServiceCard({ service }: { service: CommunityService }) {
         </p>
 
         <p className="mt-2.5 text-sm leading-relaxed text-[#3A3247]">
-          {translateCardText(service.description, locale)}
+          {localized.description}
         </p>
 
         <dl className="mt-3 space-y-1.5 rounded-lg bg-[#F8F7FA] p-3 text-xs text-[#3A3247]">
@@ -55,7 +57,7 @@ export function ServiceCard({ service }: { service: CommunityService }) {
             <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D1410C]" aria-hidden="true" />
             <div>
               <dt className="inline font-semibold text-[#1E0A3C]">{t("hoursLabel")}: </dt>
-              <dd className="inline text-[#585163]">{translateCardText(service.hours, locale)}</dd>
+              <dd className="inline text-[#585163]">{localized.hours}</dd>
             </div>
           </div>
           <div className="flex items-start gap-2">
@@ -75,7 +77,7 @@ export function ServiceCard({ service }: { service: CommunityService }) {
 
         <p className="mt-2.5 text-xs text-[#585163]">
           <span className="font-semibold text-[#1E0A3C]">{t("eligibilityLabel")}: </span>
-          {translateCardText(service.eligibility, locale)}
+          {localized.eligibility}
         </p>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
