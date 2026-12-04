@@ -263,7 +263,7 @@ export default function MyStuffPage() {
             tab={tab}
             isAuthenticated={isAuthenticated}
             locale={locale}
-            hasExportableEvents={exportableEvents.length > 0}
+            exportableEvents={exportableEvents}
             onDownloadIcs={() => downloadEventsIcs(exportableEvents)}
           />
         </div>
