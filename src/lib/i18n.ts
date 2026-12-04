@@ -1,4 +1,5 @@
 import type { LocaleCode, ServiceCategory } from "@/types/sunroom";
+import { EVENT_TEXT_ES } from "@/lib/i18n-events";
 
 export const SERVICE_CATEGORY_META: Record<
   ServiceCategory,
@@ -306,6 +307,8 @@ const PHRASE_REPLACEMENTS_ES: [RegExp, string][] = [
 
 export function translateCardText(text: string, locale: LocaleCode): string {
   if (locale !== "es" || !text) return text;
+  const exact = EVENT_TEXT_ES[text];
+  if (exact) return exact;
   let result = text;
   for (const [pattern, replacement] of PHRASE_REPLACEMENTS_ES) {
     result = result.replace(pattern, replacement);
