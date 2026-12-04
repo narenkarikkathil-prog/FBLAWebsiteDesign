@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Bookmark, CalendarDays, ExternalLink, LayoutGrid, List, Lock, Printer, Star } from "lucide-react";
+import { Bookmark, CalendarDays, CalendarPlus, ExternalLink, LayoutGrid, List, Lock, Printer, Star } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { filterGroupsForUser } from "@/lib/data-client";
 import type { CommunityEvent, EventVisibility } from "@/types/sunroom";
 import { EventMedia } from "@/components/pins/EventMedia";
 import { MyStuffCalendar } from "@/components/my-stuff/MyStuffCalendar";
-import { LiveCalendarSyncMenu } from "@/components/my-stuff/LiveCalendarSyncMenu";
 import { trackMetric } from "@/lib/analytics";
 import { downloadEventsIcs } from "@/lib/ics-export";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -258,14 +257,22 @@ export default function MyStuffPage() {
             <Printer className="h-4 w-4 text-[#585163]" aria-hidden="true" />
             <span>{t("printGuide")}</span>
           </button>
-          <LiveCalendarSyncMenu
-            userId={activeUser.id}
-            tab={tab}
-            isAuthenticated={isAuthenticated}
-            locale={locale}
-            exportableEvents={exportableEvents}
-            onDownloadIcs={() => downloadEventsIcs(exportableEvents)}
-          />
+          <button
+            type="button"
+            disabled={exportableEvents.length === 0}
+            title={
+              exportableEvents.length === 0
+                ? es
+                  ? "Guarda o inscríbete en un evento primero para exportar"
+                  : "Save or sign up for an event first to export your calendar"
+                : undefined
+            }
+            onClick={() => downloadEventsIcs(exportableEvents)}
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#D1410C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#B8380A] disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+            <span>{t("exportIcs")}</span>
+          </button>
         </div>
       </div>
 

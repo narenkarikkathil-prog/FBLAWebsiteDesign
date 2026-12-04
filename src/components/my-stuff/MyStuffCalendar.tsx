@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Bookmark, ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react";
 import type { CommunityEvent, LocaleCode, UserEventState } from "@/types/sunroom";
 import { EventMedia } from "@/components/pins/EventMedia";
-import { AddToCalendarMenu } from "@/components/ui/AddToCalendarMenu";
 import { trackMetric } from "@/lib/analytics";
 import {
   formatEventTime,
@@ -351,7 +350,6 @@ export function MyStuffCalendar({
                     >
                       <Bookmark className="h-3.5 w-3.5" fill={st?.bookmarked ? "currentColor" : "none"} aria-hidden="true" />
                     </button>
-                    <AddToCalendarMenu event={ev} locale={locale} compact />
                     <a
                       href={ev.signup_url}
                       target="_blank"

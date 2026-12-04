@@ -17,7 +17,6 @@ import {
 import { useSunroom } from "@/context/SunroomContext";
 import { filterGroupsForUser } from "@/lib/data-client";
 import { EventMedia } from "@/components/pins/EventMedia";
-import { AddToCalendarMenu } from "@/components/ui/AddToCalendarMenu";
 import { getCategoryLabel } from "@/lib/constants";
 import { trackMetric } from "@/lib/analytics";
 import { translateAccessTag, translateCardText, translatePriceLabel } from "@/lib/i18n";
@@ -350,8 +349,6 @@ export function PinFlipModal() {
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{isSignedUp ? (es ? "¡Inscrito!" : "Signed up!") : es ? "Ya me inscribí" : "I signed up"}</span>
                   </button>
-
-                  <AddToCalendarMenu event={ev} locale={locale} align="left" />
                 </div>
 
                 {(clickedSignup || isSignedUp) && (
