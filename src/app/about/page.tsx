@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Monitor, Smartphone, Tablet } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 
 const CONTRAST_PAIRS = [
@@ -38,8 +38,8 @@ export default function AboutAndMetricsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#3A3247]">
             {es
-              ? "Sunroom fue creado por nuestro equipo de 3 estudiantes de FBLA para reunir calendarios locales dispersos en Pasco, Hillsborough, Pinellas, Hernando, Polk y Manatee."
-              : "Finding a weekend farmers market, a senior chair-yoga class, or a free clinic shouldn't mean checking twelve different Facebook pages and PDFs. Built by our 3-member FBLA chapter team, Sunroom brings local events, ongoing services, and 24/7 helplines into one calm, private-by-default board."}
+              ? "Sunroom reúne calendarios locales dispersos en Pasco, Hillsborough, Pinellas, Hernando, Polk y Manatee en un tablón tranquilo y privado por defecto."
+              : "Finding a weekend farmers market, a senior chair-yoga class, or a free clinic shouldn't mean checking twelve different Facebook pages and PDFs. Sunroom brings local events, ongoing services, and 24/7 helplines into one calm, private-by-default board."}
           </p>
         </div>
 
@@ -250,29 +250,106 @@ export default function AboutAndMetricsPage() {
         </div>
       </section>
 
-      {/* 4. Competition Readiness (Varied editorial layout) */}
+      {/* 4. Tested Across 3 Devices */}
       <section className="rounded-2xl bg-[#FFF0EB]/55 p-6 sm:p-8">
-        <h2 className="font-display text-xl font-bold text-[#1E0A3C]">
-          FBLA 2026–2027 competition readiness
-        </h2>
-        <div className="mt-5 grid gap-6 md:grid-cols-3">
-          <div className="border-l-2 border-[#D1410C] pl-4">
-            <h3 className="font-display text-base font-bold text-[#1E0A3C]">3+ platforms tested</h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#3A3247]">
-              Verified across Desktop (1280px–1536px), Tablet (768px), and Mobile (375px) with zero horizontal overflow.
-            </p>
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 className="font-display text-xl font-bold text-[#1E0A3C]">
+            {es ? "Probado en 3 dispositivos" : "Tested across 3 devices"}
+          </h2>
+          <p className="text-xs font-medium text-[#585163]">
+            {es
+              ? "Diseño responsivo sin desbordamiento horizontal"
+              : "Responsive layouts with zero horizontal overflow"}
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {/* Desktop */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-5 shadow-[0_2px_10px_rgba(30,10,60,0.04)]">
+            <div>
+              <div className="flex h-28 items-center justify-center rounded-xl bg-[#F8F7FA] p-4">
+                <div className="w-36 rounded-lg border-2 border-[#1E0A3C] bg-[#FFFFFF] p-2 shadow-xs">
+                  <div className="mb-1.5 flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D1410C]" />
+                    <span className="h-1 w-8 rounded-full bg-[#EEEDF2]" />
+                  </div>
+                  <div className="grid grid-cols-3 gap-1">
+                    <div className="h-9 rounded bg-[#FFF0EB]" />
+                    <div className="h-9 rounded bg-[#F8F7FA]" />
+                    <div className="h-9 rounded bg-[#FFF0EB]" />
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 font-display text-base font-bold text-[#1E0A3C]">
+                  <Monitor className="h-4 w-4 text-[#D1410C]" aria-hidden="true" />
+                  Desktop
+                </span>
+                <span className="rounded-full bg-[#FFF0EB] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#D1410C]">
+                  1280–1536px
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#585163]">
+                Multi-column masonry board, keyboard shortcuts, and side-by-side calendar view.
+              </p>
+            </div>
           </div>
-          <div className="border-l-2 border-[#62C4DA] pl-4">
-            <h3 className="font-display text-base font-bold text-[#1E0A3C]">Motion &amp; keyboard safety</h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#3A3247]">
-              Native top-layer &lt;dialog&gt; modals with Esc dismissal, visible focus rings, and crossfade fallback for prefers-reduced-motion.
-            </p>
+
+          {/* Tablet */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-5 shadow-[0_2px_10px_rgba(30,10,60,0.04)]">
+            <div>
+              <div className="flex h-28 items-center justify-center rounded-xl bg-[#F8F7FA] p-4">
+                <div className="w-24 rounded-xl border-2 border-[#1E0A3C] bg-[#FFFFFF] p-2 shadow-xs">
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#62C4DA]" />
+                    <span className="h-1 w-6 rounded-full bg-[#EEEDF2]" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-1">
+                    <div className="h-10 rounded bg-[#E0F5F9]" />
+                    <div className="h-10 rounded bg-[#F8F7FA]" />
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 font-display text-base font-bold text-[#1E0A3C]">
+                  <Tablet className="h-4 w-4 text-[#0E7490]" aria-hidden="true" />
+                  Tablet
+                </span>
+                <span className="rounded-full bg-[#E0F5F9] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0E7490]">
+                  768–1024px
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#585163]">
+                Balanced two-column grids and spacious tap targets for iPad portrait and landscape.
+              </p>
+            </div>
           </div>
-          <div className="border-l-2 border-[#0F766E] pl-4">
-            <h3 className="font-display text-base font-bold text-[#1E0A3C]">Offline conference backup</h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#3A3247]">
-              Pre-geocoded 100+ events &amp; 12 ongoing services local snapshot + localStorage persistence ensures uninterrupted demoing if venue Wi-Fi drops.
-            </p>
+
+          {/* Mobile */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[#EEEDF2] bg-[#FFFFFF] p-5 shadow-[0_2px_10px_rgba(30,10,60,0.04)]">
+            <div>
+              <div className="flex h-28 items-center justify-center rounded-xl bg-[#F8F7FA] p-4">
+                <div className="w-12 rounded-xl border-2 border-[#1E0A3C] bg-[#FFFFFF] p-1.5 shadow-xs">
+                  <div className="mx-auto mb-1.5 h-1 w-4 rounded-full bg-[#EEEDF2]" />
+                  <div className="space-y-1">
+                    <div className="h-5 rounded bg-[#E6F4F1]" />
+                    <div className="h-5 rounded bg-[#F8F7FA]" />
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 font-display text-base font-bold text-[#1E0A3C]">
+                  <Smartphone className="h-4 w-4 text-[#0F766E]" aria-hidden="true" />
+                  Mobile
+                </span>
+                <span className="rounded-full bg-[#E6F4F1] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0F766E]">
+                  375–430px
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#585163]">
+                Thumb-friendly controls, clean single-column cards, and edge-safe menus on iPhone.
+              </p>
+            </div>
           </div>
         </div>
       </section>
