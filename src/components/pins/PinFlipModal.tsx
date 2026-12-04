@@ -17,6 +17,7 @@ import {
 import { useSunroom } from "@/context/SunroomContext";
 import { filterGroupsForUser } from "@/lib/data-client";
 import { EventMedia } from "@/components/pins/EventMedia";
+import { AddToCalendarMenu } from "@/components/ui/AddToCalendarMenu";
 import { getCategoryLabel } from "@/lib/constants";
 import { trackMetric } from "@/lib/analytics";
 import { translateAccessTag, translateCardText, translatePriceLabel } from "@/lib/i18n";
@@ -325,19 +326,32 @@ export function PinFlipModal() {
                   <button
                     type="button"
                     aria-pressed={isSignedUp}
+                    title={
+                      isSignedUp
+                        ? es
+                          ? "Marcado como inscrito"
+                          : "Marked as signed up"
+                        : es
+                          ? "Haz clic después de inscribirte"
+                          : "Click after signing up"
+                    }
                     onClick={() => {
                       setSignedUp(ev.id, !isSignedUp);
                       setClickedSignup(false);
                     }}
-                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E0A3C] sm:text-sm ${
                       isSignedUp
-                        ? "bg-[#0F766E] text-white"
-                        : "bg-[#FFF0EB] text-[#D1410C] hover:bg-[#FFDE96]/60"
+                        ? "border-[#0F766E] bg-[#0F766E] text-white shadow-xs hover:bg-[#0D655E]"
+                        : clickedSignup
+                          ? "border-[#D1410C] bg-[#FFF0EB] text-[#D1410C] shadow-xs ring-2 ring-[#D1410C]/20 hover:shadow-sm"
+                          : "border-[#D1410C]/40 bg-white text-[#D1410C] shadow-xs hover:border-[#D1410C] hover:bg-[#FFF0EB] hover:shadow-sm"
                     }`}
                   >
-                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                    <span>{isSignedUp ? (es ? "¡Inscrito!" : "Signed up!") : es ? "¡Me inscribí!" : "Signed up!"}</span>
+                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{isSignedUp ? (es ? "¡Inscrito!" : "Signed up!") : es ? "Ya me inscribí" : "I signed up"}</span>
                   </button>
+
+                  <AddToCalendarMenu event={ev} locale={locale} align="left" />
                 </div>
 
                 {(clickedSignup || isSignedUp) && (

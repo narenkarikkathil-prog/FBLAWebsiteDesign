@@ -39,7 +39,7 @@ export default function RootLayout({
       <body className="flex min-h-dvh flex-col bg-[#FFFFFF] text-[#3A3247] antialiased">
         <SunroomProvider>
           <SiteHeader />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="min-h-dvh flex-1">
             {children}
           </main>
           <SiteFooter />

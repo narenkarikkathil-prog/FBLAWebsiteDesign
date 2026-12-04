@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Bookmark, CalendarPlus, ExternalLink, Lock, Printer, Star } from "lucide-react";
+import { Bookmark, CalendarDays, CalendarPlus, ExternalLink, LayoutGrid, List, Lock, Printer, Star } from "lucide-react";
 import { useSunroom } from "@/context/SunroomContext";
 import { filterGroupsForUser } from "@/lib/data-client";
 import type { CommunityEvent, EventVisibility } from "@/types/sunroom";
 import { EventMedia } from "@/components/pins/EventMedia";
+import { MyStuffCalendar } from "@/components/my-stuff/MyStuffCalendar";
+import { LiveCalendarSyncMenu } from "@/components/my-stuff/LiveCalendarSyncMenu";
 import { trackMetric } from "@/lib/analytics";
 import { downloadEventsIcs } from "@/lib/ics-export";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -42,6 +44,7 @@ export default function MyStuffPage() {
   );
 
   const [tab, setTab] = useState<StuffTab>("signed_up");
+  const [viewMode, setViewMode] = useState<"default" | "calendar">("default");
   const [confirmPromptId, setConfirmPromptId] = useState<string | null>(null);
 
   const userStateByEvent = useMemo(() => {
@@ -187,6 +190,72 @@ export default function MyStuffPage() {
         </div>
 
         <div className="no-print flex shrink-0 flex-wrap items-center gap-2.5">
+          {/* Minimalist sliding icon view switcher */}
+          <div
+            role="radiogroup"
+            aria-label={es ? "Cambiar vista" : "Switch view"}
+            className="relative inline-grid h-10 grid-cols-2 items-center rounded-full border border-[#EEEDF2] bg-[#F8F7FA] p-1"
+          >
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#FFFFFF] shadow-xs transition-transform duration-200 ease-out ${
+                viewMode === "calendar" ? "translate-x-full" : "translate-x-0"
+              }`}
+            />
+            <button
+              type="button"
+              role="radio"
+              aria-checked={viewMode === "default"}
+              aria-label={
+                tab === "signed_up"
+                  ? es
+                    ? "Vista de agenda"
+                    : "Agenda view"
+                  : es
+                    ? "Vista de cuadrícula"
+                    : "Grid view"
+              }
+              title={
+                tab === "signed_up"
+                  ? es
+                    ? "Vista de agenda"
+                    : "Agenda view"
+                  : es
+                    ? "Vista de cuadrícula"
+                    : "Grid view"
+              }
+              onClick={() => setViewMode("default")}
+              className={`relative z-10 inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E0A3C] ${
+                viewMode === "default" ? "text-[#1E0A3C]" : "text-[#585163] hover:text-[#1E0A3C]"
+              }`}
+            >
+              {tab === "signed_up" ? (
+                <List className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={viewMode === "calendar"}
+              aria-label={es ? "Vista de calendario" : "Calendar view"}
+              title={es ? "Vista de calendario" : "Calendar view"}
+              onClick={() => setViewMode("calendar")}
+              className={`relative z-10 inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E0A3C] ${
+                viewMode === "calendar" ? "text-[#1E0A3C]" : "text-[#585163] hover:text-[#1E0A3C]"
+              }`}
+            >
+              <CalendarDays className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <LiveCalendarSyncMenu
+            userId={activeUser.id}
+            tab={tab}
+            isAuthenticated={isAuthenticated}
+            locale={locale}
+          />
           <button
             type="button"
             onClick={() => window.print()}
@@ -238,6 +307,17 @@ export default function MyStuffPage() {
             }
             actionLabel={es ? "Explorar eventos" : "Browse events"}
             actionHref="/"
+          />
+        ) : viewMode === "calendar" ? (
+          <MyStuffCalendar
+            events={visibleList}
+            tab={tab}
+            locale={locale}
+            userStateByEvent={userStateByEvent}
+            onOpenEvent={openEventModal}
+            onToggleStar={toggleStar}
+            onToggleBookmark={toggleBookmark}
+            onSetSignedUp={setSignedUp}
           />
         ) : tab === "signed_up" ? (
           /* Upcoming Agenda View with Calendar Date Blocks */
